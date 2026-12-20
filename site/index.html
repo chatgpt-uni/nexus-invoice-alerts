@@ -99,15 +99,15 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
 .ntabs{display:flex;border-bottom:1px solid var(--line);margin:18px 0 16px;gap:2px;flex-wrap:wrap}
 .ntabs button{background:none;border:1px solid transparent;border-bottom:0;border-radius:4px 4px 0 0;padding:8px 14px;color:var(--accent);cursor:pointer;margin-bottom:-1px;font-size:14px}
 .ntabs button.on{background:#fff;border-color:var(--line);color:#495057}
-.t5grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:920px;margin:0 auto}
+.t5grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px;margin:0 auto}
 .t5{background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:14px 16px}
 .t5 .hd{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e9ecef;padding-bottom:12px;margin-bottom:6px}
 .t5 .hd b{font-size:14px;font-weight:600}
 .t5 .hd .ic{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;color:#fff}
 .t5 .hd .ic svg{width:17px;height:17px}
-.t5 .it{display:grid;grid-template-columns:1fr 76px 84px;gap:12px;align-items:center;padding:9px 0 9px 20px;border-bottom:1px solid #f1f3f5;font-size:13px;cursor:pointer}
+.t5 .it{display:grid;grid-template-columns:1fr 70px 92px;gap:12px;align-items:center;padding:9px 0 9px 6px;border-bottom:1px solid #f1f3f5;font-size:13px;cursor:pointer}.t5 .it:hover{background:#f7f9fc}.t5 .it small{display:block;color:#6b7280;font-size:12px;margin-top:2px}
 .t5 .it:last-child{border-bottom:0}
-.t5 .it .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t5 .it .nm{white-space:normal;line-height:1.3;font-weight:500}
 .t5 .bar{height:6px;background:#e0e0e0;border-radius:3px;overflow:hidden}
 .t5 .bar i{display:block;height:100%;border-radius:3px}
 .t5 .val{text-align:right;font-variant-numeric:tabular-nums}
@@ -153,9 +153,11 @@ h1.page{font-size:21px;margin:6px 0 4px;letter-spacing:-.01em}
 .btn.danger{color:var(--crit)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.sm{padding:5px 10px;font-size:12.5px}
-.filters{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:10px}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 12px;margin-bottom:10px;background:#eef0f4;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.filters .rng{grid-column:span 2;display:flex;gap:8px}.filters .rng label{flex:1}
+@media(max-width:900px){.filters{grid-template-columns:repeat(2,1fr)}}
 .filters label{font-size:12px;color:var(--ink-2);display:flex;flex-direction:column;gap:4px}
-.filters select,.filters input{padding:7px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);font-size:13px;width:100%}
+.filters select,.filters input{padding:7px 8px;border-radius:8px;border:1px solid var(--line-2);background:#fff;font-size:13px;width:100%}
 .range{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:10px}
 .range label{font-size:12px;color:var(--ink-2);display:flex;flex-direction:column;gap:4px}
 .range input{padding:7px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2)}
@@ -247,6 +249,29 @@ footer.foot{max-width:1180px;margin:24px auto 0;font-size:12px;color:var(--ink-3
   .inv-table td[data-l=""]::before{display:none}
   #pop{bottom:24px}
 }
+/* V1.7 client page */
+.ccard{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;background:var(--surface,#fff);border-radius:12px;padding:18px 20px;margin:10px 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ccard-main{flex:1;min-width:260px}.ccard-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;color:var(--ink-2,#555);font-size:14px}
+.ccard-side{display:flex;flex-direction:column;gap:8px;align-items:flex-end}.ccard-ctl{display:flex;align-items:center;gap:8px}
+.icards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;margin:8px 0 18px;align-items:start}
+.icard{background:var(--surface,#fff);border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-left:5px solid #90a4ae;display:flex;flex-direction:column;gap:10px}
+.icard.late{border-left-color:#d32f2f}.icard.done{border-left-color:#2e7d32}.icard.flash{animation:flash 2.4s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px rgba(33,150,243,.55)}100%{box-shadow:0 1px 3px rgba(0,0,0,.06)}}
+.ic-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.ic-month{font-size:20px;font-weight:700}.ic-amt{font-size:20px;font-weight:700;white-space:nowrap}
+.ic-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}.ic-l{display:flex;flex-direction:column;font-size:13px}.ic-l span{color:var(--ink-2,#666)}.ic-l b{font-weight:600}
+.ic-foot{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid rgba(0,0,0,.06);padding-top:10px}
+.ccontracts .clist{display:flex;flex-direction:column;gap:6px}.crow{display:grid;grid-template-columns:minmax(220px,1.4fr) 130px 120px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--surface-2,#f6f7f9)}
+.cst{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;background:#eceff1;color:#37474f}.cst.active,.cst.paid{background:#e8f5e9;color:#1b5e20}.cst.renewaldue,.cst.partpaid{background:#fff3e0;color:#8a4b00}.cst.ended,.cst.replaced,.cst.unpaid{background:#fdecea;color:#8e1b1b}.cst.upcoming{background:#e3f2fd;color:#0d47a1}.cst.projected{background:#f3e5f5;color:#5b2a6e}.cst.adjustment{background:#eceff1;color:#455a64}
+.ytabs{display:flex;gap:4px;flex-wrap:wrap;margin:14px 0 10px;border-bottom:2px solid rgba(0,0,0,.08)}.ytabs button{border:0;background:none;padding:8px 16px;font-size:15px;font-weight:600;color:var(--ink-2,#666);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer}.ytabs button.on{color:var(--ink,#111);border-bottom-color:var(--accent,#1565c0)}
+.ystrip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 12px}.ystrip>div{background:var(--surface,#fff);border-radius:10px;padding:10px 14px;box-shadow:0 1px 3px rgba(0,0,0,.05);display:flex;flex-direction:column}.ystrip span{font-size:12px;color:var(--ink-2,#666)}.ystrip b{font-size:18px}.ystrip i{font-size:12px;color:#5b2a6e;font-style:normal}.ystrip b.due,td.due{color:#b71c1c}
+.fgroup{margin:0 0 14px}.fgh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:6px 0}
+@media(max-width:760px){.crow{grid-template-columns:1fr 1fr}.ystrip{grid-template-columns:1fr 1fr}}
+.finl{font-size:13px;padding:6px 10px;border-radius:8px;background:#f5f7fa}.finl.paid{background:#e8f5e9;color:#1b5e20}.finl.part{background:#fff8e1}.finl.none{background:#fdecea}
+.blist{display:flex;flex-direction:column;gap:8px}.brow{background:var(--surface,#fff);border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.05)}.brow summary{display:grid;grid-template-columns:1fr auto 160px;gap:14px;align-items:center;padding:12px 16px;cursor:pointer;list-style:none}.brow summary::-webkit-details-marker{display:none}.brow .bn small{display:block;color:#6b7280;font-size:12px}.brow .bv{text-align:right;font-size:17px;font-weight:700}.brow .bv.due{color:#b71c1c}.brow[open]{padding-bottom:8px}.brow .tbl-wrap,.brow .toolbar{margin:0 16px}
+.age{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px}.light{width:18px;height:18px;border-radius:50%;flex:none}.light.ok{background:#2e7d32}.light.warn{background:#f0a400}.light.crit{background:#d42941}
+.conf{margin:8px 0;padding:7px 10px;border-radius:8px;font-size:12.5px;background:#f5f7fb}.conf.confirm{background:#e8f5e9;color:#1b5e20}.conf.hold{background:#fff3e0;color:#8a4b00}.conf.ask{background:#eef4ff}.seg label{display:block;margin:6px 0}
+.age.a0{background:#e8f5e9;color:#1b5e20}.age.a030{background:#e3f2fd;color:#0d47a1}.age.a31{background:#fff8e1;color:#7a5b00}.age.a61{background:#fff3e0;color:#8a4b00}.age.a90{background:#fdecea;color:#8e1b1b}
+.cfcard{margin-bottom:18px}.cfsvg{width:100%;height:auto;margin-top:8px}.cfm.sel rect:first-child{stroke:#111;stroke-width:1.5}.cflegend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#4b5563}.cflegend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 </style>
 <meta name="robots" content="noindex, nofollow">
 <script src="config.js"></script>
@@ -267,6 +292,7 @@ footer.foot{max-width:1180px;margin:24px auto 0;font-size:12px;color:var(--ink-3
     <input class="inp" id="lpw" type="password" autocomplete="current-password">
     <div class="err" id="lerr" role="alert"></div>
     <button class="btn primary" style="width:100%;margin-top:4px" type="submit">Sign in</button>
+    <div style="text-align:center;margin-top:10px"><a class="lnk" href="#" id="forgotLink">Forgot password?</a></div>
     <div class="proto-note"><b>Prototype.</b> Login works for the configured accounts only, but this file is not a secure system — in the deployed version, sign-in and data sit behind a server.</div>
   </form>
 </section>
@@ -282,7 +308,8 @@ footer.foot{max-width:1180px;margin:24px auto 0;font-size:12px;color:var(--ink-3
       <button data-tab="people"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="lbl">People</span><span class="nb"></span></button>
       <button data-tab="reminders"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg></span><span class="lbl">Reminders</span><span class="nb"></span></button>
       <button data-tab="log"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="lbl">Email Log</span><span class="nb"></span></button>
-      <button data-tab="upload"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><span class="lbl">Upload Order Book</span><span class="nb"></span></button>
+      <button data-tab="balances"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg></span><span class="lbl">Balances</span><span class="nb"></span></button>
+      <button data-tab="upload"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><span class="lbl">Order Book &amp; Clients</span><span class="nb"></span></button>
       <div class="gap"></div>
       <button data-tab="settings"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="lbl">Settings</span><span class="nb"></span></button>
       <button id="fbBtn" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><span class="lbl">Feedback</span></button>
@@ -308,14 +335,33 @@ footer.foot{max-width:1180px;margin:24px auto 0;font-size:12px;color:var(--ink-3
 function NEXUS_MAIN(){
 "use strict";
 const CLOUD = window.NEXUS_CLOUD || null;   // set by cloud.js in the deployed version; null in the single-file prototype
+// emails per server call: the website's forwarding address cuts calls after ~26 s, so the browser sends small batches (the 9:30 server run keeps 20)
+const SEND_BATCH = (CLOUD && !CLOUD.serverSide) ? 8 : 20;
 const D = CLOUD ? CLOUD.base : JSON.parse(document.getElementById("data").textContent);
 const ORIG = JSON.parse(JSON.stringify({invoices:D.invoices, entities:D.entities}));   // the built-in Order Book (15 Nov 2026)
 const OLD2NEW = Object.fromEntries(ORIG.invoices.filter(v=>v.old_id).map(v=>[v.old_id, v.id]));
-let E = {}, INV = {}, REMOVED = [];
+let E = {}, INV = {}, REMOVED = [], DELETED = [];
+// V1.7: the Order Book (base) is kept apart from manual changes, so an upload never overwrites a manual add / edit / delete
+let BASE_INV = D.invoices, BASE_ENT = D.entities, OVL = {inv:{}, client:{}};
+const SYS_START = (D.system_start||"2026-11").split("-").map(Number);
+function isTracked(y,m){ return y*100+m >= SYS_START[0]*100+SYS_START[1]; }
+function alertDateOf(y,m){ const ay=m>2?y:y-1, am=m>2?m-2:m+10; return `${ay}-${String(am).padStart(2,"0")}-01`; }
+function applyOverlay(){
+  const iv=OVL.inv||{}, cl=OVL.client||{};
+  const baseIds=new Set(BASE_ENT.map(e=>e.id));
+  D.entities=BASE_ENT.map(e=>cl[e.id]?{...e, ...cl[e.id], members:cl[e.id].members||e.members}:e)
+    .concat(Object.values(cl).filter(c=>c&&c.manual&&!baseIds.has(c.id)));
+  const invIds=new Set(BASE_INV.map(v=>v.id)); DELETED=[];
+  const all=BASE_INV.map(v=>{ const o=iv[v.id]; if(!o) return v;
+      const x={...v, ...o, obAmount:v.amount, obDate:v.invoice_date}; return x; })
+    .concat(Object.values(iv).filter(x=>x&&x.manual&&!invIds.has(x.id)).map(x=>({...x})));
+  all.forEach(v=>{ if(v.year&&v.month){ v.invoice_date=v.invoice_date||`${v.year}-${String(v.month).padStart(2,"0")}-01`; v.alert_date=alertDateOf(v.year,v.month); v.tracked=isTracked(v.year,v.month); v.col=`${MONTHS[v.month-1].slice(0,3)}'${String(v.year).slice(2)}`; } });
+  D.invoices=all.filter(v=>!v.deleted); DELETED=all.filter(v=>v.deleted);
+}
 function reindex(removed){
   if(removed) REMOVED = removed;
   E = Object.fromEntries(D.entities.map(e=>[e.id,e]));
-  INV = Object.fromEntries(D.invoices.concat(REMOVED).map(v=>[v.id,v]));
+  INV = Object.fromEntries(D.invoices.concat(REMOVED).concat(DELETED).map(v=>[v.id,v]));
 }
 reindex([]);
 function migrateIds(o){
@@ -326,20 +372,29 @@ function migrateIds(o){
   (o.replies||[]).forEach(r=>{ if(r.invoice) r.invoice=m(r.invoice); });
   return n;
 }
-function loadDataFrom(o){   // put an uploaded Order Book (saved in state or a backup) in place of the built-in one
-  if(o && o.data && Array.isArray(o.data.invoices) && Array.isArray(o.data.entities)){ D.invoices=o.data.invoices; D.entities=o.data.entities; }
-  else { D.invoices=JSON.parse(JSON.stringify(ORIG.invoices)); D.entities=JSON.parse(JSON.stringify(ORIG.entities)); }
+function loadDataFrom(o){   // put an uploaded Order Book (saved in state or a backup) in place of the built-in one, then the manual changes on top
+  if(o && o.data && Array.isArray(o.data.invoices) && Array.isArray(o.data.entities)){ BASE_INV=o.data.invoices; BASE_ENT=o.data.entities; }
+  else { BASE_INV=JSON.parse(JSON.stringify(ORIG.invoices)); BASE_ENT=JSON.parse(JSON.stringify(ORIG.entities)); }
+  OVL={inv:(o&&o.inv)||{}, client:(o&&o.client)||{}};
+  applyOverlay();
   reindex((o && o.removedInv) || []);
 }
+function refreshData(){ OVL={inv:S.inv||{}, client:S.client||{}}; applyOverlay(); reindex(); }
+const isCurrent = e => !!e && e.current!==false;            // V1.7: Order Book clients not enabled as current stay "backend only"
+const sendTimeOf = e => (S && S.sendTime && e && S.sendTime[e.id]) || "09:30";   // V1.7: per-client sending time (IST)
 const STATUSES = ["Upcoming","Alert Sent","Invoice Raised","Paid / Collected","On Hold","Cancelled"];
 const ST_ICON = {"Upcoming":"◷","Alert Sent":"✉","Invoice Raised":"✓","Paid / Collected":"✓✓","On Hold":"❚❚","Cancelled":"✕","Historical":"—"};
 const OPEN = new Set(["Upcoming","Alert Sent","On Hold"]);
 const NEEDS_DATE = new Set(["Invoice Raised","Paid / Collected"]);
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const SUPER_ADMIN = "siddharth.gupta@univariety.com";
-const ROLE_LABEL = {super:"Super admin", admin:"Admin", member:"Member"};
-const ADMIN_P = {templates:true, feedbackInbox:true, recipients:true, connection:true, upload:true, people:true, reminders:true, users:false};
-const PERMS = {super:{...ADMIN_P, users:true}, admin:ADMIN_P, member:Object.fromEntries(Object.keys(ADMIN_P).map(k=>[k,false]))};
+const ROLE_LABEL = {super:"Super admin", admin:"Admin"};
+/* V1.7: two roles only. Admin = day-to-day work; Super admin = also the system controls (email switches, Gmail connection,
+   change history, data checks, feedback inbox, users, usage & credits, API keys, restoring deleted invoices). */
+const ADMIN_P = {templates:true, recipients:true, upload:true, people:true, reminders:true, invoices:true,
+  feedbackInbox:false, connection:false, system:false, history:false, dataChecks:false, users:false, credits:false, apikeys:false, restore:false, resend:false};
+const PERMS = {super:Object.fromEntries(Object.keys(ADMIN_P).map(k=>[k,true])), admin:ADMIN_P};
+PERMS.member=ADMIN_P;   // any old Member account is treated as Admin (the database is updated by the V1.7 SQL)
 const PLACEHOLDERS = ["{Client Name}","{Account Manager}","{Supporting Person}","{Amount}","{Invoice Month}","{Invoice Date}","{Alert Date}","{Due Date}","{Days Left}","{Days Overdue}","{Reminder Number}"];
 const PAY_DAYS = 30;   // client has 30 days to pay; the raised date counts as day 1
 const DEFAULT_TEMPLATE = {id:"std", name:"Standard alert", locked:true,
@@ -381,7 +436,44 @@ NEXUS
 Client Success Operations, Univariety
 
 This is an automated reminder from NEXUS.`};
-const LOCKED_TPL = {std:DEFAULT_TEMPLATE, rem:REMINDER_TEMPLATE, od:OVERDUE_TEMPLATE};
+const CONFIRM_TEMPLATE = {id:"cf", name:"Confirm invoice (25 days before)", locked:true, system:true,
+  subject:"Action needed: confirm the {Invoice Month} invoice - {Client Name}",
+  body:`Dear {Account Manager},
+
+The invoice for {Client Name} amounting to {Amount} is due to be raised on {Invoice Date} ({Days Left} days from today).
+
+Please confirm in NEXUS whether finance can go ahead and raise it:
+
+Confirm — raise as planned: {Confirm Link}
+Hold — do not raise yet: {Hold Link}
+
+If anything has changed (amount, timing, the client's situation), choose Hold and add a note so the team knows why.
+
+Regards,
+NEXUS
+Client Success Operations, Univariety
+
+This is an automated request from NEXUS.`};
+const RENEWAL_TEMPLATE = {id:"rn", name:"Renewal due (90 days before contract ends)", locked:true, system:true,
+  subject:"Renewal due: contract ends {Contract End} - {Client Name}",
+  body:`Dear {Account Manager},
+
+The {Contract Type} contract with {Client Name} ends on {Contract End} ({Days Left} days from today).
+
+Please start the renewal conversation now so there is enough time to agree terms, prepare the proposal and update the Order Book.
+
+Once the renewal (or upsell) is signed, record it on the client page in NEXUS — invoices after {Contract End} stay "projected" and get no alerts until then.
+
+Regards,
+NEXUS
+Client Success Operations, Univariety
+
+This is an automated alert from NEXUS.`};
+const LOCKED_TPL = {std:DEFAULT_TEMPLATE, rem:REMINDER_TEMPLATE, od:OVERDUE_TEMPLATE, cf:CONFIRM_TEMPLATE, rn:RENEWAL_TEMPLATE};
+const NEXUS_URL = "https://nexus-invoicealerts.netlify.app";
+/* V1.7 fixed alerts: not switchable, always To = Account Manager + Supporting person (no CC) */
+const FIXED_STEPS = {C25:{id:"C25", kind:"pre", unit:"d", n:25, fixed:true, confirm:true, tpl:"cf", label:"Confirm invoice (25 days before)"},
+                     RN90:{id:"RN90", kind:"renewal", unit:"d", n:90, fixed:true, renewal:true, tpl:"rn", label:"Renewal due (90 days before contract ends)"}};
 /* reminder steps: R1 is the fixed 2-month alert; the rest are switched on per scope */
 const DEFAULT_STEPS = [
   {id:"R1", kind:"pre", unit:"m", n:2, fixed:true},
@@ -392,7 +484,7 @@ const DEFAULT_STEPS = [
   {id:"O7", kind:"post", unit:"d", n:7},
   {id:"O15", kind:"post", unit:"d", n:15},
   {id:"O30", kind:"post", unit:"d", n:30}];
-const stepLabel = st => st.kind==="pre" ? (st.n+" "+(st.unit==="m"?(st.n===1?"month":"months"):(st.n===1?"day":"days"))+" before invoice"+(st.fixed?" (main alert)":"")) : (st.n+" "+(st.n===1?"day":"days")+" after due date");
+const stepLabel = st => st.label ? st.label : st.kind==="pre" ? (st.n+" "+(st.unit==="m"?(st.n===1?"month":"months"):(st.n===1?"day":"days"))+" before invoice"+(st.fixed?" (main alert)":"")) : (st.n+" "+(st.n===1?"day":"days")+" after due date");
 const todayISO = ()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 
 /* ---------- SHA-256 (prototype password check) ---------- */
@@ -422,13 +514,14 @@ function freshState(){return{
   templates:[DEFAULT_TEMPLATE, REMINDER_TEMPLATE, OVERDUE_TEMPLATE], defaultTpl:"std", entTpl:{},
   team:JSON.parse(JSON.stringify(Object.fromEntries(Object.entries(D.team).map(([k,p])=>[k,{...p,active:true}])))), assign:{}, alwaysCc:[],
   steps:JSON.parse(JSON.stringify(DEFAULT_STEPS)), stepTpl:{}, rem:{all:{}, ent:{}, inv:{}}, period:"fy", remFilter:"all", mig16:true,
+  sendTime:{}, usage:{}, inv:{}, client:{}, pay:{}, conf:{}, backend:{}, contract:{}, ctab:"inv",
   f:{...BLANK_F}, cq:"", cfilter:"all", pq:""
 };}
-const BLANK_F = {q:"",status:"open",upcoming:"",from:"",to:"",overdue:"",am:"",sb:"",amt:"",bucket:"",period:""};
+const BLANK_F = {q:"",status:"open",upcoming:"",from:"",to:"",overdue:"",am:"",sb:"",amt:"",bucket:"",period:"",kind:"",pay:"",mfrom:"",mto:""};
 let S;
 let storageOK=false;
 const SCHEMA=1;
-const KEEP=["master","testMode","entOn","status","dates","history","sent","feedback","recip","replies","conn","templates","defaultTpl","entTpl","lastBackup","changesSinceBackup","data","removedInv","nameMap","dataMeta","lastImport","team","assign","alwaysCc","steps","stepTpl","rem","mig16"];
+const KEEP=["master","testMode","entOn","status","dates","history","sent","feedback","recip","replies","conn","templates","defaultTpl","entTpl","lastBackup","changesSinceBackup","data","removedInv","nameMap","dataMeta","lastImport","team","assign","alwaysCc","steps","stepTpl","rem","mig16","sendTime","usage","inv","client","pay","conf","backend","contract","mig17","finMap","fin","finUnknown","branch"];
 function mergeState(base, o, {keepAccounts=true}={}){
   const n={...base};
   KEEP.forEach(k=>{ if(o[k]===undefined) return;
@@ -457,7 +550,7 @@ let orphanIds=[], migratedCount=0;
   if(o && (migratedCount || !o.mig16)){ if(CLOUD) CLOUD.save(S); else try{ const x={...S}; delete x.user; localStorage.setItem(KEY,JSON.stringify(x)); }catch(e){} }
 })();
 function ensureRoles(){   // Siddharth is always the super admin; everyone else is admin or member
-  Object.values(S.accounts).forEach(a=>{ if(a.email===SUPER_ADMIN) a.role="super"; else if(a.role==="super") a.role="admin"; if(a.active===undefined) a.active=true; });
+  Object.values(S.accounts).forEach(a=>{ if(a.email===SUPER_ADMIN) a.role="super"; else if(a.role==="super"||a.role==="member") a.role="admin"; if(a.active===undefined) a.active=true; });
 }
 function migrate16(){   // V1.6: Ashwini (finance) is no longer copied by default; remove her from custom lists that inherited her
   const fin=D.finance.email.toLowerCase(); const hit=[];
@@ -518,16 +611,19 @@ const nameList = ps => ps.length<=1 ? (ps[0]?ps[0].name:"") : ps.slice(0,-1).map
 function tplFor(entId){ const id = S.entTpl[entId] || S.defaultTpl; return S.templates.find(t=>t.id===id) || DEFAULT_TEMPLATE; }
 function tplForStep(v, st){
   if(!st || st.id==="R1") return tplFor(v.entity);
+  if(st.tpl) return LOCKED_TPL[st.tpl];
   const id=S.stepTpl[st.id] || (st.kind==="post"?"od":"rem");
   return S.templates.find(t=>t.id===id) || LOCKED_TPL[st.kind==="post"?"od":"rem"];
 }
 function fill(text, v, st){
   const e = E[v.entity], due = dueDateOf(v);
   let rn="1"; if(st){ const sc=schedule(v).filter(x=>x.st.kind===st.kind); const i=sc.findIndex(x=>x.st.id===st.id); if(i>=0) rn=String(i+1); }
-  const map = {"{Client Name}":e.name,"{Account Manager}":nameList(recipients(e).to)||amName(e),"{Supporting Person}":sbName(e),"{Amount}":inr(v.amount),
+  const map = {"{Client Name}":e.name,"{Account Manager}":nameList((st&&st.fixed&&st.tpl?fixedRecipients(e):recipients(e)).to)||amName(e),"{Supporting Person}":sbName(e),"{Amount}":inr(v.amount),
     "{Invoice Month}":monthYear(v),"{Invoice Date}":fmtDate(v.invoice_date),"{Alert Date}":fmtDate(v.alert_date),
     "{Due Date}":due?fmtDate(due):fmtDate(plus(v.invoice_date,PAY_DAYS-1)),"{Days Left}":String(Math.max(0,daysTo(v.invoice_date))),
-    "{Days Overdue}":String(isOverdueInv(v)?overdueDays(v):0),"{Reminder Number}":rn};
+    "{Days Overdue}":String(v.renewal?0:isOverdueInv(v)?overdueDays(v):0),"{Reminder Number}":rn,
+    "{Confirm Link}":NEXUS_URL+"/#confirm="+encodeURIComponent(v.id),"{Hold Link}":NEXUS_URL+"/#hold="+encodeURIComponent(v.id),
+    "{Contract End}":v.contract?fmtDate(v.contract.end):"","{Contract Type}":v.contract?(v.contract.type||"current"):""};
   return text.replace(/\{[^{}]+\}/g, m => m in map ? map[m] : m);
 }
 /* ---------- payment due date (30 days, raised date = day 1) ---------- */
@@ -558,12 +654,94 @@ function payState(v){
   if(b==="raised"||b==="unconfirmed"){ const dl=daysTo(due); return `<span class="${dl<=7?"soon":""}">Payment due ${fmtDate(due)}${dl===0?" (today)":" · in "+plural(dl,"day")}</span>${nc}`; }
   return "";
 }
+/* ---------- V1.7 finance: names from finance's workbook → NEXUS client ---------- */
+function finNorm(s){ return String(s==null?"":s).replace(/&amp;/g,"&").replace(/[\u2012\u2013\u2014]/g,"-").replace(/[\u2018\u2019\u201a`´]/g,"'").replace(/\s+/g," ").trim().toLowerCase(); }
+function finClient(name){   // → client id, "__ignore" (not a client) or null (unknown)
+  const n=finNorm(name); if(!n) return null;
+  const fm=S.finMap||{}; if(fm[n]) return fm[n]==="__ignore"||E[fm[n]]?fm[n]:null;
+  for(const k in fm){ if(k.startsWith("prefix:") && n.startsWith(k.slice(7))) return fm[k]==="__ignore"||E[fm[k]]?fm[k]:null; }   // e.g. every campus name starting with a group's name
+  const ob=(typeof baseNameMap==="function"?baseNameMap():{})[n]; if(ob&&E[ob]) return ob;
+  const hit=D.entities.find(e=>finNorm(e.name)===n||e.members.some(m=>finNorm(m)===n)); return hit?hit.id:null;
+}
+/* ---------- V1.7 payment engine: what finance received, applied to the Order Book (decided with Siddharth, 16–20 Dec 2026)
+   • From Jan 2026, per client. Money billed beyond the Order Book (last year's balance, add-ons such as a signup fee) is settled FIRST.
+   • The rest of the money received is applied to Order Book invoices oldest first → Paid / Part-paid / Not received.
+   • TDS the client deducted counts as received; an invoice marked "GST included" is expected without its 18%.
+   • Projected invoices (after the last contract ended) are not expected. Credit notes reduce what finance billed. ---------- */
+const ALLOC_FROM="2026-01-01";
+function netAmount(v){ const o=(S.inv&&S.inv[v.id])||{}; let a=v.amount; if(o.gst) a=Math.round(a/1.18*100)/100; return a; }
+const ymKey=(y,m)=>y*100+m, ymOfDate=d=>+d.slice(0,4)*100+ +d.slice(5,7);
+let ALLOC_CACHE=null;
+function finAlloc(eid){
+  if(!ALLOC_CACHE||ALLOC_CACHE.v!==allocVersion()) ALLOC_CACHE={v:allocVersion(), m:{}};
+  if(ALLOC_CACHE.m[eid]) return ALLOC_CACHE.m[eid];
+  const lines=((S.fin&&S.fin.lines)||[]).filter(l=>l.client===eid&&l.date>=ALLOC_FROM);
+  const today=ymOfDate(S.asOf), lastInv=lines.reduce((a,l)=>Math.max(a,ymOfDate(l.date)),0);
+  const ob=D.invoices.filter(v=>v.entity===eid&&ymKey(v.year,v.month)>=ymOfDate(ALLOC_FROM)&&invKind(v)!=="projected").sort((a,b)=>a.year-b.year||a.month-b.month);
+  const expOf=v=>Math.max(0,netAmount(v)-((S.inv&&S.inv[v.id]&&S.inv[v.id].tds)||0));
+  const billed=lines.reduce((a,l)=>a+l.amount,0);
+  const obToDate=ob.filter(v=>ymKey(v.year,v.month)<=Math.max(today,lastInv)).reduce((a,v)=>a+netAmount(v),0);
+  const outside=Math.max(0,Math.round((billed-obToDate)*100)/100);
+  // payments in date order (month level)
+  const pays=[]; lines.forEach(l=>l.pays.forEach(([y,m,a])=>pays.push({k:ymKey(y,m),a})));
+  ob.forEach(v=>{ const t=(S.inv&&S.inv[v.id]&&S.inv[v.id].tds)||0; if(t) pays.push({k:ymKey(v.year,v.month),a:0,tds:t,id:v.id}); });
+  pays.sort((a,b)=>a.k-b.k);
+  const received=pays.reduce((a,p)=>a+p.a,0);
+  const res={eid, outside, outsideLeft:outside, received, billed, inv:{}, advance:0};
+  ob.forEach(v=>res.inv[v.id]={expected:expOf(v), got:0, paidMonth:null});
+  let qi=0; const queue=ob.map(v=>v.id);
+  pays.forEach(p=>{ let amt=p.a;
+    if(p.tds){ const r=res.inv[p.id]; r.got+=p.tds; return; }    // TDS settles its own invoice
+    const take=Math.min(amt,res.outsideLeft); res.outsideLeft-=take; amt-=take;
+    while(amt>0.5&&qi<queue.length){ const r=res.inv[queue[qi]]; const need=r.expected-r.got; if(need<=0.5){ qi++; continue; }
+      const t=Math.min(need,amt); r.got+=t; amt-=t; if(r.expected-r.got<=0.5){ const v=INV[queue[qi]]; r.paidMonth=Math.max(p.k, ymKey(v.year,v.month)); qi++; } }   // money that came before the invoice month was an advance
+    res.advance+=Math.max(0,amt);
+  });
+  Object.entries(res.inv).forEach(([id,r])=>{ r.left=Math.max(0,Math.round((r.expected-r.got)*100)/100); r.state=r.left<=0.5?"paid":r.got>0.5?"part":"none"; });
+  return ALLOC_CACHE.m[eid]=res;
+}
+function allocVersion(){ return (S.fin?S.fin.at:"")+"|"+(S.asOf||"")+"|"+D.invoices.length+"|"+JSON.stringify(S.inv||{}).length+"|"+JSON.stringify(S.contract||{}).length; }
+const finInv = v => (S.fin ? (finAlloc(v.entity).inv[v.id]||null) : null);
+/* ---------- V1.7 contracts: New / Renewal / Upsell, from the Order Book (Contract Period, Renewal Date, New/Renewal) + manual edits ---------- */
+const MON_ANY={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,agu:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+function parseDatePart(t, isEnd){   // "05 Jul'23", "Jul 2023", "31 Oct'25", "16 May'24"
+  const m=String(t||"").match(/(\d{1,2})?\s*([A-Za-z]{3,4})[a-z]*[\s'’.\-]*(\d{4}|\d{2})\b/);
+  if(!m) return null; const mo=MON_ANY[m[2].toLowerCase()]||MON_ANY[m[2].slice(0,3).toLowerCase()]; if(!mo) return null;
+  let y=+m[3]; if(y<100) y+=2000;
+  const last=new Date(Date.UTC(y,mo,0)).getUTCDate(); const d=m[1]?Math.min(+m[1],last):(isEnd?last:1);
+  return `${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+}
+function parseContract(str){
+  if(!str) return null; const parts=String(str).split(/\s*[-–]\s*(?=\d{1,2}\s*[A-Za-z]|[A-Za-z]{3})|\s+to\s+/i).map(x=>x.trim()).filter(Boolean);
+  const start=parseDatePart(parts[0],false), end=parts[1]?parseDatePart(parts[1],true):null;
+  return start?{start,end}:null;
+}
+function normType(t){ t=String(t||"").toLowerCase(); return /upsell/.test(t)?"Upsell":/renew/.test(t)&&!/new\s*\//.test(t)?"Renewal":/renew/.test(t)?"Renewal":/new/.test(t)?"New":null; }
+function contractsOf(eid){   // manual list (S.contract) wins over the Order Book; each contract closes when the next one starts
+  const e=E[eid]; if(!e) return [];
+  const man=S.contract&&S.contract[eid];
+  const list=(man&&Array.isArray(man.list)?man.list:(e.ob_contracts||[])).filter(c=>c&&c.start).map(c=>({...c})).sort((a,b)=>a.start.localeCompare(b.start));
+  list.forEach((c,i)=>{ const nx=list[i+1]; c.effEnd=c.end||null; if(nx && (!c.effEnd || c.effEnd>=nx.start)){ c.effEnd=plus(nx.start,-1); c.replacedBy=nx.type||"next"; } });
+  return list;
+}
+const contractLost = eid => !!(S.contract&&S.contract[eid]&&S.contract[eid].lost);
+function invKind(v){   // contracted | projected | nocontract
+  const o=S.inv&&S.inv[v.id]; if(o&&o.kind) return o.kind;
+  const cs=contractsOf(v.entity); if(!cs.length) return contractLost(v.entity)?"projected":"nocontract";
+  const ym=v.year*100+v.month, Y=d=>+d.slice(0,4)*100+ +d.slice(5,7);
+  if(ym<Y(cs[0].start)) return "contracted";
+  // within a contract, or in the gap just before the next one starts (advance billing for a renewal) = contracted;
+  // only months after the LAST contract has ended are projected
+  const last=cs[cs.length-1];
+  return (last.effEnd && ym>Y(last.effEnd)) ? "projected" : "contracted";
+}
 /* ---------- reminder engine ---------- */
-const stepById = id => S.steps.find(x=>x.id===id);
+const stepById = id => FIXED_STEPS[id] || S.steps.find(x=>x.id===id);
 const remSet = v => S.rem.inv[v.id] ? {set:S.rem.inv[v.id], source:"invoice"} : S.rem.ent[v.entity] ? {set:S.rem.ent[v.entity], source:"client"} : {set:S.rem.all, source:"default"};
 const entRemSet = id => S.rem.ent[id] ? {set:S.rem.ent[id], source:"client"} : {set:S.rem.all, source:"default"};
 function stepDate(v, st){
   if(st.id==="R1") return v.alert_date;
+  if(st.renewal) return plus(v.invoice_date,-st.n);
   if(st.kind==="pre"){
     if(st.unit==="m"){ let y=v.year, m=v.month-st.n; while(m<1){m+=12;y--;} return `${y}-${String(m).padStart(2,"0")}-01`; }
     return plus(v.invoice_date,-st.n);
@@ -571,13 +749,21 @@ function stepDate(v, st){
   const due=dueDateOf(v); return due ? plus(due, st.n) : null;
 }
 function schedule(v){   // every reminder that applies to this invoice, in date order
-  const list=[{st:stepById("R1"), on:null}].concat(Object.entries(remSet(v).set).map(([id,on])=>({st:stepById(id), on})).filter(x=>x.st));
+  if(v.renewal) return [{st:FIXED_STEPS.RN90, on:null, date:stepDate(v,FIXED_STEPS.RN90)}];
+  const list=[{st:stepById("R1"), on:null},{st:FIXED_STEPS.C25, on:null}].concat(Object.entries(remSet(v).set).map(([id,on])=>({st:stepById(id), on})).filter(x=>x.st));
   return list.map(x=>({...x, date:stepDate(v,x.st)})).sort((a,b)=>(a.st.kind===b.st.kind?0:a.st.kind==="pre"?-1:1)||(a.date||"9999").localeCompare(b.date||"9999"));
 }
 const sentFor = (v, st) => S.sent.find(s=>s.id===v.id && (s.step||"R1")===st.id && !s.dupe) || S.sent.find(s=>s.id===v.id && (s.step||"R1")===st.id) || null;
 function stepState(v, x){   // sent | due | scheduled | skipped | missed | stopped | na
   const st=x.st, s=S.status[v.id];
   if(!v.tracked) return "na";
+  if(st.renewal){ if(sentFor(v,st)) return "sent"; if(x.date>S.asOf) return "scheduled"; return v.invoice_date<S.asOf ? "missed" : "due"; }
+  if(invKind(v)==="projected" && !sentFor(v,st)) return "projected";   // V1.7: no alerts for invoices outside a signed contract
+  if(st.confirm){
+    if(sentFor(v,st)) return "sent";
+    if(!["Upcoming","Alert Sent"].includes(s) || (S.conf&&S.conf[v.id])) return "stopped";
+    if(x.date>S.asOf) return "scheduled";
+    return v.invoice_date<=S.asOf ? "missed" : "due"; }
   if(st.id==="R1"){   // main alert keeps the V1.5 rule: status Upcoming + date reached = due (re-opened alerts become due again)
     if(s==="Upcoming") return v.alert_date<=S.asOf ? "due" : "scheduled";
     return sentFor(v,st) ? "sent" : "stopped"; }
@@ -597,9 +783,17 @@ function stepState(v, x){   // sent | due | scheduled | skipped | missed | stopp
   if(later) return "missed";
   return "due";
 }
-const STATE_LABEL = {sent:"Sent",due:"Due",scheduled:"Scheduled",skipped:"Skipped (date was before it was switched on)",missed:"Missed (a later reminder or the invoice date came first)",stopped:"Stopped (status changed)",na:"—"};
+const STATE_LABEL = {projected:"Not sent — projected (outside a signed contract)",sent:"Sent",due:"Due",scheduled:"Scheduled",skipped:"Skipped (date was before it was switched on)",missed:"Missed (a later reminder or the invoice date came first)",stopped:"Stopped (status changed)",na:"—"};
+function renewalItems(){   // one pseudo-item per current client whose latest contract has an end date
+  const out=[];
+  D.entities.forEach(e=>{ if(!isCurrent(e) || contractLost(e.id)) return; const cs=contractsOf(e.id); const c=cs[cs.length-1];
+    if(!c || !c.end) return; const end=c.end, y=+end.slice(0,4), m=+end.slice(5,7);
+    out.push({id:"RN-"+e.id+"-"+end, entity:e.id, year:y, month:m, invoice_date:end, alert_date:plus(end,-90), amount:0, tracked:true, renewal:true, contract:c}); });
+  return out;
+}
 function dueItems(){
   const out=[]; D.invoices.forEach(v=>{ if(!v.tracked) return; schedule(v).forEach(x=>{ if(stepState(v,x)==="due") out.push({v, st:x.st, date:x.date}); }); });
+  renewalItems().forEach(v=>{ const x=schedule(v)[0]; if(stepState(v,x)==="due") out.push({v, st:x.st, date:x.date}); });
   return out.sort((a,b)=>a.v.invoice_date.localeCompare(b.v.invoice_date)||E[a.v.entity].name.localeCompare(E[b.v.entity].name)||a.date.localeCompare(b.date));
 }
 const remCount = set => ({pre:1+Object.keys(set).filter(id=>stepById(id)&&stepById(id).kind==="pre").length, post:Object.keys(set).filter(id=>stepById(id)&&stepById(id).kind==="post").length});
@@ -617,8 +811,13 @@ async function api(action, payload){
   try{ return JSON.parse(txt); }
   catch(e){ return {ok:false, error:"The email service didn’t return a valid answer (HTTP "+res.status+"). Usually the deployment’s access isn’t set to “Anyone”, or the URL isn’t the one ending in /exec."}; }
 }
+function fixedRecipients(e){   // V1.7: confirm & renewal alerts go To the Account Manager and Supporting person, no CC (finance is not copied)
+  const ps=[person(amKey(e)), person(sbKey(e))].filter(p=>p&&p.email&&p.active!==false), seen=new Set(), to=[];
+  ps.forEach(p=>{ const k=p.email.toLowerCase(); if(!seen.has(k)){ seen.add(k); to.push({name:p.name,email:p.email}); } });
+  return {to, cc:[], missing: !person(amKey(e)) ? "No Account Manager assigned" : null};
+}
 function buildEmail(v, tpl, st){
-  const e = E[v.entity], r = recipients(e), t = tpl || tplForStep(v, st), tm = effTest();
+  const e = E[v.entity], r = st&&st.fixed&&st.tpl ? fixedRecipients(e) : recipients(e), t = tpl || tplForStep(v, st), tm = effTest();
   const from = connected() ? {name:"NEXUS", email:S.conn.info.account, note:"until nexus@univariety.com is set up"} : D.sender;
   const actualTo = tm ? [{name:"Test recipient", email:testTo()}] : r.to;
   return {from, subject:(tm&&connected()?"[TEST] ":"")+fill(t.subject,v,st), body:fill(t.body,v,st), template:t.name, step:st?st.id:"R1",
@@ -627,6 +826,9 @@ function buildEmail(v, tpl, st){
 function blockReason(v, st){
   const s = S.status[v.id];
   if (!v.tracked) return "Before system start (Nov 2026)";
+  if (v.renewal){ const x=schedule(v)[0], state=stepState(v,x); if(state!=="due") return state==="scheduled"?"Not due yet ("+fmtDate(x.date)+")":STATE_LABEL[state];
+    if (!S.master) return "Email system is OFF"; if (!S.entOn[v.entity]) return "Alerts are OFF for this client"; return fixedRecipients(E[v.entity]).missing; }
+  if (invKind(v)==="projected") return "Projected — outside a signed contract (record the renewal to enable alerts)";
   if (CLOUD && !connected()) return "Gmail not connected — see Settings → Email connection";
   if (!st || st.id==="R1"){
     if (s!=="Upcoming") return s==="Alert Sent" ? "Alert already sent" : "Status is "+s;
@@ -637,7 +839,8 @@ function blockReason(v, st){
   }
   if (!S.master) return "Email system is OFF";
   if (!S.entOn[v.entity]) return "Alerts are OFF for this client";
-  if (recipients(E[v.entity]).missing) return recipients(E[v.entity]).missing;
+  if (st && st.fixed && st.tpl){ if(fixedRecipients(E[v.entity]).missing) return fixedRecipients(E[v.entity]).missing; }
+  else if (recipients(E[v.entity]).missing) return recipients(E[v.entity]).missing;
   return null;
 }
 const isDue = v => v.tracked && S.status[v.id]==="Upcoming" && v.alert_date<=S.asOf;   // the main (2-month) alert
@@ -696,15 +899,32 @@ function requestStatus(id, to){
     <p class="sub" style="margin:0 0 6px">${esc(E[v.entity].name)} · ${shortMY(v)} · ${inr(v.amount)}</p>
     ${to==="Paid / Collected"&&!d.raised?`<p class="why">No “Invoice Raised” date is recorded for this invoice, so collection time can’t be calculated. You can still mark it collected.</p>`:""}
     <label class="fld" for="stDate">Date</label><input class="inp" type="date" id="stDate" value="${def}" max="${S.asOf}">
+    ${to==="Paid / Collected"?(()=>{ const got=payGot(id), left=Math.max(0,Math.round((netAmount(v)-got)*100)/100);
+      return `${got?`<p class="why">Already recorded: ${inr(got)} received.</p>`:""}
+      <label class="fld" for="stAmt">Amount received now (₹, without GST)</label><input class="inp" id="stAmt" inputmode="decimal" value="${left}">
+      <label class="fld" for="stRef">Payment reference <span class="why">(UTR / cheque / receipt no. — optional)</span></label><input class="inp" id="stRef" maxlength="60">
+      <div id="stPart" class="hidden"><label class="fld" for="stExp">Balance expected by <span class="why">(as finance expects)</span></label><input class="inp" type="date" id="stExp" min="${S.asOf}"></div>
+      <p class="why" id="stHint"></p>`; })():""}
     <div class="err" id="stErr"></div>
     <div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="stOk">Save</button></div>`,
-  (root,close)=>root.querySelector("#stOk").onclick=()=>{
+  (root,close)=>{ const amtEl=root.querySelector("#stAmt");
+   if(amtEl){ const hint=()=>{ const a=parseAmt(amtEl.value), left=netAmount(v)-payGot(id)-(a||0); const part=a!=null&&left>0.5;
+     root.querySelector("#stPart").classList.toggle("hidden",!part);
+     root.querySelector("#stHint").textContent = a==null?"":part?`Part payment — ${inr(left)} will still be open; the invoice stays as Invoice Raised.`:"Paid in full — the invoice becomes Paid / Collected."; };
+     amtEl.oninput=hint; hint(); }
+   root.querySelector("#stOk").onclick=()=>{
     const val=root.querySelector("#stDate").value;
     if(!val){root.querySelector("#stErr").textContent="Pick a date.";return;}
     if(val>S.asOf){root.querySelector("#stErr").textContent="Date can’t be in the future.";return;}
     if(to==="Paid / Collected"&&d.raised&&val<d.raised){root.querySelector("#stErr").textContent="Collection date can’t be before the raised date ("+fmtDate(d.raised)+").";return;}
+    if(amtEl){ const a=parseAmt(amtEl.value); if(a==null||a<=0){ root.querySelector("#stErr").textContent="Enter the amount received."; return; }
+      const left=netAmount(v)-payGot(id)-a, ref=root.querySelector("#stRef").value.trim(), exp=root.querySelector("#stExp").value||null;
+      S.pay=S.pay||{}; const pr=S.pay[id]||{parts:[]}; pr.parts=(pr.parts||[]).concat([{date:val, amount:a, ref:ref||null, by:S.user, at:nowStamp()}]); pr.expectedBy=left>0.5?exp:null; S.pay[id]=pr;
+      if(left>0.5){ root.innerHTML=""; S.history.unshift({ts:nowStamp(),id,from:"",to:`Part payment ${inr(a)} received${ref?" (ref "+ref+")":""} · ${inr(left)} open${exp?" · expected by "+fmtDate(exp):""}`,date:val,by:S.user});
+        if(["Upcoming","Alert Sent"].includes(S.status[id])) applyStatus(id,"Invoice Raised",d.raised||val); else { save(); render(); }
+        close(); success(`Part payment recorded: ${E[v.entity].name} · ${shortMY(v)}`); return; } }
     root.innerHTML=""; done(val);
-  });
+  }; });
 }
 function toggleEnt(id,on){ S.entOn[id]=on; S.history.unshift({ts:nowStamp(),id:null,ent:id,from:on?"Alerts OFF":"Alerts ON",to:on?"Alerts ON":"Alerts OFF",by:S.user}); save(); render(); success(`Alerts ${on?"ON":"OFF"} for ${E[id].name}`); }
 function recordSent(v, m, extra, st){
@@ -743,8 +963,8 @@ async function sendReal(list0, resend){
   const m=await refreshMode();
   if(!m.ok){ list.forEach(it=>out.failed.push({v:it.v,st:it.st,error:m.error})); return out; }
   if(m.changed){ out.modeChanged=true; return out; }
-  for(let i=0;i<list.length;i+=20){
-    const chunk=list.slice(i,i+20);
+  for(let i=0;i<list.length;i+=SEND_BATCH){
+    const chunk=list.slice(i,i+SEND_BATCH);
     const r=await api("send",{emails:chunk.map(it=>payloadFor(it,resend))});
     if(!r.ok){ chunk.forEach(it=>out.failed.push({v:it.v,st:it.st,error:r.error})); continue; }
     if(r.quotaLeft!=null) S.conn.info.quotaLeft=r.quotaLeft;
@@ -792,8 +1012,15 @@ function previewInvoice(v, st){
   const isR1 = st.id==="R1", m=buildEmail(v,null,st), why=blockReason(v,st), prior=isR1?lastSent(v.id):sentFor(v,st);
   modal(`<h3>Email preview${isR1?"":" — reminder"}</h3>${!isR1?`<p class="why" style="margin:0 0 6px"><span class="flag">${esc(stepLabel(st))}</span></p>`:""}${mailHtml(m)}${why?`<p class="why">Cannot send: ${esc(why)}</p>`:""}${prior?`<p class="testnote" style="margin-top:8px">This ${isR1?"alert":"reminder"} was already sent on ${esc(fmtDate(prior.date))}.</p>`:""}
     ${connected()?`${!effTest()?`<div class="testnote" style="margin-top:10px;background:rgba(208,59,59,.12);color:var(--crit)">● <b>LIVE mode.</b> This email will go to the real recipients shown above.</div>`:""}<p class="why" style="margin-top:8px">Connected to Gmail (${esc(S.conn.info.account)}) · ${S.conn.info.quotaLeft} emails left today · mode re-checked just before sending.</p>`:(CLOUD?`<p class="why" style="margin-top:8px">Gmail is not connected, so emails can’t be sent. See Settings → Email connection.</p>`:`<p class="why" style="margin-top:8px">Not connected to Gmail — sending is simulated. Connect in Settings → Email connection.</p>`)}
-    <div class="foot"><button class="btn" data-close>Close</button><button class="btn primary" id="mSend" ${why?"disabled":""}>Send ${effTest()?"test ":""}email${connected()?" via Gmail":" (simulated)"}</button></div>`,
-  (root,close)=>{const b=root.querySelector("#mSend"); if(b) b.onclick=async()=>{
+    <div class="foot"><button class="btn" data-close>Close</button>${prior&&can("resend")&&connected()?`<button class="btn" id="mAgain" title="Super admin only — sends this email again and logs it">Send again</button>`:""}<button class="btn primary" id="mSend" ${why?"disabled":""}>Send ${effTest()?"test ":""}email${connected()?" via Gmail":" (simulated)"}</button></div>`,
+  (root,close)=>{const ag=root.querySelector("#mAgain"); if(ag) ag.onclick=async()=>{
+    if(!confirm("Send this email again to the recipients shown? It is logged in the change history.")) return;
+    ag.disabled=true; ag.textContent="Sending…"; const keep=S.status[v.id];
+    const out=await sendReal([{v,st}], true); close();
+    if(out.modeChanged){ modeChanged(); return; }
+    if(isR1&&keep&&S.status[v.id]!==keep) S.status[v.id]=keep;   // sending again never changes the status
+    if(out.sent.length){ S.history.unshift({ts:nowStamp(),id:v.renewal?null:v.id,ent:v.entity,from:"",to:"Email sent again ("+stepLabel(st)+") by super admin",by:S.user}); save(); render(); success("Sent again"); } else showFailures(out); };
+   const b=root.querySelector("#mSend"); if(b) b.onclick=async()=>{
     const what=(isR1?"Alert":"Reminder");
     if(!connected()){doSend({v,st});save();close();success(`${what} sent for ${E[v.entity].name} · ${shortMY(v)}`);return;}
     b.disabled=true; b.textContent="Sending…";
@@ -806,8 +1033,8 @@ function previewInvoice(v, st){
 function sendAllDue(){
   const due=dueItems(), ok=due.filter(it=>!blockReason(it.v,it.st)), skip=due.filter(it=>blockReason(it.v,it.st));
   const reasons={}; skip.forEach(it=>{const r=blockReason(it.v,it.st);reasons[r]=(reasons[r]||0)+1;});
-  const nR=ok.filter(it=>it.st.id==="R1").length, nP=ok.filter(it=>it.st.id!=="R1"&&it.st.kind==="pre").length, nO=ok.filter(it=>it.st.kind==="post").length;
-  modal(`<h3>Send all due emails</h3><p>${plural(ok.length,"email")} will be sent${connected()?" via Gmail":" (simulated)"}${effTest()?` <b>to ${esc(testTo())} only (test mode)</b>`:""}: ${[nR?plural(nR,"main alert"):"",nP?plural(nP,"reminder"):"",nO?plural(nO,"overdue reminder"):""].filter(Boolean).join(", ")||"none"}.</p>
+  const nR=ok.filter(it=>it.st.id==="R1").length, nP=ok.filter(it=>it.st.id!=="R1"&&it.st.kind==="pre").length, nO=ok.filter(it=>it.st.kind==="post").length, nRn=ok.filter(it=>it.st.renewal).length;
+  modal(`<h3>Send all due emails</h3><p>${plural(ok.length,"email")} will be sent${connected()?" via Gmail":" (simulated)"}${effTest()?` <b>to ${esc(testTo())} only (test mode)</b>`:""}: ${[nR?plural(nR,"main alert"):"",nP?plural(nP,"reminder"):"",nO?plural(nO,"overdue reminder"):"",nRn?plural(nRn,"renewal alert"):""].filter(Boolean).join(", ")||"none"}.</p>
    ${skip.length?`<p class="why">${plural(skip.length,"due email")} will be skipped: ${Object.entries(reasons).map(([r,n])=>esc(r)+" ("+n+")").join(", ")}.</p>`:""}
    <div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="mAll" ${ok.length?"":"disabled"}>Send ${ok.length}${connected()?" via Gmail":" (simulated)"}</button></div>`,
   (root,close)=>{const b=root.querySelector("#mAll"); b&&(b.onclick=async()=>{
@@ -826,6 +1053,10 @@ function statusSelect(v){
   return `<select class="status" data-inv="${esc(v.id)}" aria-label="Status for ${esc(E[v.entity].name)} ${shortMY(v)}">${STATUSES.map(s=>`<option ${S.status[v.id]===s?"selected":""}>${s}</option>`).join("")}</select>`;
 }
 function invoiceRow(v, st){
+  if(v.renewal){ const e=E[v.entity], why=blockReason(v,st), pv=v.id+"|"+st.id;
+    return `<div class="row"><div><div class="nm"><a class="lnk" data-client="${e.id}">${esc(e.name)}</a> <span class="flag">Renewal due</span></div>
+      <div class="meta"><span>${esc(v.contract.type||"Contract")} ends ${fmtDate(v.invoice_date)}</span><span>Alert ${fmtDate(v.alert_date)}</span><span>${daysTo(v.invoice_date)} days left</span><span>AM ${esc(amName(e))}</span><span>Support ${esc(sbName(e))}</span></div></div>
+      <div class="amt">Contract</div><div class="acts"><button class="btn sm" data-prev="${esc(pv)}">Preview email</button><button class="btn sm primary" data-prev="${esc(pv)}" ${why?"disabled":""}>Send</button>${why?`<span class="why">${esc(why)}</span>`:""}</div></div>`; }
   const e=E[v.entity], s=S.status[v.id], isR1=!st||st.id==="R1", why=blockReason(v,st), pv=isR1?v.id:v.id+"|"+st.id;
   const rs=v.tracked?remSet(v):null, rc=rs?remCount(rs.set):null;
   return `<div class="row">
@@ -851,7 +1082,7 @@ function lastUpdatedText(){ const m=S.dataMeta; return m ? `Last updated: ${esc(
 function top5(title, color, icon, items, fmt, empty){
   const max=Math.max(1,...items.map(x=>x.w));
   return `<div class="t5"><div class="hd"><b>${esc(title)}</b><span class="ic" style="background:${color}">${icon}</span></div>
-   ${items.length?items.map(x=>`<div class="it" ${x.ent?`data-client="${x.ent}"`:""} title="${esc(x.name)}"><span class="nm">${esc(x.name)}</span><span class="bar"><i style="width:${Math.max(4,Math.round(x.w/max*100))}%;background:${color}"></i></span><span class="val">${fmt(x)}</span></div>`).join(""):`<div class="none">${esc(empty)}</div>`}</div>`;
+   ${items.length?items.map(x=>`<div class="it" ${x.v?`data-gotoinv="${esc(x.v.id)}"`:x.ent?`data-client="${x.ent}"`:""} title="${esc(x.name)}"><span class="nm">${esc(x.v?E[x.v.entity].name:x.name)}${x.v?`<small>${shortMY(x.v)} · invoice date ${fmtDate(x.v.invoice_date)}${x.sub?" · "+esc(x.sub):""}</small>`:""}</span><span class="bar"><i style="width:${Math.max(4,Math.round(x.w/max*100))}%;background:${color}"></i></span><span class="val">${fmt(x)}</span></div>`).join(""):`<div class="none">${esc(empty)}</div>`}</div>`;
 }
 const PERIODS = [["month","This month"],["fy","This financial year"],["all","All tracked"]];
 function periodRange(p){
@@ -895,11 +1126,11 @@ function viewOverview(){
   const on=D.entities.filter(e=>S.entOn[e.id]).length;
   const nb=S.changesSinceBackup||0;
   const tab=S.ovTab||"overview";
-  const head=pageHead("Invoice Dashboard", `${can("upload")?`<button class="btn-teal" data-goto="upload">${ICO.upload} Upload Order Book</button>`:""}<span class="synced">${lastUpdatedText()}</span>`);
+  const head=setupBanner()+pageHead("Invoice Dashboard", `<span class="synced">${lastUpdatedText()}</span> <button class="btn sm" data-v17="fullXls" title="Every invoice, client, contract, balance, email and confirmation in one Excel file">⬇ Full report (Excel)</button>`);
   // top-5 cards
-  const big=[...open90].sort((a,b)=>b.amount-a.amount).slice(0,5).map(v=>({name:E[v.entity].name+" · "+shortMY(v),ent:v.entity,w:v.amount,v}));
-  const nxt=D.invoices.filter(v=>v.tracked&&S.status[v.id]==="Upcoming"&&daysTo(v.alert_date)>0).sort((a,b)=>a.alert_date.localeCompare(b.alert_date)).slice(0,5).map(v=>({name:E[v.entity].name+" · "+shortMY(v),ent:v.entity,w:Math.max(1,61-daysTo(v.alert_date)),d:daysTo(v.alert_date)}));
-  const odl=[...od].sort((a,b)=>overdueDays(b)-overdueDays(a)).slice(0,5).map(v=>({name:E[v.entity].name+" · "+shortMY(v),ent:v.entity,w:overdueDays(v),d:overdueDays(v)}));
+  const big=[...open90].filter(v=>invKind(v)!=="projected").sort((a,b)=>b.amount-a.amount).slice(0,5).map(v=>({name:E[v.entity].name+" · "+shortMY(v),ent:v.entity,w:v.amount,v}));
+  const nxt=D.invoices.filter(v=>v.tracked&&S.status[v.id]==="Upcoming"&&invKind(v)!=="projected"&&daysTo(v.alert_date)>0).sort((a,b)=>a.alert_date.localeCompare(b.alert_date)).slice(0,5).map(v=>({name:E[v.entity].name+" · "+shortMY(v),ent:v.entity,v,sub:"alert "+fmtDate(v.alert_date),w:Math.max(1,61-daysTo(v.alert_date)),d:daysTo(v.alert_date)}));
+  const odl=[...od].sort((a,b)=>overdueDays(b)-overdueDays(a)).slice(0,5).map(v=>({name:E[v.entity].name+" · "+shortMY(v),ent:v.entity,v,w:overdueDays(v),d:overdueDays(v)}));
   const byAm={}; D.invoices.filter(v=>v.tracked&&OPEN.has(S.status[v.id])&&daysTo(v.invoice_date)<=365).forEach(v=>{const a=amName(E[v.entity]);byAm[a]=(byAm[a]||0)+v.amount;});
   const ams=Object.entries(byAm).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([a,s])=>({name:a,w:s}));
   const cards=`<div class="t5grid">
@@ -910,7 +1141,7 @@ function viewOverview(){
   const dueList=`<div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;flex:1">Due now</h2><button class="btn primary" id="sendAll" ${due.length?"":"disabled"}>Send all due…</button></div>
    <p class="sub" style="margin-top:6px">Main alerts whose date is reached and status is still Upcoming (includes the backlog from Nov ’26), plus any extra reminders and overdue reminders due today. Mark invoices already raised so the main alert drops off.</p>
    <div class="list">${due.length?due.map(it=>invoiceRow(it.v,it.st)).join(""):`<div class="empty">Nothing due today.</div>`}</div>`;
-  const n90=`<p class="sub">Open invoices dated in the next 90 days.</p><div class="list">${open90.length?open90.sort((a,b)=>a.invoice_date.localeCompare(b.invoice_date)).map(invoiceRow).join(""):`<div class="empty">No open invoices in the next 90 days.</div>`}</div>`;
+  const n90=`<p class="sub">Open invoices dated in the next 90 days.</p><div class="list">${open90.length?open90.sort((a,b)=>a.invoice_date.localeCompare(b.invoice_date)).map(v=>invoiceRow(v)).join(""):`<div class="empty">No open invoices in the next 90 days.</div>`}</div>`;
   return `${head}
   ${(S.sent.length||S.history.length)&&(!S.lastBackup||nb>=20)?`<div class="banner" style="background:rgba(255,193,7,.18)"><span>⚠</span><div style="flex:1"><b>${S.lastBackup?nb+" changes since your last backup.":"Your activity has never been backed up."}</b> It lives only in this browser — download a backup to keep it safe.</div><button class="btn sm" data-stab-go="backup">Back up now</button></div>`:""}
   <div class="kpis">
@@ -923,14 +1154,14 @@ function viewOverview(){
     <div class="stat purple"><div class="k">Raised, within 30 days</div><div class="v">${raised.length}</div><div class="s">${inr(sum(raised))}</div></div>
     <div class="stat blue"><div class="k">Average raised → collected</div><div class="v">${cyc.length?plural(Math.round(cyc.reduce((a,b)=>a+b,0)/cyc.length),"day"):"—"}</div><div class="s">${cyc.length?"across "+plural(cyc.length,"collected invoice"):"No collections recorded yet"}</div></div>
   </div>
-  <div class="card">
+  ${can("system")?`<div class="card">
     <div class="switch-row"><div class="txt"><div class="t1">Email system</div><div class="t2">${S.master?"ON — due alerts can be sent for clients that are switched on":"OFF — no email will be sent from anywhere in NEXUS"}</div></div><label class="tgl"><input type="checkbox" id="swMaster" ${S.master?"checked":""}><span></span></label></div>
     ${connected()?`<div class="switch-row"><div class="txt"><div class="t1">Test mode <span class="flag">Set in Gmail script</span></div><div class="t2">${S.conn.info.testMode?"ON — every email goes only to "+esc(S.conn.info.testRecipient):"OFF — LIVE: emails go to Account Managers, Supporting persons and Finance"}. Connected as ${esc(S.conn.info.account)} · ${S.conn.info.quotaLeft} emails left today.</div></div><button class="btn sm" data-stab-go="connection">Details</button></div>`
     :`<div class="switch-row"><div class="txt"><div class="t1">Test mode</div><div class="t2">${S.testMode?"ON — every email goes only to "+esc(D.test_recipient):"OFF — emails go to Account Managers, Supporting persons and Finance"} · Gmail not connected, sending is simulated</div></div><label class="tgl"><input type="checkbox" id="swTest" ${S.testMode?"checked":""}><span></span></label></div>`}
-    <div class="switch-row"><div class="txt"><div class="t1">Client alerts</div><div class="t2">${on} of ${D.entities.length} billing clients switched on · emails sent from ${esc(D.sender.email)}</div></div><button class="btn sm" data-goto="clients">Manage</button></div>
-  </div>
+    <div class="switch-row"><div class="txt"><div class="t1">Client alerts</div><div class="t2">${on} of ${D.entities.length} billing clients switched on · emails sent from ${esc(D.sender.email)}</div></div><button class="btn sm" data-stab-go="alerts">Manage</button></div>
+  </div>`:""}
   <div class="ntabs">${[["overview","Overview"],["due","Due now ("+due.length+")"],["next90","Next 90 days ("+open90.length+")"]].map(([k,l])=>`<button class="${tab===k?"on":""}" data-ovtab="${k}">${l}</button>`).join("")}</div>
-  ${tab==="due"?dueList:tab==="next90"?n90:statusSummary()+cards}`;
+  ${tab==="due"?dueList:tab==="next90"?n90:cashflowChart()+cards}`;
 }
 const AMT = {"le5":[0,500000,"Up to ₹5 Lakh"],"5to10":[500000,1000000,"₹5–10 Lakh"],"10to20":[1000000,2000000,"₹10–20 Lakh"],"gt20":[2000000,Infinity,"Above ₹20 Lakh"]};
 function filteredInvoices(){
@@ -950,7 +1181,10 @@ function filteredInvoices(){
     if (f.am && amKey(e)!==f.am) return false;
     if (f.sb && sbKey(e)!==f.sb) return false;
     if (f.amt){ const [lo,hi]=AMT[f.amt]; if(f.amt==="le5"? v.amount>hi : !(v.amount>lo && v.amount<=hi)) return false; }
-    if (q && !(e.name.toLowerCase().includes(q)||e.members.some(m=>m.toLowerCase().includes(q)))) return false;
+    if (f.kind && ((f.kind==="projected")!==(invKind(v)==="projected"))) return false;
+    if (f.pay){ const r=finInv(v); const st=r?r.state:"none"; if(st!==f.pay) return false; }
+    const ym=v.invoice_date.slice(0,7); if (f.mfrom && ym<f.mfrom) return false; if (f.mto && ym>f.mto) return false;
+    if (q && !(e.name.toLowerCase().includes(q)||e.members.some(m=>m.toLowerCase().includes(q))||(v.ref&&v.ref.toLowerCase().includes(q))||finLines(e.id).some(l=>(String(l.date||"").slice(0,7)===ym)&&(String(l.no).toLowerCase().includes(q)||l.name.toLowerCase().includes(q))))) return false;
     return true;
   }).sort((a,b)=>a.invoice_date.localeCompare(b.invoice_date)||E[a.entity].name.localeCompare(E[b.entity].name));
 }
@@ -958,25 +1192,28 @@ function viewAlerts(){
   const f=S.f, list=filteredInvoices();
   const ams=[...new Set(D.entities.map(amKey))].filter(Boolean).sort((a,b)=>pName(a).localeCompare(pName(b))), sbs=[...new Set(D.entities.map(sbKey))].filter(Boolean).sort((a,b)=>pName(a).localeCompare(pName(b)));
   const opt=(val,cur,label)=>`<option value="${esc(val)}" ${cur===val?"selected":""}>${esc(label)}</option>`;
-  const active=["upcoming","overdue","am","sb","amt","q","bucket","period"].filter(k=>f[k]).length+(f.status!=="open"?1:0);
-  return `<div class="toolbar"><input class="search" id="fq" placeholder="Search client or campus" value="${esc(f.q)}"></div>
-  <div class="filters">
+  const active=["upcoming","overdue","am","sb","amt","q","bucket","period","kind","pay","mfrom","mto"].filter(k=>f[k]).length+(f.status!=="open"?1:0);
+  const open=S.fOpen!==false;
+  return `<div class="toolbar"><input class="search" id="fq" placeholder="Search client, campus, invoice ref or invoice name" value="${esc(f.q)}" style="flex:1"><button class="btn ${open?"":"primary"}" data-v17="fToggle" aria-expanded="${open}">☰ Filters${active?` (${active})`:""}</button></div>
+  <div class="filters ${open?"":"hidden"}">
     <label>Status<select data-f="status">${opt("open",f.status,"All open")}${opt("all",f.status,"All statuses")}${STATUSES.map(s=>opt(s,f.status,s)).join("")}${opt("Historical",f.status,"Before Nov ’26")}</select></label>
     <label>Upcoming (invoice date)<select data-f="upcoming">${opt("",f.upcoming,"Any")}${opt("30",f.upcoming,"Next 30 days")}${opt("60",f.upcoming,"Next 60 days")}${opt("90",f.upcoming,"Next 90 days")}${opt("custom",f.upcoming,"Custom range…")}</select></label>
     <label>Overdue (past the 30-day due date)<select data-f="overdue">${opt("",f.overdue,"Any")}${opt("15",f.overdue,"By 15 days or more")}${opt("30",f.overdue,"By 30 days or more")}${opt("60",f.overdue,"By 60 days or more")}</select></label>
     <label>Account Manager<select data-f="am">${opt("",f.am,"All")}${ams.map(a=>opt(a,f.am,pName(a))).join("")}</select></label>
     <label>Supporting person<select data-f="sb">${opt("",f.sb,"All")}${sbs.map(a=>opt(a,f.sb,pName(a))).join("")}</select></label>
     <label>Amount<select data-f="amt">${opt("",f.amt,"Any")}${Object.entries(AMT).map(([k,[, ,l]])=>opt(k,f.amt,l)).join("")}</select></label>
+    <label>Contract<select data-f="kind">${opt("",f.kind,"Any")}${opt("contracted",f.kind,"Within a contract")}${opt("projected",f.kind,"Projected (no alerts)")}</select></label>
+    <label>Payment (finance data)<select data-f="pay">${opt("",f.pay,"Any")}${opt("paid",f.pay,"Received in full")}${opt("part",f.pay,"Part received")}${opt("none",f.pay,"Nothing received")}</select></label>
+    <div class="rng"><label>Invoice month from<input type="month" data-f="mfrom" value="${esc(f.mfrom||"")}"></label><label>Invoice month to<input type="month" data-f="mto" value="${esc(f.mto||"")}"></label></div>
   </div>
   ${f.bucket||f.period?`<div class="toolbar"><span class="chip on">${f.bucket?esc((BUCKETS.find(b=>b[0]===f.bucket)||[,""])[1]):"All states"}${f.period?" · "+esc(PERIODS.find(x=>x[0]===f.period)[1]):""}</span><button class="btn sm" id="fBucketClear">✕ Remove</button></div>`:""}
   ${f.upcoming==="custom"?`<div class="range"><label>From<input type="date" data-f="from" value="${f.from}"></label><label>To<input type="date" data-f="to" value="${f.to}"></label>${f.from&&f.to&&f.from>f.to?`<span class="err">“From” is after “To”.</span>`:""}</div>`:""}
   <div class="toolbar"><span class="why"><b>${plural(list.length,"invoice")}</b> · ${inr(sum(list))}</span>${active?`<button class="btn sm" id="fReset">Clear filters</button>`:""}</div>
-  <div class="list">${list.length?list.slice(0,400).map(invoiceRow).join(""):`<div class="empty">No invoices match these filters.</div>`}</div>`;
+  <div class="list">${list.length?list.slice(0,400).map(v=>invoiceRow(v)).join(""):`<div class="empty">No invoices match these filters.</div>`}</div>`;
 }
 /* ===================== ORDER BOOK UPLOAD ===================== */
 let UP = null;   // pending import (not saved until applied)
 const MON3 = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
-const SYS_START = (D.system_start||"2026-11").split("-").map(Number);
 const KNOWN_FIX = [{entity:"IMI", y:2028, m:4, from:22004000, to:2204000, note:"Corrected 2,20,04,000 → 22,04,000 (confirmed typo, 15 Nov 2026)"}];
 const normName = s => String(s==null?"":s).replace(/\s+/g," ").trim().toLowerCase();
 const baseNameMap = () => S.nameMap || D.name_map || {};
@@ -1000,7 +1237,8 @@ function parseWorkbook(buf, fileName){
   const res={fileName, rows:[], warnings:[], errors:[], sheet:null, header:null};
   let wb; try{ wb=XLSX.read(buf,{type:"array",cellDates:true,cellFormula:true,sheetStubs:true}); }catch(e){ res.errors.push("This file can’t be read as an Excel or CSV file."); return res; }
   let found=null;
-  for(const sn of wb.SheetNames){
+  const sheetOrder=wb.SheetNames.slice().sort((a,b)=>(/order/i.test(b)?1:0)-(/order/i.test(a)?1:0));
+  for(const sn of sheetOrder){
     const aoa=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:null,blankrows:false});
     for(let r=0;r<Math.min(15,aoa.length);r++){
       const cols=(aoa[r]||[]).map((h,i)=>({i,mo:monthOf(h)})).filter(x=>x.mo);
@@ -1009,10 +1247,22 @@ function parseWorkbook(buf, fileName){
     if(found) break;
   }
   if(!found){ res.errors.push("No header row with month columns (like Jan'26, Feb'26…) was found in any sheet."); return res; }
+  // V1.7: month columns sit side by side, one month each. Finance's file has some mislabelled headers
+  // (e.g. "Aug'23" right after Jul'24 really means Aug'24), so a label that breaks the sequence is read by its position.
+  found.cols.sort((a,b)=>a.i-b.i);
+  for(let k=1;k<found.cols.length;k++){
+    const p=found.cols[k-1], c=found.cols[k];
+    if(c.i!==p.i+1) continue;
+    const exp=p.mo.m===12?{y:p.mo.y+1,m:1}:{y:p.mo.y,m:p.mo.m+1};
+    if(c.mo.y!==exp.y||c.mo.m!==exp.m){ c.label=found.aoa[found.r][c.i]; c.mo=exp; c.fixed=true; }
+  }
+  res.fixedCols=found.cols.filter(c=>c.fixed).map(c=>({label:String(c.label), as:MONTHS[c.mo.m-1].slice(0,3)+" "+c.mo.y}));
+  if(res.fixedCols.length) res.warnings.push(res.fixedCols.length+" month column(s) had a header out of sequence and were read by position (e.g. “"+res.fixedCols[0].label+"” → "+res.fixedCols[0].as+").");
   const hdr=found.aoa[found.r].map(h=>String(h==null?"":h));
   let nameCol=hdr.findIndex(h=>/school|client|institut|name/i.test(h) && !/contract/i.test(h));
   if(nameCol<0){ res.errors.push("Couldn’t find the client name column (expected a header like “Schools Name”)."); return res; }
   const contractCol=hdr.findIndex(h=>/contract\s*period/i.test(h));
+  const renewCol=hdr.findIndex(h=>/renewal\s*date/i.test(h)), typeCol=hdr.findIndex(h=>/new\s*\/\s*renewal/i.test(h));
   res.sheet=found.sn; res.header=found.r+1;
   // formulas without a saved result would silently lose amounts -> refuse the file
   const ws0=wb.Sheets[found.sn]; let noVal=0; const rg=XLSX.utils.decode_range(ws0["!ref"]);
@@ -1029,13 +1279,39 @@ function parseWorkbook(buf, fileName){
       if(a.v<0){ res.warnings.push(`Row ${r+1} (${String(name).trim()}), ${MONTHS[c.mo.m-1].slice(0,3)} ${c.mo.y}: negative amount ${a.v} — skipped.`); return; }
       cells.push({y:c.mo.y, m:c.mo.m, amount:a.v, text:!!a.text});
     });
-    res.rows.push({rowNum:r+1, name:String(name).replace(/\s+/g," ").trim(), norm:normName(name), contract:contractCol>=0&&row[contractCol]?String(row[contractCol]).trim():null, cells});
+    res.rows.push({rowNum:r+1, name:String(name).replace(/\s+/g," ").trim(), norm:normName(name), contract:contractCol>=0&&row[contractCol]?String(row[contractCol]).trim():null,
+      renewal:renewCol>=0&&row[renewCol]?String(row[renewCol]).trim():null, ctype:typeCol>=0&&row[typeCol]?String(row[typeCol]).trim():null, cells});
   }
   if(!res.rows.length) res.errors.push("No client rows found under the header row.");
+  try{ res.finance=parseFinance(wb); }catch(e){ res.warnings.push("Payments sheet could not be read: "+e.message); }
   return res;
 }
-const isTracked = (y,m) => y*100+m >= SYS_START[0]*100+SYS_START[1];
-function alertDateOf(y,m){ const ay=m>2?y:y-1, am=m>2?m-2:m+10; return `${ay}-${String(am).padStart(2,"0")}-01`; }
+function parseFinance(wb){   // finance's "Payments Data" (+ "Invoice Data" for descriptions) — optional part of the same workbook
+  const sn=wb.SheetNames.find(n=>/payment/i.test(n)); if(!sn) return null;
+  const aoa=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:null,blankrows:false});
+  let hr=-1; for(let r=0;r<Math.min(10,aoa.length);r++){ const h=(aoa[r]||[]).map(x=>String(x||"")); if(h.some(x=>/item\s*total/i.test(x))&&h.some(x=>/^balance$/i.test(x.trim()))){ hr=r; break; } }
+  if(hr<0) return {error:"Header row with “Item Total” and “Balance” not found in “"+sn+"”."};
+  const h=aoa[hr].map(x=>x instanceof Date?x:String(x==null?"":x).trim()), col=re=>h.findIndex(x=>typeof x==="string"&&re.test(x));
+  const cD=col(/^date$/i), cNo=col(/^id$|invoice\s*no/i), cN=col(/customer/i), cI=col(/item\s*name/i), cT=col(/item\s*total/i), cB=col(/^balance$/i);
+  const months=h.map((x,i)=>({i,mo:monthOf(x)})).filter(x=>x.mo&&x.i>cB).sort((a,b)=>a.i-b.i);
+  for(let k=1;k<months.length;k++){ const p=months[k-1], c=months[k]; if(c.i!==p.i+1) continue; const exp=p.mo.m===12?{y:p.mo.y+1,m:1}:{y:p.mo.y,m:p.mo.m+1}; if(c.mo.y!==exp.y||c.mo.m!==exp.m) c.mo=exp; }
+  const desc={}; const isn=wb.SheetNames.find(n=>/invoice\s*data/i.test(n));
+  if(isn){ const a2=XLSX.utils.sheet_to_json(wb.Sheets[isn],{header:1,raw:true,defval:null,blankrows:false}); let r2=a2.findIndex(r=>(r||[]).some(x=>/^id$/i.test(String(x||"").trim())));
+    if(r2>=0){ const hh=a2[r2].map(x=>String(x||"")), ci=hh.findIndex(x=>/^id$/i.test(x.trim())), cdx=hh.findIndex(x=>/description/i.test(x)); a2.slice(r2+1).forEach(r=>{ if(r&&r[ci]&&cdx>=0&&r[cdx]) desc[String(r[ci]).trim()]=String(r[cdx]).trim().slice(0,120); }); } }
+  const iso=d=>d instanceof Date&&!isNaN(d)?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`:null;
+  const lines=[], seen=new Set(), unknown={};
+  aoa.slice(hr+1).forEach(r=>{ if(!r||!r[cNo]) return; const date=iso(r[cD]); if(!date) return;
+    const no=String(r[cNo]).trim(), name=String(r[cN]||"").trim(), amt=amountOf(r[cT]).v||0, bal=amountOf(r[cB]).v||0;
+    const pays=months.map(c=>[c.mo.y,c.mo.m,amountOf(r[c.i]).v||0]).filter(x=>x[2]);
+    const key=[no,finNorm(name),amt,JSON.stringify(pays)].join("|"); if(seen.has(key)) return; seen.add(key);   // an exact repeat of a line is counted once
+    const cl=finClient(name);
+    if(cl==="__ignore") return;
+    if(!cl){ if(date>="2026-01-01"||Math.abs(bal)>=1){ const u=unknown[finNorm(name)]=unknown[finNorm(name)]||{name,count:0,amount:0,balance:0,last:""}; u.count++; u.amount+=amt; u.balance+=bal; if(date>u.last) u.last=date; } return; }
+    if(date<"2025-04-01"&&Math.abs(bal)<1) return;   // old and settled: not needed
+    lines.push({no, date, name, client:cl, item:String(r[cI]||"").trim(), desc:desc[no]||"", amount:amt, balance:bal, pays});
+  });
+  return {sheet:sn, lines, unknown:Object.values(unknown).filter(u=>Math.abs(u.balance)>=1||u.amount)};
+}
 const hasActivity = id => (S.status[id] && !["Upcoming","Historical"].includes(S.status[id])) || !!S.dates[id] || S.sent.some(s=>s.id===id) || S.replies.some(r=>r.invoice===id);
 function analyse(){
   const P=UP.parsed, map={...baseNameMap(), ...UP.choices};
@@ -1065,15 +1341,14 @@ function analyse(){
   const byEnt={}; inv.forEach(v=>(byEnt[v.entity]=byEnt[v.entity]||[]).push(v.amount));
   inv.forEach(v=>{ const a=[...byEnt[v.entity]].sort((x,y)=>x-y); const med=a[Math.floor(a.length/2)]; if(a.length>=3 && v.amount>5*med) warn.push(`${(E[v.entity]||UP.newEnts[v.entity]).name} ${shortMY(v)}: ${inr(v.amount)} is more than 5× this client’s usual amount (${inr(med)}). Please check it is not a typo.`); });
   // diff vs current
-  const cur=Object.fromEntries(D.invoices.map(v=>[v.id,v])), nw=Object.fromEntries(inv.map(v=>[v.id,v]));
+  const cur=Object.fromEntries(BASE_INV.map(v=>[v.id,v])), nw=Object.fromEntries(inv.map(v=>[v.id,v]));
   const added=inv.filter(v=>!cur[v.id]), changed=inv.filter(v=>cur[v.id]&&cur[v.id].amount!==v.amount).map(v=>({v,from:cur[v.id].amount}));
   const unchanged=inv.filter(v=>cur[v.id]&&cur[v.id].amount===v.amount).length;
-  const removed=D.invoices.filter(v=>!nw[v.id]);
+  const removed=BASE_INV.filter(v=>!nw[v.id]);
   const unmapped=Object.values(unm).map(u=>({...u, tracked:u.cells.some(c=>isTracked(c.y,c.m)), total:u.cells.reduce((s,c)=>s+c.amount,0),
      next:u.cells.filter(c=>isTracked(c.y,c.m)).sort((a,b)=>a.y*100+a.m-(b.y*100+b.m))[0]})).sort((a,b)=>(b.tracked-a.tracked)||a.name.localeCompare(b.name));
   const blocking=[...P.errors];
-  const needMap=unmapped.filter(u=>u.tracked);
-  if(needMap.length) blocking.push(`${plural(needMap.length,"client name")} with upcoming invoices must be matched before applying.`);
+  // V1.7: names that aren't current clients never block the upload — they are kept in the backend only (no alerts, not in totals)
   if(trackedDups.length && !UP.ackDup) blocking.push(`${plural(trackedDups.length,"billing client")} would get two invoices in the same month (two alerts). Ignore one of the names, or confirm they are separate invoices.`);
   UP.result={inv, added, changed, unchanged, removed, unmapped, dups, trackedDups, warn, fixes, blocking, ignoredRows, ignoredCells,
     total:inv.reduce((s,v)=>s+v.amount,0), cells:P.rows.reduce((s,r)=>s+r.cells.length,0)};
@@ -1116,15 +1391,24 @@ function applyUpload(){
     else if(INV[v.id]&&INV[v.id].amountChange) v.amountChange=INV[v.id].amountChange;
     S.history.unshift({ts:stamp,id:v.id,from:inr(from),to:inr(v.amount),by:S.user+" (Order Book upload)"}); });
   R.inv.forEach(v=>{ if(!R.changed.some(c=>c.v.id===v.id) && INV[v.id] && INV[v.id].amountChange) v.amountChange=INV[v.id].amountChange; });
-  newEnts.forEach(e=>{ D.entities.push(e); S.entOn[e.id]=false; });
+  newEnts.forEach(e=>{ BASE_ENT.push(e); S.entOn[e.id]=false; });
   R.inv.forEach(v=>{ const ent=E[v.entity]||UP.newEnts[v.entity]; if(ent){ (ent.src_rows=ent.src_rows||[]); if(!ent.src_rows.includes(v.src_row)) ent.src_rows.push(v.src_row); } });
-  P.rows.forEach(r=>{ const map={...baseNameMap(),...UP.choices}; const eid=map[r.norm]; const ent=E[eid]||UP.newEnts[eid]; if(ent&&r.contract){ ent.contract_periods=ent.contract_periods||[]; if(!ent.contract_periods.includes(r.contract)) ent.contract_periods.push(r.contract); } });
-  D.invoices=R.inv;
+  const touched=new Set();
+  P.rows.forEach(r=>{ const map={...baseNameMap(),...UP.choices}; const eid=map[r.norm]; const ent=E[eid]||UP.newEnts[eid]; if(!ent) return;
+    if(!touched.has(eid)){ touched.add(eid); ent.contract_periods=[]; ent.ob_contracts=[]; }
+    if(r.contract&&!ent.contract_periods.includes(r.contract)) ent.contract_periods.push(r.contract);
+    const c1=parseContract(r.contract), c2=parseContract(r.renewal), t=normType(r.ctype);
+    if(c1) ent.ob_contracts.push({type:(t==="Upsell"?"Upsell":t==="Renewal"&&!c2?"Renewal":"New"), start:c1.start, end:c1.end, src:"Order Book row "+r.rowNum, raw:r.contract});
+    if(c2&&(!c1||c2.start>c1.start)) ent.ob_contracts.push({type:"Renewal", start:c2.start, end:c2.end, src:"Order Book row "+r.rowNum+" (Renewal Date)", raw:r.renewal});
+  });
+  BASE_INV=R.inv; OVL={inv:S.inv||{}, client:S.client||{}}; applyOverlay();
   reindex(prevRemoved.concat(keepRemoved));
   R.added.forEach(v=>{ S.status[v.id]=v.tracked?"Upcoming":"Historical"; });
   R.removed.filter(v=>!hasActivity(v.id)).forEach(v=>{ delete S.status[v.id]; });
   S.nameMap={...baseNameMap(), ...UP.choices};
-  S.data={invoices:D.invoices, entities:D.entities}; S.removedInv=REMOVED;
+  if(P.finance&&P.finance.lines){ S.fin={file:P.fileName, at:stamp, by:S.user, lines:P.finance.lines}; S.finUnknown=P.finance.unknown; ALLOC_CACHE=null; S.finAuto=finAutoStatus(stamp); }
+  S.backend={}; (R.unmapped||[]).forEach(u=>{ S.backend[u.norm]={name:u.name, rows:u.rows, cells:u.cells.map(c=>({y:c.y,m:c.m,amount:c.amount})), at:stamp}; });
+  S.data={invoices:BASE_INV, entities:BASE_ENT}; S.removedInv=REMOVED;
   S.dataMeta={file:P.fileName, at:stamp, by:S.user, invoices:R.inv.length, total:R.total};
   S.lastImport={file:P.fileName, at:stamp, by:S.user, added:R.added.length, changed:R.changed.length, removed:R.removed.length, keptRemoved:keepRemoved.length,
     unchanged:R.unchanged, newClients:newEnts.map(e=>e.name), warnings:R.warn, fixes:R.fixes, ignoredNames:R.unmapped.filter(u=>!u.tracked&&!UP.choices[u.norm]).map(u=>u.name), total:R.total, invoices:R.inv.length};
@@ -1133,7 +1417,7 @@ function applyUpload(){
   success(`Order Book updated — ${plural(S.lastImport.added,"new invoice")}, ${S.lastImport.changed} changed, ${S.lastImport.removed} removed`);
 }
 function viewUpload(){
-  const head=pageHead("Upload Order Book", `<span class="synced">${lastUpdatedText()}</span>`);
+  const head=setupBanner()+pageHead("Order Book & Clients", `<span class="synced">${lastUpdatedText()}</span>`);
   if(!can("upload")) return head+`<div class="empty">Only admins can update the Order Book.</div>`;
   const m=S.dataMeta, L=S.lastImport;
   let html=head+`<div class="card" style="max-width:820px">
@@ -1142,8 +1426,10 @@ function viewUpload(){
     <div class="rline wide"><span class="rlab">Invoices</span><span>${D.invoices.length} · ${inr(sum(D.invoices))}${REMOVED.length?` · ${plural(REMOVED.length,"removed invoice")} kept for history`:""}</span></div>
     <div class="rline wide"><span class="rlab">Clients</span><span>${D.entities.length} billing clients</span></div>
     <div class="toolbar" style="margin-top:12px"><label class="btn primary" for="obFile" style="cursor:pointer">Choose Order Book file…</label><input type="file" id="obFile" accept=".xlsx,.xls,.csv" class="hidden">
-      <span class="why">Same layout as today: a “Schools Name” column and month columns (Jan'26, Feb'26 …). Nothing changes until you review and click Apply.</span></div>
+      <span class="why">Finance’s workbook as it is — “Order Book” sheet (Schools Name + month columns) and, if present, “Payments Data” and “Invoice Data”. Nothing changes until you review and click Apply.</span></div>
+    ${S.fin?`<div class="rline wide"><span class="rlab">Finance data</span><span>${esc(S.fin.file)} · ${esc(S.fin.at)} · ${plural(S.fin.lines.length,"finance invoice line")} for your clients</span></div>`:""}
   </div>`;
+  if(!UP) html+=clientsSection();
   if(!UP && L) html+=`<h2>Last update</h2><div class="card" style="max-width:820px"><p style="margin:0">${esc(L.file)} · ${esc(L.at)} · by ${esc(L.by)}<br><b>${L.added}</b> new · <b>${L.changed}</b> amount changes · <b>${L.removed}</b> removed${L.keptRemoved?` (${L.keptRemoved} kept for history)`:""} · ${L.unchanged} unchanged${L.newClients.length?` · new clients: ${L.newClients.map(esc).join(", ")}`:""}</p>
      ${L.warnings.length?`<p class="why" style="margin-bottom:0">${plural(L.warnings.length,"warning")} — see Settings → Data checks.</p>`:""}</div>`;
   if(!UP) return html;
@@ -1152,7 +1438,7 @@ function viewUpload(){
   const opts=[...D.entities, ...Object.values(UP.newEnts)].sort((a,b)=>a.name.localeCompare(b.name));
   const unmRows=R.unmapped.map(u=>{ const cur=UP.choices[u.norm]||"";
     return `<tr><td><b>${esc(u.name)}</b><div class="why">Row ${u.rows.join(", ")} · ${plural(u.cells.length,"invoice")} · ${inr(u.total)}${u.next?` · next ${MONTHS[u.next.m-1].slice(0,3)} ${u.next.y}`:""}</div></td>
-     <td>${u.tracked?`<span class="flag warn">Required</span>`:`<span class="why">Past invoices only — can stay unmatched</span>`}</td>
+     <td><span class="why">${u.tracked?"Has upcoming invoices":"Past invoices only"} — kept in backend</span></td>
      <td><select class="status" data-umap="${esc(u.norm)}" aria-label="Match ${esc(u.name)}"><option value="">${u.tracked?"Choose client…":"Leave unmatched"}</option>
        ${opts.map(e=>`<option value="${e.id}" ${cur===e.id?"selected":""}>${esc(e.name)}${UP.newEnts[e.id]?" (new)":""}</option>`).join("")}
        <option value="__new">+ Add as a new billing client…</option><option value="__ignore" ${cur==="__ignore"?"selected":""}>Ignore — not a current client</option></select></td></tr>`;}).join("");
@@ -1172,7 +1458,7 @@ function viewUpload(){
      <div class="stat purple"><div class="k">Changes</div><div class="v">${R.added.length} new · ${R.changed.length} changed</div><div class="s">${R.removed.length} removed · ${plural(R.unmapped.length,"unmatched name")}</div></div>
    </div>
    ${R.blocking.length?`<div class="banner" style="background:rgba(220,53,69,.1)"><span>⛔</span><div><b>Can’t apply yet</b><ul style="margin:4px 0 0;padding-left:18px">${R.blocking.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div></div>`:`<div class="banner" style="background:var(--good-soft)"><span>✓</span><div><b>Ready to apply.</b> Statuses, emails sent, replies and history stay attached to their invoices.</div></div>`}
-   ${R.unmapped.length?`<h2>1. Match client names (${R.unmapped.length})</h2><p class="sub">These Order Book names aren’t known yet. NEXUS never guesses — choose the billing client, add a new one, or ignore the name. Your choices are remembered for future uploads.</p>
+   ${R.unmapped.length?`<h2>1. Names that are not current clients (${R.unmapped.length})</h2><p class="sub">These Order Book names aren’t linked to a NEXUS client, so they are <b>kept in the backend only</b> — no alerts and not in any totals. Only if one of them <i>is</i> your client, match it below (or add it as a new client); NEXUS remembers your choice. You can also enable them later from the <b>Order Book &amp; Clients</b> tab.</p>
      <div class="tbl-wrap"><table><thead><tr><th>Order Book name</th><th></th><th>Match to</th></tr></thead><tbody>${unmRows}</tbody></table></div>`:""}
    ${R.trackedDups.length?`<label style="display:flex;gap:8px;align-items:center;margin:12px 0"><input type="checkbox" id="ackDup" ${UP.ackDup?"checked":""}> These are genuinely separate invoices — send one alert for each.</label>`:""}
    <h2>${R.unmapped.length?"2":"1"}. Review changes</h2>
@@ -1184,13 +1470,14 @@ function viewUpload(){
 
 function viewClients(){
   const q=S.cq.trim().toLowerCase();
-  let ents=D.entities.filter(e=>!q||e.name.toLowerCase().includes(q)||e.members.some(m=>m.toLowerCase().includes(q))||amName(e).toLowerCase().includes(q));
+  const finHit=q?new Set(((S.fin&&S.fin.lines)||[]).filter(l=>l.name.toLowerCase().includes(q)||String(branchOf(l)||"").toLowerCase().includes(q)).map(l=>l.client)):null;
+  let ents=D.entities.filter(e=>!q||e.name.toLowerCase().includes(q)||e.members.some(m=>m.toLowerCase().includes(q))||amName(e).toLowerCase().includes(q)||finHit.has(e.id));
   if(S.cfilter==="on") ents=ents.filter(e=>S.entOn[e.id]);
   if(S.cfilter==="off") ents=ents.filter(e=>!S.entOn[e.id]);
   if(S.cfilter==="noopen") ents=ents.filter(e=>!nextOpen(e.id));
   ents.sort((a,b)=>{const na=nextAlert(a.id),nb=nextAlert(b.id);if(!na&&!nb)return a.name.localeCompare(b.name);if(!na)return 1;if(!nb)return -1;return na.alert_date.localeCompare(nb.alert_date)||a.name.localeCompare(b.name);});
   const on=D.entities.filter(e=>S.entOn[e.id]).length;
-  return `<div class="toolbar"><button class="btn" id="allOn">Turn all ON</button><button class="btn" id="allOff">Turn all OFF</button><span class="why">${on} of ${D.entities.length} on</span></div>
+  return `<div class="toolbar">${can("invoices")?`<button class="btn primary" data-v17="addClient">+ Add client</button>`:""}<button class="btn" id="allOn">Turn all ON</button><button class="btn" id="allOff">Turn all OFF</button><span class="why">${on} of ${D.entities.length} on</span></div>
    <div class="toolbar">${[["all","All"],["on","Alerts ON"],["off","Alerts OFF"],["noopen","No open invoices"]].map(([k,l])=>`<button class="chip ${S.cfilter===k?"on":""}" data-cfilter="${k}">${l}</button>`).join("")}
    <input class="search" id="cq" placeholder="Search client, campus or Account Manager" value="${esc(S.cq)}"></div>
    <p class="sub">One row per billing client. Tap a name to open its dashboard.</p>
@@ -1201,41 +1488,424 @@ function viewClients(){
      <label class="tgl" title="Alerts for this client"><input type="checkbox" data-tgl="${e.id}" ${S.entOn[e.id]?"checked":""} aria-label="Alerts for ${esc(e.name)}"><span></span></label></div>`}).join("")}</div>`;
 }
 function viewClient(id){
-  const e=E[id], inv=invOf(id), r=recipients(e);
-  const total=sum(inv);
-  const last=[...inv].reverse().find(v=>v.invoice_date<=S.asOf && S.status[v.id]!=="Cancelled");
-  const up=inv.find(v=>v.invoice_date>S.asOf && S.status[v.id]!=="Cancelled" && S.status[v.id]!=="Paid / Collected");
-  const cyc=inv.map(v=>cycleDays(v.id)).filter(x=>x!=null);
-  const tpls=S.templates;
-  const rows=inv.map(v=>{const s=S.status[v.id], ls=lastSent(v.id), d=S.dates[v.id]||{}, c=cycleDays(v.id);
-    return `<tr><td data-l="Invoice"><b>${shortMY(v)}</b><div class="why">${fmtDate(v.invoice_date)}</div></td><td class="num" data-l="Amount">${inr(v.amount)}</td>
-     <td data-l="Alert date">${fmtDate(v.alert_date)}</td>
-     <td data-l="Alert">${!v.tracked?`<span class="why">—</span>`:ls?`<span class="ok">✓ Sent</span><div class="why">${esc(ls.date?fmtDate(ls.date):ls.ts)}${ls.test?" · test":""}</div>${(n=>n?`<div class="why"><a class="lnk" data-gotoreplies="1">${plural(n,"reply")}</a></div>`:"")(S.replies.filter(x=>x.invoice===v.id).length)}`:`<span class="why">Not sent</span>`}</td>
-     <td data-l="Status">${v.tracked?statusSelect(v):stChip("Historical")}</td>
-     <td data-l="Raised on">${fmtDate(d.raised)}</td><td data-l="Payment">${v.tracked?(payState(v)||(bucket(v)==="collected"?`<span class="ok">Collected</span>`:`<span class="why">Due ${fmtDate(plus(v.invoice_date,PAY_DAYS-1))} if raised on the 1st</span>`)):"—"}</td><td data-l="Collected on">${fmtDate(d.paid)}</td>
-     <td data-l="Reminders">${v.tracked?remCell(v):"—"}</td>
-     <td class="num" data-l="Raised → collected">${c!=null?plural(c,"day"):d.paid&&!d.raised?`<span class="why">Raised date missing</span>`:"—"}</td>
-     <td data-l="">${v.tracked?`<button class="btn sm" data-prev="${esc(v.id)}">Email</button>`:""}</td></tr>`}).join("");
-  return `<button class="back" id="backBtn">← Back</button>
-   <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-top:8px">
-    <div style="flex:1;min-width:240px"><h1 class="page">${esc(e.name)}</h1>
-     <p class="sub" style="margin:0">AM ${esc(amName(e))} · Support ${esc(sbName(e))}${e.members.length>1?` · Covers ${e.members.length} clients`:""}</p></div>
-    <div class="card" style="padding:8px 12px;display:flex;align-items:center;gap:10px"><span class="why">Alerts</span><label class="tgl"><input type="checkbox" data-tgl="${e.id}" ${S.entOn[e.id]?"checked":""} aria-label="Alerts for ${esc(e.name)}"><span></span></label></div>
+  const e=E[id]; if(!e){ S.clientId=null; return viewClients(); }
+  const inv=invOf(id), total=sum(inv), ed=can("invoices");
+  const up=inv.find(v=>v.invoice_date>S.asOf && OPEN.has(S.status[v.id]));
+  const od=inv.filter(isOverdueInv);
+  const ctab=S.ctab||"inv";
+  const times=[]; for(let h=7;h<=20;h++){ ["00","30"].forEach(m=>times.push(String(h).padStart(2,"0")+":"+m)); }
+  const top=`<button class="back" id="backBtn">← Back</button>
+   <div class="ccard">
+    <div class="ccard-main"><h1 class="page" style="margin:0">${esc(e.name)}</h1>
+     <div class="ccard-meta">${e.group?`<span>Group / trust <b>${esc(e.group)}</b></span>`:""}${e.product?`<span>Product <b>${esc(e.product)}</b></span>`:""}<span>Account Manager <b>${esc(amName(e))}</b></span><span>Supporting <b>${esc(sbName(e))}</b></span>${e.members.length>1?`<span>Covers ${e.members.length} clients</span>`:""}${e.manual?`<span class="flag">Added in NEXUS</span>`:""}</div>
+     ${e.members.length>1?`<p class="why" style="margin:6px 0 0">${e.members.map(esc).join(" · ")}</p>`:""}</div>
+    <div class="ccard-side">
+     <div class="ccard-ctl"><span class="why">Alerts</span><label class="tgl"><input type="checkbox" data-tgl="${e.id}" ${S.entOn[e.id]?"checked":""} aria-label="Alerts for ${esc(e.name)}"><span></span></label></div>
+     <div class="ccard-ctl"><label class="why" for="sendTime">Send time (IST)</label><select class="status" id="sendTime" data-ent="${e.id}" ${ed?"":"disabled"}>${times.map(t=>`<option ${t===sendTimeOf(e)?"selected":""}>${t}</option>`).join("")}</select></div>
+     ${ed?`<button class="btn sm" data-v17="editClient" data-id="${e.id}">Edit client</button>`:""}
+    </div>
    </div>
-   ${e.members.length>1?`<p class="why" style="margin:8px 0 0">${e.members.map(esc).join(" · ")}</p>`:""}
-   ${recipientsCard(e)}
    <div class="tiles t3">
-    <div class="tile"><div class="k">Total contract value</div><div class="v">${inr(total)}</div><div class="s">${plural(inv.length,"invoice")} in Order Book (Jan ’26 – May ’29)</div></div>
-    <div class="tile"><div class="k">Last invoice</div><div class="v">${last?inr(last.amount):"—"}</div><div class="s">${last?fmtDate(last.invoice_date)+" · "+esc(S.status[last.id]):"No invoice dated on or before today"}</div></div>
-    <div class="tile"><div class="k">Upcoming invoice</div><div class="v">${up?inr(up.amount):"—"}</div><div class="s">${up?fmtDate(up.invoice_date)+(up.tracked&&S.status[up.id]==="Upcoming"?" · "+countdown(up):" · "+esc(S.status[up.id])):"None scheduled"}</div></div>
+    <div class="tile"><div class="k">Total value in NEXUS</div><div class="v">${inr(total)}</div><div class="s">${plural(inv.length,"invoice")}</div></div>
+    <div class="tile"><div class="k">Next invoice</div><div class="v">${up?inr(up.amount):"—"}</div><div class="s">${up?fmtDate(up.invoice_date)+" · "+esc(S.status[up.id]):"None scheduled"}</div></div>
+    <div class="tile"><div class="k">Overdue</div><div class="v">${od.length?inr(sum(od)):"—"}</div><div class="s">${od.length?plural(od.length,"invoice")+" past the due date":"Nothing overdue"}</div></div>
    </div>
-   ${cyc.length?`<p class="sub">Average time from invoice raised to collected: <b>${plural(Math.round(cyc.reduce((a,b)=>a+b,0)/cyc.length),"day")}</b> (${plural(cyc.length,"invoice")}).</p>`:""}
-   <div class="toolbar"><span class="why">Reminders for this client: <b>${(c=>c.pre+" before invoice"+(c.post?" + "+c.post+" after due date":""))(remCount(entRemSet(id).set))}</b> ${entRemSet(id).source==="client"?`<span class="flag">Custom</span>`:`<span class="flag" style="background:var(--surface-2);color:var(--ink-2)">Default</span>`}</span>${can("reminders")?`<button class="btn sm" data-remedit="ent|${e.id}">Change reminders</button>`:""}</div>
-   ${can("templates")?`<div class="toolbar"><label class="why" for="entTpl">Main alert template</label><select id="entTpl" class="status" data-ent="${e.id}"><option value="">Default (${esc((S.templates.find(t=>t.id===S.defaultTpl)||DEFAULT_TEMPLATE).name)})</option>${tpls.map(t=>`<option value="${t.id}" ${S.entTpl[e.id]===t.id?"selected":""}>${esc(t.name)}</option>`).join("")}</select></div>`:""}
-   <h2>All invoices</h2>
-   <div class="tbl-wrap"><table class="inv-table"><thead><tr><th>Invoice</th><th class="num">Amount</th><th>Alert date</th><th>Alert</th><th>Status</th><th>Raised on</th><th>Payment</th><th>Collected on</th><th>Reminders</th><th class="num">Raised → collected</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
-   ${(()=>{const rm=REMOVED.filter(v=>v.entity===id); return rm.length?`<h2>Removed from Order Book (${rm.length})</h2><p class="sub">No longer in the latest Order Book. Kept because they have activity; no alerts are sent for them.</p><div class="tbl-wrap"><table><thead><tr><th>Invoice</th><th class="num">Amount</th><th>Status</th><th>Removed</th></tr></thead><tbody>${rm.map(v=>`<tr><td>${shortMY(v)}</td><td class="num">${inr(v.amount)}</td><td>${stChip(S.status[v.id]||"Historical")}</td><td>${fmtDate(v.removedAt)}</td></tr>`).join("")}</tbody></table></div>`:"";})()}
-   <p class="why">${e.contract_periods&&e.contract_periods.length?"Contract period (Order Book): "+e.contract_periods.map(esc).join("; ")+". ":""}Order Book row(s): ${(e.src_rows||[]).join(", ")||"—"}. Choosing “Invoice Raised” or “Paid / Collected” asks for the date, so collection time is measured from real dates.</p>`;
+   <div class="ntabs">${[["inv","Invoices ("+inv.length+")"],["rem","Reminders"],["mail","Emails"],["argus","Argus data"]].map(([k,l])=>`<button class="${ctab===k?"on":""}" data-v17="ctab" data-id="${k}">${l}</button>`).join("")}</div>`;
+  let body="";
+  if(ctab==="inv"){
+    body=contractsCard(e)+yearSection(e);
+  } else if(ctab==="rem"){
+    const tpls=S.templates;
+    body=`<div class="card"><div class="toolbar" style="margin:0"><span style="flex:1">Reminders for this client: <b>${(c=>c.pre+" before invoice"+(c.post?" + "+c.post+" after due date":""))(remCount(entRemSet(id).set))}</b> ${entRemSet(id).source==="client"?`<span class="flag">Custom</span>`:`<span class="flag" style="background:var(--surface-2);color:var(--ink-2)">Default</span>`}</span>${can("reminders")?`<select class="status" id="remMode" data-ent="${e.id}" aria-label="Reminder setting for this client"><option value="def" ${entRemSet(id).source!=="client"?"selected":""}>Default (same as all clients)</option><option value="custom" ${entRemSet(id).source==="client"?"selected":""}>Custom for this client…</option></select>`:""} <button class="btn sm" data-v17="remInfo" data-id="${e.id}" title="What each reminder does" aria-label="What each reminder does">ⓘ</button></div>
+      <p class="why" style="margin:8px 0 0">The 2-month main alert and the 25-day “confirm raise” alert always go. Extra reminders are chosen above.</p></div>
+     ${can("templates")?`<div class="card"><div class="toolbar" style="margin:0"><label class="why" for="entTpl">Main alert template</label><select id="entTpl" class="status" data-ent="${e.id}"><option value="">Default (${esc((S.templates.find(t=>t.id===S.defaultTpl)||DEFAULT_TEMPLATE).name)})</option>${tpls.map(t=>`<option value="${t.id}" ${S.entTpl[e.id]===t.id?"selected":""}>${esc(t.name)}</option>`).join("")}</select></div></div>`:""}`;
+  } else if(ctab==="mail"){
+    const sent=S.sent.filter(x=>INV[x.id]&&INV[x.id].entity===id);
+    body=recipientsCard(e)+`<h2>Emails sent for this client (${sent.length})</h2>${sent.length?`<div class="tbl-wrap"><table><thead><tr><th>When</th><th>Invoice</th><th>Sent to</th><th>Mode</th></tr></thead><tbody>${sent.map(x=>`<tr><td>${esc(x.ts)}</td><td>${esc(x.month)}${x.step&&x.step!=="R1"?` <span class="why">· ${esc(x.step)}</span>`:""}</td><td>${esc(x.to.join(", "))}${x.cc.length?"<br><span class='why'>CC "+esc(x.cc.join(", "))+"</span>":""}</td><td>${x.test?"Test":"Live"}${x.resent?" · resent":""}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No emails sent for this client yet.</div>`}`;
+  } else {
+    body=`<div class="card" style="max-width:720px"><div style="font-weight:600">Argus data</div>
+      <p class="why">Coming soon: link this client to its Argus record(s) and check alumni onboarded, front-end profiles, total profiles and data depth whenever you want. These figures will also be usable in alert email templates.</p>
+      <p class="why">Waiting for the Argus API details (address + read-only key). No setup is needed here until then.</p></div>`;
+  }
+  return top+body;
+}
+function invCard(v){
+  const s=S.status[v.id], ls=lastSent(v.id), d=S.dates[v.id]||{}, c=cycleDays(v.id), ed=can("invoices");
+  const differs=(v.edit&&(v.obAmount!==v.amount))?`<div class="why due">Order Book says ${inr(v.obAmount)} — your edit is kept.</div>`:"";
+  const line=(k,val)=>`<div class="ic-l"><span>${k}</span><b>${val}</b></div>`;
+  return `<div class="icard ${s==="Paid / Collected"?"done":isOverdueInv(v)?"late":""}" id="inv-${esc(v.id)}">
+   <div class="ic-top"><div><div class="ic-month">${shortMY(v)}</div><div class="why">${v.ref?`Ref <b>${esc(v.ref)}</b>`:`<span class="why">No invoice ref yet</span>`}${v.manual?` · <span class="flag">Added in NEXUS</span>`:v.edit?` · <span class="flag">Edited</span>`:""}${invKind(v)==="projected"?` · <span class="cst projected" title="After the last contract ended — no alerts until a renewal is recorded">Projected</span>`:""}${v.gst?` · <span class="flag">GST incl.</span>`:""}${v.tds?` · <span class="flag">TDS ${inr(v.tds)}</span>`:""}</div></div>
+    <div class="ic-amt">${inr(v.amount)}</div></div>
+   ${differs}
+   <div class="ic-status">${v.tracked?statusSelect(v):stChip(S.status[v.id]==="Historical"||!S.status[v.id]?"Historical":S.status[v.id])}${!v.tracked&&ed?` <select class="status" data-hist="${esc(v.id)}" aria-label="Update past invoice status"><option value="">Update status…</option>${STATUSES.filter(x=>x!=="Upcoming"&&x!=="Alert Sent").map(x=>`<option>${x}</option>`).join("")}</select>`:""}</div>
+   <div class="ic-grid">${line("Invoice date",fmtDate(v.invoice_date))}${line("2-month alert",v.tracked?(ls?`✓ ${esc(ls.date?fmtDate(ls.date):ls.ts)}`:fmtDate(v.alert_date)):"—")}${line("Raised on",fmtDate(d.raised))}${line("Due by",d.raised?fmtDate(plus(d.raised,PAY_DAYS-1)):"—")}${line("Collected on",fmtDate(d.paid))}${line("Raised → collected",c!=null?plural(c,"day"):"—")}</div>
+   ${finLine(v)}
+   ${payLine(v)}${confLine(v)}
+   ${v.tracked?`<div class="ic-rem">${remCell(v)}</div>`:""}
+   <div class="ic-foot">${v.tracked?`<button class="btn sm" data-prev="${esc(v.id)}">Email preview</button>`:""}${ed?`<button class="btn sm" data-v17="editInv" data-id="${esc(v.id)}">Edit</button><button class="btn sm danger" data-v17="delInv" data-id="${esc(v.id)}">Delete</button>`:""}</div>
+  </div>`;
+}
+
+/* ---------- V1.7: confirm-raise answers (25-day alert) ---------- */
+const parseAmt = x => { const n=parseFloat(String(x||"").replace(/[₹,\s]/g,"")); return isFinite(n)?Math.round(n*100)/100:null; };
+const payGot = id => ((S.pay&&S.pay[id]&&S.pay[id].parts)||[]).reduce((a,x)=>a+(+x.amount||0),0);
+function payLine(v){
+  const pr=S.pay&&S.pay[v.id]; if(!pr||!pr.parts||!pr.parts.length) return "";
+  const got=payGot(v.id), left=netAmount(v)-got;
+  return `<div class="conf ${left>0.5?"ask":"confirm"}">Recorded in NEXUS: ${pr.parts.map(x=>`${inr(x.amount)} on ${fmtDate(x.date)}${x.ref?" · ref "+esc(x.ref):""}`).join("; ")}${left>0.5?` · <b>${inr(left)} open</b>${pr.expectedBy?" · expected by "+fmtDate(pr.expectedBy):""}`:""}</div>`;
+}
+function confLine(v){
+  const c=S.conf&&S.conf[v.id], s=S.status[v.id];
+  if(c) return `<div class="conf ${c.answer}">${c.answer==="confirm"?"✓ Confirmed to raise":"⏸ Put on hold"} by ${esc(c.byName||c.by)} · ${esc(c.at)}${c.note?`<div class="why">“${esc(c.note)}”</div>`:""}${can("invoices")?` <button class="btn sm" data-v17="confClear" data-id="${esc(v.id)}">Change</button>`:""}</div>`;
+  if(!v.tracked||invKind(v)==="projected"||!["Upcoming","Alert Sent"].includes(s)||!can("invoices")) return "";
+  const d=daysTo(v.invoice_date); if(d<0||d>45) return "";
+  return `<div class="conf ask">Ready to raise on ${fmtDate(v.invoice_date)}? <button class="btn sm primary" data-v17="confAsk" data-id="${esc(v.id)}">Confirm or hold</button></div>`;
+}
+function confDialog(id, pre){
+  const v=INV[id]; if(!v){ modal(`<h3>Invoice not found</h3><p>This link points to an invoice that is no longer in NEXUS (it may have been deleted or removed from the Order Book).</p><div class="foot"><button class="btn primary" data-close>OK</button></div>`); return; }
+  if(!can("invoices")){ modal(`<h3>Sign in as an admin</h3><p>Only admins can confirm or hold invoices.</p><div class="foot"><button class="btn primary" data-close>OK</button></div>`); return; }
+  const e=E[v.entity], c=S.conf&&S.conf[id];
+  modal(`<h3>Confirm the invoice to be raised</h3>
+   <p><b>${esc(e.name)}</b> · ${monthYear(v)} · ${inr(v.amount)}<br><span class="why">Invoice date ${fmtDate(v.invoice_date)} · status ${esc(S.status[id]||"—")}</span></p>
+   ${c?`<p class="why">Already answered: ${c.answer==="confirm"?"Confirmed":"On hold"} by ${esc(c.byName||c.by)} on ${esc(c.at)}. Answering again replaces it.</p>`:""}
+   <div class="seg" role="radiogroup"><label><input type="radio" name="cfA" value="confirm" ${pre!=="hold"?"checked":""}> Confirm — finance can raise it as planned</label><label><input type="radio" name="cfA" value="hold" ${pre==="hold"?"checked":""}> Hold — don’t raise yet</label></div>
+   <label class="fld" for="cfN">Note <span class="why">(required for Hold — e.g. what changed)</span></label><textarea class="inp" id="cfN" rows="3"></textarea>
+   <div class="err" id="cfErr"></div><div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="cfOk">Save answer</button></div>`,
+  (root,close)=>root.querySelector("#cfOk").onclick=()=>{ const a=root.querySelector('input[name="cfA"]:checked').value, note=root.querySelector("#cfN").value.trim();
+    if(a==="hold"&&!note){ root.querySelector("#cfErr").textContent="Please add a short note saying why it is on hold."; return; }
+    const stamp=nowStamp(), u=me(); S.conf=S.conf||{}; S.conf[id]={answer:a, note:note||null, by:S.user, byName:u?u.name:S.user, at:stamp};
+    S.history.unshift({ts:stamp,id,from:"",to:a==="confirm"?"Confirmed to raise":"Put on hold"+(note?" — "+note:""),by:S.user});
+    if(a==="hold" && ["Upcoming","Alert Sent"].includes(S.status[id])){ const from=S.status[id]; S.status[id]="On Hold"; S.history.unshift({ts:stamp,id,from,to:"On Hold",by:S.user+" (hold from the confirm request)"}); }
+    save(); close(); goToInvoice(id); success(a==="confirm"?"Confirmed — finance can raise it":"Put on hold — no more alerts until you change the status"); });
+}
+window.addEventListener("hashchange",()=>{ if(S&&S.user&&D) handleConfirmLink(); });
+function handleConfirmLink(){
+  const m=/^#(confirm|hold)=(.+)$/.exec(location.hash||""); if(!m) return;
+  history.replaceState(null,"",location.pathname+location.search); confDialog(decodeURIComponent(m[2]), m[1]);
+}
+/* ---------- V1.7 client page: contracts, year tabs, invoice names & branches ---------- */
+const lineKey = l => l.no+"|"+finNorm(l.name);
+const branchOf = l => (S.branch||{})[lineKey(l)] || null;
+const finLines = eid => ((S.fin&&S.fin.lines)||[]).filter(l=>l.client===eid);
+const paidOf = l => l.pays.reduce((a,x)=>a+x[2],0);
+function contractStatus(c){ const t=S.asOf; if(c.start>t) return "Upcoming"; if(c.effEnd&&c.effEnd<t) return c.replacedBy?"Replaced":"Ended"; if(c.effEnd&&plus(c.effEnd,-90)<=t) return "Renewal due"; return "Active"; }
+function contractsCard(e){
+  const cs=contractsOf(e.id), lost=contractLost(e.id), ed=can("invoices");
+  const man=S.contract&&S.contract[e.id]&&S.contract[e.id].list;
+  const rows=cs.map((c,i)=>{ const st=contractStatus(c);
+    return `<div class="crow"><div class="cdates"><b>${fmtDate(c.start)}</b> → <b>${c.effEnd?fmtDate(c.effEnd):"open"}</b>${c.replacedBy?`<div class="why">closed early — ${esc(c.replacedBy)} started</div>`:""}</div>
+      <div>${ed?`<select class="status" data-ctype="${e.id}|${i}" aria-label="Contract type">${["New","Renewal","Upsell"].map(t=>`<option ${c.type===t?"selected":""}>${t}</option>`).join("")}</select>`:`<span class="flag">${esc(c.type||"—")}</span>`}</div>
+      <div><span class="cst ${st.replace(/\s/g,"").toLowerCase()}">${st}</span></div>
+      <div class="why">${esc(c.src||(man?"Entered in NEXUS":""))}</div>
+      ${ed&&man?`<button class="btn sm" data-v17="delContract" data-id="${e.id}|${i}" title="Remove this contract">✕</button>`:""}</div>`; }).join("");
+  return `<div class="card ccontracts"><div class="toolbar" style="margin:0 0 8px"><div style="flex:1;font-weight:600">Contracts ${lost?`<span class="cst ended">Client lost</span>`:""}</div>
+     ${ed?`<button class="btn sm" data-v17="addContract" data-id="${e.id}|Renewal">+ Record renewal</button><button class="btn sm" data-v17="addContract" data-id="${e.id}|Upsell">+ Record upsell</button><button class="btn sm" data-v17="toggleLost" data-id="${e.id}">${lost?"Undo lost":"Mark client lost"}</button>`:""}</div>
+    ${cs.length?`<div class="clist">${rows}</div>`:`<p class="why" style="margin:0">No contract dates yet — they come from the Order Book’s Contract Period / Renewal Date columns on the next upload, or record one here.</p>`}
+    <p class="why" style="margin:8px 0 0">An upsell or renewal closes the previous contract when it starts. Invoices after the last contract ends are <b>projected</b>: shown, but no alerts and no carry forward.</p></div>`;
+}
+function yearsOf(e){
+  const ys=new Set(invOf(e.id).map(v=>v.year)); DELETED.filter(v=>v.entity===e.id).forEach(v=>ys.add(v.year));
+  finLines(e.id).forEach(l=>ys.add(+l.date.slice(0,4))); const cur=+S.asOf.slice(0,4); ys.add(cur);
+  return [...ys].sort();
+}
+function yearSection(e){
+  const ys=yearsOf(e), cur=+S.asOf.slice(0,4); let y=S.cyear&&ys.includes(S.cyear)?S.cyear:(ys.includes(cur)?cur:ys[ys.length-1]);
+  const inv=invOf(e.id).filter(v=>v.year===y), ed=can("invoices");
+  const fl=finLines(e.id).filter(l=>+l.date.slice(0,4)===y);
+  const obTotal=inv.filter(v=>invKind(v)!=="projected").reduce((a,v)=>a+netAmount(v),0), proj=inv.filter(v=>invKind(v)==="projected").reduce((a,v)=>a+v.amount,0);
+  const billed=fl.reduce((a,l)=>a+l.amount,0), recv=fl.reduce((a,l)=>a+paidOf(l),0), bal=fl.reduce((a,l)=>a+l.balance,0);
+  const del=DELETED.filter(v=>v.entity===e.id&&v.year===y), rm=REMOVED.filter(v=>v.entity===e.id&&v.year===y);
+  const tabs=`<div class="ytabs" role="tablist">${ys.map(x=>`<button class="${x===y?"on":""}" data-v17="cyear" data-id="${x}" role="tab" aria-selected="${x===y}">${x}${x<cur?"":x===cur?" · now":""}</button>`).join("")}</div>`;
+  const strip=`<div class="ystrip"><div><span>Order Book ${y}</span><b>${obTotal?inr(obTotal):"—"}</b>${proj?`<i>+ ${inr(proj)} projected</i>`:""}</div><div><span>Invoiced by finance</span><b>${fl.length?inr(billed):"—"}</b></div><div><span>Received</span><b>${fl.length?inr(recv):"—"}</b></div><div><span>Balance</span><b class="${bal>=1?"due":""}">${fl.length?inr(bal):"—"}</b></div></div>`;
+  return tabs+strip+`
+   <div class="toolbar">${ed?`<button class="btn primary" data-v17="addInv" data-id="${e.id}">+ Add invoice</button>`:""}<span class="why" style="flex:1">${y<cur?"Past year — shown for reference, no alerts are sent.":"Order Book invoices for "+y+". Choosing “Invoice Raised” or “Paid / Collected” asks for the date."}</span></div>
+   <div class="icards">${inv.length?inv.map(v=>invCard(v)).join(""):`<div class="empty">No Order Book invoices in ${y}.</div>`}</div>
+   ${finSection(e,fl,y)}
+   ${rm.length?`<h2>Removed from Order Book (${rm.length})</h2><p class="sub">No longer in the latest Order Book. Kept because they have activity; no alerts are sent for them.</p><div class="tbl-wrap"><table><thead><tr><th>Invoice</th><th class="num">Amount</th><th>Status</th><th>Removed</th></tr></thead><tbody>${rm.map(v=>`<tr><td>${shortMY(v)}</td><td class="num">${inr(v.amount)}</td><td>${stChip(S.status[v.id]||"Historical")}</td><td>${fmtDate(v.removedAt)}</td></tr>`).join("")}</tbody></table></div>`:""}
+   ${del.length?`<h2>Deleted invoices (${del.length})</h2><p class="sub">Hidden from every list and report; no alerts are sent. ${can("restore")?"You can restore them.":"Only the super admin can restore them."}</p><div class="tbl-wrap"><table><thead><tr><th>Invoice</th><th>Ref no.</th><th class="num">Amount</th><th>Deleted</th><th>Reason</th><th></th></tr></thead><tbody>${del.map(v=>`<tr><td>${shortMY(v)}</td><td>${esc(v.ref||"—")}</td><td class="num">${inr(v.amount)}</td><td>${esc(v.deleted.at)} · ${esc(v.deleted.by)}</td><td>${esc(v.deleted.reason)}</td><td>${can("restore")?`<button class="btn sm" data-v17="restoreInv" data-id="${esc(v.id)}">Restore</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:""}`;
+}
+function finSection(e, fl, y){
+  if(!S.fin) return `<h2>Finance invoices</h2><p class="why">Finance’s invoices and payments appear here after the Order Book workbook (with its Payments Data sheet) is uploaded.</p>`;
+  if(!fl.length) return `<h2>Finance invoices ${y}</h2><p class="why">No finance invoices for ${esc(e.name)} in ${y}.</p>`;
+  const lost=new Set(((S.client&&S.client[e.id]&&S.client[e.id].lostBranches)||[]).map(finNorm));
+  const groups={}, branches={};
+  fl.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(l=>{ const br=branchOf(l); (br?(branches[br]=branches[br]||[]):(groups[l.name]=groups[l.name]||[])).push(l); });
+  const allBranches=[...new Set(Object.values(S.branch||{}).filter(Boolean).concat(Object.keys(branches)).concat(e.members.length>1?e.members:[]))].sort();
+  const row=(l,moved)=>{ const paid=paidOf(l), st=Math.abs(l.balance)<1?"Paid":paid>0?"Part-paid":l.amount<0?"Adjustment":"Unpaid";
+    return `<tr><td><b>${esc(l.no)}</b>${l.desc?`<div class="why">${esc(l.desc)}</div>`:""}</td><td>${fmtDate(l.date)}</td><td class="num">${inr(l.amount)}</td><td class="num">${paid?inr(paid):"—"}</td><td class="num ${l.balance>=1?"due":""}">${Math.abs(l.balance)<1?"—":inr(l.balance)}</td><td><span class="cst ${st.toLowerCase().replace(/[^a-z]/g,"")}">${st}</span></td>
+     <td>${moved?`<button class="btn sm" data-v17="unbranch" data-id="${esc(lineKey(l))}">Move back to invoice name</button>`:`<select class="status" data-branchmove="${esc(lineKey(l))}" aria-label="Move to branch"><option value="">Move to branch…</option>${allBranches.map(b=>`<option>${esc(b)}</option>`).join("")}<option value="__new">+ New branch…</option></select>`}</td></tr>`; };
+  const tbl=(title,ls,moved,isLost)=>`<div class="fgroup"><div class="fgh"><b>${esc(title)}</b>${isLost?` <span class="cst ended">Lost branch</span>`:""}<span class="why">${plural(ls.length,"invoice")} · invoiced ${inr(ls.reduce((a,l)=>a+l.amount,0))} · balance ${inr(ls.reduce((a,l)=>a+l.balance,0))}</span></div>
+    <div class="tbl-wrap"><table><thead><tr><th>Invoice no.</th><th>Date</th><th class="num">Amount</th><th class="num">Received</th><th class="num">Balance</th><th>Status</th><th></th></tr></thead><tbody>${ls.map(l=>row(l,moved)).join("")}</tbody></table></div></div>`;
+  return `<h2>Invoice Name <span class="why">— finance invoices in ${y}, by the name they were raised in</span></h2>${Object.keys(groups).length?Object.entries(groups).map(([n,ls])=>tbl(n,ls,false,lost.has(finNorm(n)))).join(""):`<p class="why">All of this year’s invoices have been moved to branches.</p>`}
+   ${Object.keys(branches).length?`<h2>Branches</h2>${Object.entries(branches).sort().map(([n,ls])=>tbl(n,ls,true,lost.has(finNorm(n)))).join("")}`:""}`;
+}
+function contractDialog(eid, type){
+  modal(`<h3>Record ${type.toLowerCase()} — ${esc(E[eid].name)}</h3>
+   <label class="fld" for="ctS">Contract start *</label><input class="inp" id="ctS" type="date">
+   <label class="fld" for="ctE">Contract end</label><input class="inp" id="ctE" type="date">
+   <label class="fld" for="ctT">Type</label><select class="inp" id="ctT">${["New","Renewal","Upsell"].map(t=>`<option ${t===type?"selected":""}>${t}</option>`).join("")}</select>
+   <p class="why">${type==="Upsell"?"The current contract closes the day before the upsell starts; from then on only the upsell’s schedule runs.":"The previous contract closes when this one starts."} Add this contract’s invoices with “+ Add invoice” (or they arrive with the next Order Book upload). Invoices it covers stop being “projected” and get alerts again.</p>
+   <div class="err" id="ctErr"></div><div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="ctOk">Save contract</button></div>`,
+  (root,close)=>root.querySelector("#ctOk").onclick=()=>{ const st=root.querySelector("#ctS").value, en=root.querySelector("#ctE").value, t=root.querySelector("#ctT").value;
+    if(!st){ root.querySelector("#ctErr").textContent="Choose the start date."; return; } if(en&&en<st){ root.querySelector("#ctErr").textContent="The end date is before the start date."; return; }
+    const list=contractsOf(eid).map(c=>({type:c.type,start:c.start,end:c.end,src:c.src,raw:c.raw})); list.push({type:t,start:st,end:en||null,src:"Entered in NEXUS by "+S.user});
+    S.contract=S.contract||{}; S.contract[eid]={...(S.contract[eid]||{}), list};
+    S.history.unshift({ts:nowStamp(),id:null,ent:eid,from:"",to:t+" recorded: "+fmtDate(st)+" → "+(en?fmtDate(en):"open"),by:S.user}); save(); close(); render(); success(t+" recorded"); });
+}
+function finLine(v){   // what finance's Payments Data says about this Order Book invoice
+  const r=finInv(v); if(!r) return "";
+  const passed=ymKey(v.year,v.month)<ymOfDate(S.asOf);
+  if(r.state==="paid") return `<div class="finl paid">✓ Received in full${r.paidMonth?` by ${MONTHS[r.paidMonth%100-1].slice(0,3)} ${Math.floor(r.paidMonth/100)}`:""} <span class="why">(finance)</span></div>`;
+  if(r.state==="part") return `<div class="finl part">${inr(r.got)} received · <b>${inr(r.left)} left</b>${passed?` · <span class="cst renewaldue">Carried forward</span>`:""} <span class="why">(finance)</span></div>`;
+  return passed?`<div class="finl none">Not received yet · <b>${inr(r.left)}</b> · <span class="cst renewaldue">Carried forward</span> <span class="why">(finance)</span></div>`:"";
+}
+function finAutoStatus(stamp){   // after a finance upload: Order Book invoices fully received become Paid / Collected (your own Cancelled / On Hold are never changed)
+  let n=0; D.invoices.forEach(v=>{ if(!v.tracked) return; const r=finInv(v); if(!r||r.state!=="paid") return;
+    const st=S.status[v.id]; if(!["Upcoming","Alert Sent","Invoice Raised"].includes(st)) return;
+    const pm=r.paidMonth||ymOfDate(S.asOf); let d=`${Math.floor(pm/100)}-${String(pm%100).padStart(2,"0")}-01`; const rd=S.dates[v.id]&&S.dates[v.id].raised; if(rd&&rd>d) d=rd; if(d>S.asOf) d=S.asOf;
+    S.status[v.id]="Paid / Collected"; S.dates[v.id]={...(S.dates[v.id]||{}), paid:d, paidMonthOnly:true}; n++;
+    S.history.unshift({ts:stamp,id:v.id,from:st,to:"Paid / Collected",date:d,by:"NEXUS (finance upload)"}); });
+  return n;
+}
+function goToInvoice(id){   // open the client page on that invoice's year and highlight it
+  const v=INV[id]; if(!v) return; S.tab="clients"; S.clientId=v.entity; S.ctab="inv"; S.cyear=v.year; render();
+  setTimeout(()=>{ const el=document.getElementById("inv-"+id); if(el){ el.scrollIntoView({behavior:"smooth",block:"center"}); el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),2600); } },60);
+}
+
+/* ---------- V1.7 Balances & monthly collections ---------- */
+const ageDays = d => Math.max(0, Math.round((new Date(S.asOf)-new Date(d))/864e5));
+const ageBand = n => n<=30?"0–30":n<=60?"31–60":n<=90?"61–90":"90+";
+function balanceRows(){
+  const by={}; ((S.fin&&S.fin.lines)||[]).forEach(l=>{ (by[l.client]=by[l.client]||[]).push(l); });
+  return Object.entries(by).filter(([eid])=>E[eid]).map(([eid,ls])=>{ const net=Math.round(ls.reduce((a,l)=>a+l.balance,0)*100)/100;
+    const pend=ls.filter(l=>l.balance>=1).sort((a,b)=>a.date.localeCompare(b.date)); const oldest=pend[0]?ageDays(pend[0].date):0;
+    return {eid, e:E[eid], net, pend, adj:ls.filter(l=>l.balance<=-1), oldest}; }).filter(r=>Math.abs(r.net)>=1||r.pend.length);
+}
+function viewBalances(){
+  if(!S.fin) return pageHead("Balances")+`<div class="empty">Balances appear after finance’s workbook (with its Payments Data sheet) is uploaded in <b>Order Book &amp; Clients</b>.</div>`;
+  let rows=balanceRows(); const all=rows;
+  const q=(S.bq||"").toLowerCase().trim(); if(q) rows=rows.filter(r=>r.e.name.toLowerCase().includes(q)||r.pend.some(l=>l.name.toLowerCase().includes(q)||l.no.toLowerCase().includes(q)));
+  if(S.bam) rows=rows.filter(r=>amName(r.e)===S.bam);
+  if(S.bage) rows=rows.filter(r=>r.net>=1&&ageBand(r.oldest)===S.bage);
+  rows.sort((a,b)=>b.net-a.net);
+  const tot=all.reduce((a,r)=>a+Math.max(0,r.net),0), over60=all.filter(r=>r.net>=1&&r.oldest>60).reduce((a,r)=>a+r.net,0);
+  const ams=[...new Set(all.map(r=>amName(r.e)))].sort();
+  const pill=n=>`<span class="age ${({"0–30":"a030","31–60":"a31","61–90":"a61","90+":"a90"})[ageBand(n)]}">${ageBand(n)} days</span>`;
+  return pageHead("Balances",`<button class="btn" id="balXls">Download Excel</button>`)+`
+   <p class="sub">What clients still owe, from finance’s Payments Data (${esc(S.fin.file)}, uploaded ${esc(S.fin.at)}). A blank balance means the invoice is cleared; negative lines are adjustments that offset older dues.</p>
+   <div class="tiles t3"><div class="tile"><div class="k">Total outstanding</div><div class="v">${inr(tot)}</div><div class="s">${plural(all.filter(r=>r.net>=1).length,"client")}</div></div>
+    <div class="tile"><div class="k">Pending over 60 days</div><div class="v">${inr(over60)}</div><div class="s">${plural(all.filter(r=>r.net>=1&&r.oldest>60).length,"client")}</div></div>
+    <div class="tile"><div class="k">Invoices with a balance</div><div class="v">${all.reduce((a,r)=>a+r.pend.length,0)}</div><div class="s">across all years</div></div></div>
+   <div class="toolbar"><input class="inp" id="bq" placeholder="Search client, invoice name or number" value="${esc(S.bq||"")}" style="flex:1;max-width:360px">
+    <select class="status" id="bam"><option value="">All Account Managers</option>${ams.map(a=>`<option ${S.bam===a?"selected":""}>${esc(a)}</option>`).join("")}</select>
+    <select class="status" id="bage"><option value="">Any age</option>${["0–30","31–60","61–90","90+"].map(a=>`<option ${S.bage===a?"selected":""} value="${a}">${a} days</option>`).join("")}</select></div>
+   <div class="blist">${rows.length?rows.map(r=>`<details class="brow"><summary><span class="bn"><b>${esc(r.e.name)}</b><small>AM ${esc(amName(r.e))} · ${plural(r.pend.length,"pending invoice")}${r.adj.length?" · "+plural(r.adj.length,"adjustment"):""}</small></span>
+       ${r.net>=1?pill(r.oldest):`<span class="age a0">settled</span>`}<span class="bv ${r.net>=1?"due":""}">${inr(r.net)}</span></summary>
+      <div class="tbl-wrap"><table><thead><tr><th>Invoice no.</th><th>Invoice name</th><th>Date</th><th class="num">Amount</th><th class="num">Received</th><th class="num">Balance</th><th>Pending</th></tr></thead><tbody>
+       ${r.pend.concat(r.adj).map(l=>`<tr><td><b>${esc(l.no)}</b></td><td>${esc(l.name)}${branchOf(l)?`<div class="why">Branch: ${esc(branchOf(l))}</div>`:""}</td><td>${fmtDate(l.date)}</td><td class="num">${inr(l.amount)}</td><td class="num">${paidOf(l)?inr(paidOf(l)):"—"}</td><td class="num ${l.balance>=1?"due":""}">${inr(l.balance)}</td><td>${l.balance>=1?plural(ageDays(l.date),"day"):"adjustment"}</td></tr>`).join("")}
+      </tbody></table></div><div class="toolbar"><button class="btn sm" data-client="${r.eid}">Open client</button></div></details>`).join(""):`<div class="empty">No balances match.</div>`}</div>`;
+}
+function balancesXls(){
+  const rows=[]; balanceRows().forEach(r=>r.pend.concat(r.adj).forEach(l=>rows.push({"Client":r.e.name,"Account Manager":amName(r.e),"Invoice no.":l.no,"Invoice name":l.name,"Branch":branchOf(l)||"","Invoice date":l.date,"Amount":l.amount,"Received":paidOf(l),"Balance":l.balance,"Days pending":l.balance>=1?ageDays(l.date):""})));
+  const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),"Balances"); XLSX.writeFile(wb,`NEXUS_Balances_${S.asOf}.xlsx`);
+}
+function fullReportXls(){   // V1.7: one workbook with everything NEXUS knows (no passwords, keys or contact details beyond team emails)
+  const ym=k=>k?MONTHS[(k%100)-1].slice(0,3)+" "+Math.floor(k/100):"";
+  const pm=r=>r&&r.paidMonth?ym(r.paidMonth):"";
+  const inv=D.invoices.map(v=>{ const e=E[v.entity], d=S.dates[v.id]||{}, r=finInv(v), c=S.conf&&S.conf[v.id], o=(S.inv&&S.inv[v.id])||{};
+    return {"Client":e.name,"Client ID":e.id,"Account Manager":amName(e),"Supporting":sbName(e),"Invoice month":monthYear(v),"Invoice date":v.invoice_date,"Alert date":v.tracked?v.alert_date:"",
+      "Amount (₹, without GST)":v.amount,"GST included":o.gst?"Yes":"No","TDS (₹)":o.tds||"","Invoice ref":v.ref||"","Status":S.status[v.id]||"Historical","Contract":invKind(v)==="projected"?"Projected":"Within contract",
+      "Raised on":d.raised||"","Paid on":d.paid||"","Recorded in NEXUS (₹)":payGot(v.id)||"","Finance: received (₹)":r?Math.round(r.got*100)/100:"","Finance: left (₹)":r?r.left:"","Finance: paid by":pm(r),
+      "Confirm/Hold":c?(c.answer==="confirm"?"Confirmed":"On hold")+" · "+(c.byName||c.by)+" · "+c.at+(c.note?" · "+c.note:""):"","Source":v.manual?"Added in NEXUS":v.edit?"Order Book (edited in NEXUS)":"Order Book","Note":o.note||""}; });
+  const cli=D.entities.filter(isCurrent).map(e=>{ const cs=contractsOf(e.id), c=cs[cs.length-1], b=balanceRows().find(x=>x.e.id===e.id);
+    return {"Client":e.name,"Client ID":e.id,"Account Manager":amName(e),"Supporting":sbName(e),"Alerts":S.entOn[e.id]?"On":"Off","Send time (IST)":sendTimeOf(e),
+      "Latest contract":c?(c.type||"")+" "+c.start+" → "+(c.end||"open"):"","Contract status":c?contractStatus(c):"","Lost":contractLost(e.id)?"Yes":"","Finance balance (₹)":b?b.net:0,"Order Book names":e.members.join("; ")}; });
+  const con=[]; D.entities.filter(isCurrent).forEach(e=>contractsOf(e.id).forEach(c=>con.push({"Client":e.name,"Type":c.type||"","Start":c.start,"End":c.end||"","Effective end":c.effEnd||"","Replaced by":c.replacedBy||"","Status":contractStatus(c),"Renewal alert date":c.end?plus(c.end,-90):""})));
+  const bal=[]; balanceRows().forEach(r=>r.pend.concat(r.adj).forEach(l=>bal.push({"Client":r.e.name,"Invoice no.":l.no,"Invoice name":l.name,"Branch":branchOf(l)||"","Invoice date":l.date,"Amount":l.amount,"Received":paidOf(l),"Balance":l.balance})));
+  const mails=S.sent.map(x=>({"Date":x.date||"","Sent at":x.ts,"Client":x.entity,"Invoice":x.month,"Email":stepById(x.step||"R1")?stepLabel(stepById(x.step||"R1")):(x.step||""),"Subject":x.subject,"To":(x.to||[]).join(", "),"CC":(x.cc||[]).join(", "),"Mode":x.test?"Test":"Live","By":x.by}));
+  const cash=cashflow(), cf=Object.keys(cash).sort().map(k=>({"Month":ym(+k),"Received (₹)":Math.round(cash[k].received),"Due (₹)":Math.round(cash[k].due),"Carried forward (₹)":Math.round(cash[k].carried),"Projected (₹)":Math.round(cash[k].projected)}));
+  const wb=XLSX.utils.book_new(), add=(rows,name)=>{ const ws=XLSX.utils.json_to_sheet(rows.length?rows:[{"":"Nothing to show"}]); ws["!cols"]=Object.keys(rows[0]||{"":1}).map(h=>({wch:Math.min(42,Math.max(10,h.length+2))})); XLSX.utils.book_append_sheet(wb,ws,name); };
+  add([{"Report":"NEXUS full report","As of":S.asOf,"Downloaded by":S.user,"Order Book":(S.dataMeta&&S.dataMeta.file)||"initial load","Finance data":(S.fin&&S.fin.file)||"not uploaded","Note":"Amounts are without GST unless marked. Finance columns come from the Payments Data sheet."}],"About");
+  add(inv,"Invoices"); add(cli,"Clients"); add(con,"Contracts"); add(bal,"Balances"); add(cf,"Monthly collections"); add(mails,"Emails sent");
+  if(can("history")) add(S.history.slice(0,5000).map(h=>({"When":h.ts,"Client":h.ent&&E[h.ent]?E[h.ent].name:(h.id&&INV[h.id]?E[INV[h.id].entity].name:""),"Invoice":h.id&&INV[h.id]?shortMY(INV[h.id]):"","From":h.from||"","To":h.to||"","Date":h.date||"","By":h.by||""})),"Change history");
+  XLSX.writeFile(wb,`NEXUS_Full_Report_${S.asOf}.xlsx`);
+}
+function cashflow(){   // month -> {received, due, carried, projected, items[]}
+  const cur=ymOfDate(S.asOf), months={}, add=(k)=>months[k]=months[k]||{received:0,due:0,carried:0,projected:0,items:[]};
+  ((S.fin&&S.fin.lines)||[]).filter(l=>E[l.client]&&l.date>=ALLOC_FROM).forEach(l=>l.pays.forEach(([y,m,a])=>{ const k=ymKey(y,m); add(k).received+=a; months[k].items.push({kind:"Received",eid:l.client,label:l.no+" · "+l.name,amount:a}); }));
+  D.invoices.forEach(v=>{ const k=ymKey(v.year,v.month); if(k<ymOfDate(ALLOC_FROM)) return; const kind=invKind(v);
+    if(kind==="projected"){ if(k>=cur){ add(k).projected+=v.amount; months[k].items.push({kind:"Projected",eid:v.entity,label:shortMY(v),amount:v.amount,id:v.id}); } return; }
+    if(["Cancelled","On Hold"].includes(S.status[v.id])) return;
+    const r=finInv(v); let left=r?r.left:(["Paid / Collected"].includes(S.status[v.id])?0:netAmount(v)); if(left<1) return;
+    if(k<cur){ add(cur).carried+=left; months[cur].items.push({kind:"Carried from "+MONTHS[v.month-1].slice(0,3)+" "+v.year,eid:v.entity,label:shortMY(v),amount:left,id:v.id}); }
+    else { add(k).due+=left; months[k].items.push({kind:"Due this month",eid:v.entity,label:shortMY(v),amount:left,id:v.id}); } });
+  return months;
+}
+function cashflowChart(){
+  const cf=cashflow(), cur=ymOfDate(S.asOf); const keys=[]; let y=+S.asOf.slice(0,4), m=+S.asOf.slice(5,7);
+  for(let i=-5;i<=12;i++){ let mm=m+i, yy=y; while(mm<1){mm+=12;yy--;} while(mm>12){mm-=12;yy++;} keys.push(ymKey(yy,mm)); }
+  const val=k=>{ const c=cf[k]||{received:0,due:0,carried:0,projected:0}; return k<cur?{r:c.received}:{r:k===cur?c.received:0,d:c.due,c:c.carried,p:c.projected}; };
+  const max=Math.max(1,...keys.map(k=>{const x=val(k); return (x.r||0)+(x.d||0)+(x.c||0)+(x.p||0);}));
+  const W=900,H=230,bw=W/keys.length, sc=v=>v/max*(H-30);
+  const sel=S.cfMonth&&keys.includes(S.cfMonth)?S.cfMonth:cur;
+  const bars=keys.map((k,i)=>{ const x=val(k); let yb=H-20; const seg=(v,col,lbl)=>{ if(!v) return ""; const h=sc(v); yb-=h; return `<rect x="${i*bw+bw*0.18}" y="${yb}" width="${bw*0.64}" height="${Math.max(1,h)}" fill="${col}" rx="3"><title>${lbl}: ${inr(v)}</title></rect>`; };
+    return `<g class="cfm ${k===sel?"sel":""}" data-cfmonth="${k}" style="cursor:pointer">${seg(x.r,"#2e9d5b","Received")}${seg(x.d,"#2a6fdb","Due this month")}${seg(x.c,"#e08a1e","Carried forward")}${seg(x.p,"#c9b3e6","Projected")}
+      <rect x="${i*bw}" y="0" width="${bw}" height="${H}" fill="transparent"/><text x="${i*bw+bw/2}" y="${H-4}" text-anchor="middle" font-size="11" fill="${k===cur?"#111":"#6b7280"}" font-weight="${k===cur?700:400}">${MONTHS[k%100-1].slice(0,3)}${k%100===1||i===0?" "+String(Math.floor(k/100)).slice(2):""}</text></g>`; }).join("");
+  const c=cf[sel]||{items:[],received:0,due:0,carried:0,projected:0};
+  const items=c.items.slice().sort((a,b)=>b.amount-a.amount);
+  return `<div class="card cfcard"><div class="toolbar" style="margin:0"><div style="flex:1"><b>Monthly collections</b><div class="why">Past months: money received. This month onwards: Order Book still to collect, with unpaid amounts from earlier months carried forward. Click a month for details.</div></div>
+     <div class="cflegend"><span><i style="background:#2e9d5b"></i>Received</span><span><i style="background:#2a6fdb"></i>Due this month</span><span><i style="background:#e08a1e"></i>Carried forward</span><span><i style="background:#c9b3e6"></i>Projected</span></div></div>
+    <svg viewBox="0 0 ${W} ${H}" class="cfsvg" role="img" aria-label="Monthly collections chart">${bars}</svg>
+    <h3 style="margin:8px 0 4px">${MONTHS[sel%100-1]} ${Math.floor(sel/100)} <span class="why">· received ${inr(c.received)}${sel>=cur?` · to collect ${inr(c.due+c.carried)}${c.projected?` · projected ${inr(c.projected)}`:""}`:""}</span></h3>
+    ${items.length?`<div class="tbl-wrap"><table><thead><tr><th>Client</th><th>Invoice</th><th>Type</th><th class="num">Amount</th></tr></thead><tbody>${items.slice(0,S.cfAll?999:10).map(it=>`<tr ${it.id?`data-gotoinv="${esc(it.id)}"`:`data-client="${it.eid}"`} style="cursor:pointer"><td>${esc(E[it.eid].name)}</td><td>${esc(it.label)}</td><td>${esc(it.kind)}</td><td class="num">${inr(it.amount)}</td></tr>`).join("")}</tbody></table></div>${items.length>10?`<div class="toolbar" style="margin-top:6px"><button class="btn sm" data-v17="cfAll">${S.cfAll?"Show top 10":"Show all "+items.length}</button></div>`:""}`:`<p class="why">Nothing in this month.</p>`}</div>`;
+}
+function clientsSection(){
+  const cur=D.entities.filter(isCurrent), back=Object.entries(S.backend||{}).sort((a,b)=>a[1].name.localeCompare(b[1].name));
+  const unk=(S.finUnknown||[]).slice().sort((a,b)=>Math.abs(b.balance)-Math.abs(a.balance));
+  const q=(S.bkq||"").toLowerCase(); const backF=back.filter(([n,b])=>!q||b.name.toLowerCase().includes(q));
+  return `<div class="tiles t3" style="max-width:820px;margin-top:14px"><div class="tile"><div class="k">Current clients</div><div class="v">${cur.length}</div><div class="s">get alerts (when switched on) · Clients tab</div></div>
+     <div class="tile"><div class="k">Backend only</div><div class="v">${back.length}</div><div class="s">Order Book names, not your clients</div></div>
+     <div class="tile"><div class="k">Finance names to resolve</div><div class="v">${unk.length}</div><div class="s">${unk.length?"download the CSV below":"all recognised"}</div></div></div>
+   ${unk.length?`<h2>Finance names NEXUS doesn’t recognise (${unk.length})</h2><p class="sub">From the Payments Data sheet. Their invoices and balances are not counted until you decide. Download the CSV, write the NEXUS client name (or NOT A CLIENT) in the last column, and upload it back.</p>
+     <div class="toolbar"><button class="btn" data-v17="finCsv">Download CSV</button>${can("upload")?`<label class="btn primary" for="finCsvIn" style="cursor:pointer">Upload resolved CSV…</label><input type="file" id="finCsvIn" accept=".csv" class="hidden">`:""}</div>
+     <div class="tbl-wrap" style="max-width:820px"><table><thead><tr><th>Finance customer name</th><th class="num">Lines</th><th class="num">Billed</th><th class="num">Balance</th><th>Latest</th></tr></thead><tbody>${unk.map(u=>`<tr><td>${esc(u.name)}</td><td class="num">${u.count}</td><td class="num">${inr(u.amount)}</td><td class="num">${inr(u.balance)}</td><td>${fmtDate(u.last)}</td></tr>`).join("")}</tbody></table></div>`:""}
+   <h2>Backend only — Order Book names that are not your clients (${back.length})</h2>
+   <p class="sub">Kept from the last upload. No alerts, not in any totals. If one becomes your client, enable it here — it gets its Order Book invoices straight away.</p>
+   <div class="toolbar"><input class="inp" id="bkq" placeholder="Search names" value="${esc(S.bkq||"")}" style="max-width:320px"></div>
+   <div class="tbl-wrap" style="max-width:820px"><table><thead><tr><th>Order Book name</th><th class="num">Invoices</th><th>Next invoice</th><th></th></tr></thead><tbody>${backF.slice(0,S.bkAll?999:25).map(([n,b])=>{ const nx=b.cells.filter(c=>isTracked(c.y,c.m)).sort((a,c)=>a.y-c.y||a.m-c.m)[0];
+      return `<tr><td>${esc(b.name)}<div class="why">Row ${b.rows.join(", ")}</div></td><td class="num">${b.cells.length}</td><td>${nx?MONTHS[nx.m-1].slice(0,3)+" "+nx.y+" · "+inr(nx.amount):"—"}</td><td>${can("invoices")?`<button class="btn sm" data-v17="enableBk" data-id="${esc(n)}">Enable as client</button>`:""}</td></tr>`; }).join("")||`<tr><td colspan="4" class="why">Nothing here.</td></tr>`}</tbody></table></div>
+   ${backF.length>25?`<div class="toolbar"><button class="btn sm" data-v17="bkAll">${S.bkAll?"Show first 25":"Show all "+backF.length}</button></div>`:""}`;
+}
+function enableBackend(norm){
+  const b=S.backend[norm], ams=teamList(); if(!b) return;
+  modal(`<h3>Enable as a current client</h3><p class="why">“${esc(b.name)}” — ${plural(b.cells.length,"Order Book invoice")} will be added.</p>
+   <label class="fld" for="ebN">Client name (used in email subjects) *</label><input class="inp" id="ebN" value="${esc(b.name)}">
+   <label class="fld" for="ebA">Account Manager (To) *</label><select class="inp" id="ebA"><option value="">Select…</option>${ams.map(a=>`<option value="${esc(a.key)}">${esc(a.name)}</option>`).join("")}</select>
+   <label class="fld" for="ebS">Supporting person (CC)</label><select class="inp" id="ebS"><option value="">None</option>${ams.map(a=>`<option value="${esc(a.key)}">${esc(a.name)}</option>`).join("")}</select>
+   <label class="fld"><input type="checkbox" id="ebOn"> Switch alerts on now</label>
+   <div class="err" id="ebErr"></div><div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="ebOk">Enable client</button></div>`,
+  (root,close)=>root.querySelector("#ebOk").onclick=()=>{ const $=x=>root.querySelector(x), nm=$("#ebN").value.replace(/\s+/g," ").trim(), am=$("#ebA").value, sb=$("#ebS").value;
+    if(!nm||!am){ $("#ebErr").textContent="Enter the name and choose the Account Manager."; return; }
+    const id="C"+Date.now().toString(36).toUpperCase(), stamp=nowStamp();
+    S.client=S.client||{}; S.client[id]={id, name:nm, members:[b.name], kind:"single", note:null, am, sb:sb||null, group:null, product:null, src_rows:b.rows, pending:null, manual:true, current:true, created:stamp};
+    S.inv=S.inv||{}; const seq={};
+    b.cells.forEach(c=>{ const base=`${id}-${c.y}${String(c.m).padStart(2,"0")}`; seq[base]=(seq[base]||0)+1; const iid=seq[base]===1?base:base+"-"+seq[base];
+      S.inv[iid]={id:iid, entity:id, manual:true, year:c.y, month:c.m, invoice_date:`${c.y}-${String(c.m).padStart(2,"0")}-01`, amount:c.amount, ref:null, src_row:b.rows[0], src_name:b.name, by:S.user, at:stamp}; });
+    refreshData(); b.cells.forEach(()=>{}); Object.keys(S.inv).filter(k=>k.startsWith(id+"-")).forEach(k=>{ S.status[k]=INV[k]&&INV[k].tracked?"Upcoming":"Historical"; });
+    S.nameMap={...baseNameMap(), [norm]:id}; delete S.backend[norm]; S.entOn[id]=$("#ebOn").checked;
+    S.history.unshift({ts:stamp,id:null,ent:id,from:"",to:"Enabled as client from the Order Book: "+b.name,by:S.user}); save(); close(); S.tab="clients"; S.clientId=id; render(); success(nm+" is now a current client"); });
+}
+function finUnknownCsv(){
+  const rows=[["Finance customer name","Lines","Billed","Balance","Latest invoice","YOUR DECISION (NEXUS client name, or NOT A CLIENT)"]].concat((S.finUnknown||[]).map(u=>[u.name,u.count,u.amount,u.balance,u.last,""]));
+  const csv="\ufeff"+rows.map(r=>r.map(x=>{ const t=String(x==null?"":x); return /[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t; }).join(",")).join("\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download=`NEXUS_finance_names_${S.asOf}.csv`; a.click();
+}
+function finUnknownUpload(file){
+  const rd=new FileReader(); rd.onload=()=>{ const wb=XLSX.read(rd.result,{type:"string"}); const aoa=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:""});
+    const h=aoa[0].map(String), cn=h.findIndex(x=>/finance customer name/i.test(x)), cd=h.findIndex(x=>/decision/i.test(x)); if(cn<0||cd<0){ modal(`<h3>Wrong file</h3><p>Use the CSV downloaded from this page.</p><div class="foot"><button class="btn primary" data-close>OK</button></div>`); return; }
+    const byName=Object.fromEntries(D.entities.map(e=>[e.name.toLowerCase().trim(),e.id])); let ok=0; const bad=[];
+    aoa.slice(1).forEach(r=>{ const n=String(r[cn]||"").trim(), d=String(r[cd]||"").trim(); if(!n||!d) return; const id=/^not a client/i.test(d)?"__ignore":byName[d.toLowerCase()]; if(!id){ bad.push(n+" → “"+d+"”"); return; } S.finMap=S.finMap||{}; S.finMap[finNorm(n)]=id; ok++; });
+    S.history.unshift({ts:nowStamp(),id:null,ent:"ALL",from:"",to:"Finance names resolved: "+ok,by:S.user}); save(); render();
+    modal(`<h3>${plural(ok,"name")} saved</h3>${bad.length?`<p>These decisions don’t match a client name exactly and were skipped:</p><ul>${bad.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<p class="why">Upload the finance workbook again to bring their invoices and balances in.</p><div class="foot"><button class="btn primary" data-close>OK</button></div>`); };
+  rd.readAsText(file);
+}
+/* ---------- V1.7: add / edit / delete invoices and clients ---------- */
+function invDialog(entId, invId){
+  const v=invId?INV[invId]:null, e=E[entId||v.entity];
+  const ym=v?`${v.year}-${String(v.month).padStart(2,"0")}`:"";
+  modal(`<h3>${v?"Edit invoice — "+esc(e.name)+" · "+shortMY(v):"Add invoice — "+esc(e.name)}</h3>
+   <label class="fld" for="ivRef">Invoice reference no.${v?"":" *"}</label><input class="inp" id="ivRef" value="${esc(v&&v.ref||"")}" placeholder="e.g. SINV-26-00357">
+   <label class="fld" for="ivMonth">Invoice month *</label><input class="inp" id="ivMonth" type="month" value="${ym}">
+   <label class="fld" for="ivAmt">Amount (₹) *</label><input class="inp" id="ivAmt" inputmode="decimal" value="${v?v.amount:""}">
+   <label class="fld" for="ivProd">Product</label><select class="inp" id="ivProd"><option value="">—</option>${["AGS","CGS","Both"].map(x=>`<option ${v&&v.product===x?"selected":""}>${x}</option>`).join("")}</select>
+   <label class="fld" for="ivNote">Note</label><input class="inp" id="ivNote" value="${esc(v&&v.note||"")}">
+   <label class="fld"><input type="checkbox" id="ivGst" ${v&&S.inv&&S.inv[v.id]&&S.inv[v.id].gst?"checked":""}> This amount <b>includes</b> GST (18%)</label>
+   <label class="fld" for="ivTds">TDS deducted by the client (₹)</label><input class="inp" id="ivTds" inputmode="decimal" value="${v&&S.inv&&S.inv[v.id]&&S.inv[v.id].tds||""}" placeholder="Leave empty if none">
+   <p class="why">All Order Book and finance amounts are without GST. Tick only if this invoice’s amount was entered with GST. TDS that the client paid to the government directly counts as received.</p>
+   ${v?`<p class="why">Changing the month moves only this invoice’s reminders that have not been sent yet. Emails already sent stay in the log. If a new reminder date has already passed it shows as “Missed” and is not sent automatically.</p>`:`<p class="why">Invoices are treated as dated on the 1st of the month; the 2-month alert and reminders are planned from that.</p>`}
+   <div class="err" id="ivErr"></div>
+   <div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="ivOk">${v?"Save changes":"Add invoice"}</button></div>`,
+  (root,close)=>root.querySelector("#ivOk").onclick=()=>{
+    const $=x=>root.querySelector(x), err=$("#ivErr");
+    const ref=$("#ivRef").value.trim(), mo=$("#ivMonth").value, am=amountOf($("#ivAmt").value), prod=$("#ivProd").value, note=$("#ivNote").value.trim(), gst=$("#ivGst").checked, tdsA=amountOf($("#ivTds").value);
+    if(!tdsA.ok||(tdsA.v!=null&&tdsA.v<0)){ err.textContent="TDS must be a number (or empty)."; return; }
+    if(!v&&!ref){ err.textContent="Enter the invoice reference number."; return; }
+    if(ref&&Object.values(INV).some(x=>x.ref&&x.ref.toLowerCase()===ref.toLowerCase()&&x.id!==(v&&v.id))){ err.textContent="Another invoice already has this reference number."; return; }
+    if(!/^\d{4}-\d{2}$/.test(mo)){ err.textContent="Choose the invoice month."; return; }
+    if(!am.ok||!am.v||am.v<=0){ err.textContent="Enter the amount as a number, e.g. 250000."; return; }
+    const y=+mo.slice(0,4), m=+mo.slice(5,7), stamp=nowStamp();
+    S.inv=S.inv||{};
+    if(v){
+      const prev=S.inv[v.id]||{}, base=v.manual?{}:{edit:true};
+      const ch=[]; if(v.amount!==am.v) ch.push("amount "+inr(v.amount)+" → "+inr(am.v)); if(v.year!==y||v.month!==m) ch.push("month "+shortMY(v)+" → "+MONTHS[m-1].slice(0,3)+" "+y); if((v.ref||"")!==ref) ch.push("ref "+(v.ref||"—")+" → "+(ref||"—"));
+      S.inv[v.id]={...prev, ...base, id:v.id, entity:v.entity, year:y, month:m, invoice_date:`${y}-${String(m).padStart(2,"0")}-01`, amount:am.v, ref:ref||null, product:prod||null, note:note||null, gst:gst||undefined, tds:tdsA.v||undefined, by:S.user, at:stamp};
+      if(!!(prev.gst)!==gst) ch.push(gst?"marked GST included":"marked GST not included"); if((prev.tds||0)!==(tdsA.v||0)) ch.push("TDS "+inr(tdsA.v||0));
+      S.history.unshift({ts:stamp,id:v.id,from:"",to:"Invoice edited: "+(ch.join("; ")||"details"),by:S.user});
+    } else {
+      const id=`${e.id}-${y}${String(m).padStart(2,"0")}-M${Date.now().toString(36).toUpperCase()}`;
+      S.inv[id]={id, entity:e.id, manual:true, year:y, month:m, invoice_date:`${y}-${String(m).padStart(2,"0")}-01`, amount:am.v, ref, product:prod||null, note:note||null, gst:gst||undefined, tds:tdsA.v||undefined, src_row:null, src_name:e.name, by:S.user, at:stamp};
+      refreshData(); S.status[id]=isTracked(y,m)?"Upcoming":"Historical";
+      S.history.unshift({ts:stamp,id,from:"",to:"Invoice added: "+ref+" · "+inr(am.v),by:S.user}); var newId=id;
+    }
+    refreshData(); save(); close(); goToInvoice(v?v.id:newId); success(v?"Invoice updated":"Invoice added");
+  });
+}
+function delInvDialog(id){
+  const v=INV[id];
+  modal(`<h3>Delete invoice — ${esc(E[v.entity].name)} · ${shortMY(v)}</h3>
+   <p>The invoice is hidden from every list, total and report, and no alerts are sent for it. Its history is kept. Only the super admin can restore it.</p>
+   <label class="fld" for="dlR">Reason *</label><input class="inp" id="dlR" placeholder="e.g. Duplicate entry">
+   <div class="err" id="dlErr"></div><div class="foot"><button class="btn" data-close>Cancel</button><button class="btn danger" id="dlOk">Delete invoice</button></div>`,
+  (root,close)=>root.querySelector("#dlOk").onclick=()=>{ const r=root.querySelector("#dlR").value.trim(); if(!r){ root.querySelector("#dlErr").textContent="Enter the reason."; return; }
+    const stamp=nowStamp(); S.inv=S.inv||{}; S.inv[id]={...(S.inv[id]||{id, entity:v.entity}), deleted:{by:S.user, at:stamp, reason:r}};
+    S.history.unshift({ts:stamp,id,from:"",to:"Invoice deleted — "+r,by:S.user}); refreshData(); save(); close(); render(); success("Invoice deleted"); });
+}
+function restoreInv(id){
+  if(!can("restore")) return; const o=S.inv[id]; if(!o) return;
+  const keep={...o}; delete keep.deleted;
+  if(Object.keys(keep).filter(k=>!["id","entity"].includes(k)).length) S.inv[id]=keep; else delete S.inv[id];
+  S.history.unshift({ts:nowStamp(),id,from:"",to:"Invoice restored",by:S.user}); refreshData(); save(); render(); success("Invoice restored");
+}
+function clientDialog(id){
+  const e=id?E[id]:null, ams=teamList();
+  const times=[]; for(let h=7;h<=20;h++){ ["00","30"].forEach(m=>times.push(String(h).padStart(2,"0")+":"+m)); }
+  modal(`<h3>${e?"Edit client — "+esc(e.name):"Add new client"}</h3>
+   <label class="fld" for="clN">Client name (used in email subjects) *</label><input class="inp" id="clN" value="${esc(e?e.name:"")}">
+   <label class="fld" for="clG">Group / trust</label><input class="inp" id="clG" value="${esc(e&&e.group||"")}">
+   <label class="fld" for="clP">Product</label><select class="inp" id="clP"><option value="">—</option>${["AGS","CGS","Both"].map(x=>`<option ${e&&e.product===x?"selected":""}>${x}</option>`).join("")}</select>
+   ${e?"":`<label class="fld" for="clA">Account Manager (To) *</label><select class="inp" id="clA"><option value="">Select…</option>${ams.map(a=>`<option value="${esc(a.key)}">${esc(a.name)}</option>`).join("")}</select>
+   <label class="fld" for="clS">Supporting person (CC)</label><select class="inp" id="clS"><option value="">None</option>${ams.map(a=>`<option value="${esc(a.key)}">${esc(a.name)}</option>`).join("")}</select>
+   <label class="fld" for="clT">Send time (IST)</label><select class="inp" id="clT">${times.map(t=>`<option ${t==="09:30"?"selected":""}>${t}</option>`).join("")}</select>
+   <label class="fld"><input type="checkbox" id="clOn"> Switch alerts on now</label>`}
+   ${e?`<p class="why">Account Manager and Supporting person are changed on the client’s Emails tab.</p>`:`<p class="why">The client is live immediately — add its invoices on its page. It doesn’t need to be in the Order Book.</p>`}
+   <div class="err" id="clErr"></div>
+   <div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="clOk">${e?"Save":"Add client"}</button></div>`,
+  (root,close)=>root.querySelector("#clOk").onclick=()=>{
+    const $=x=>root.querySelector(x), err=$("#clErr"), nm=$("#clN").value.replace(/\s+/g," ").trim(), g=$("#clG").value.trim(), pr=$("#clP").value;
+    if(!nm){ err.textContent="Enter the client name."; return; }
+    if(D.entities.some(x=>x.name.toLowerCase()===nm.toLowerCase()&&(!e||x.id!==e.id))){ err.textContent="A client with this name already exists."; return; }
+    const stamp=nowStamp(); S.client=S.client||{};
+    if(e){ S.client[e.id]={...(S.client[e.id]||{}), id:e.id, name:nm, group:g||null, product:pr||null, ...(e.manual?{manual:true, members:[nm]}:{})};
+      if(e.manual) Object.assign(S.client[e.id],{am:e.am, sb:e.sb, kind:"single", src_rows:[], current:true});
+      S.history.unshift({ts:stamp,id:null,ent:e.id,from:"",to:"Client details edited",by:S.user});
+      refreshData(); save(); close(); render(); success("Client updated"); return; }
+    const am=$("#clA").value, sb=$("#clS").value, t=$("#clT").value, on=$("#clOn").checked;
+    if(!am){ err.textContent="Choose the Account Manager."; return; }
+    const nid="C"+Date.now().toString(36).toUpperCase();
+    S.client[nid]={id:nid, name:nm, members:[nm], kind:"single", note:null, am, sb:sb||null, group:g||null, product:pr||null, src_rows:[], pending:null, manual:true, current:true, created:stamp};
+    refreshData(); S.entOn[nid]=on; if(t!=="09:30"){ S.sendTime=S.sendTime||{}; S.sendTime[nid]=t; }
+    S.history.unshift({ts:stamp,id:null,ent:nid,from:"",to:"Client added: "+nm,by:S.user});
+    save(); close(); S.clientId=nid; S.ctab="inv"; render(); window.scrollTo(0,0); success(nm+" added — now add its invoices");
+  });
+}
+function histStatus(id, st){   // status on a past (historical) invoice: recorded, never triggers any email
+  if(!st) return; const v=INV[id], from=S.status[id]||"Historical";
+  const go=date=>{ S.status[id]=st; if(date){ S.dates[id]={...(S.dates[id]||{}), [st==="Invoice Raised"?"raised":"paid"]:date}; }
+    S.history.unshift({ts:nowStamp(),id,from,to:st+" (past invoice)",date:date||null,by:S.user}); save(); render(); success("Status updated — no email is sent for past invoices"); };
+  if(st==="Invoice Raised"||st==="Paid / Collected"){
+    modal(`<h3>${esc(st)} — ${esc(E[v.entity].name)} · ${shortMY(v)}</h3><label class="fld" for="hsD">Date</label><input class="inp" id="hsD" type="date" max="${S.asOf}"><div class="err" id="hsE"></div><div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="hsOk">Save</button></div>`,
+      (root,close)=>root.querySelector("#hsOk").onclick=()=>{ const d=root.querySelector("#hsD").value; if(!d){ root.querySelector("#hsE").textContent="Choose the date."; return; } close(); go(d); });
+  } else go(null);
 }
 function recipientsCard(e){
   const r=recipients(e), ed=can("recipients"), pe=can("people");
@@ -1342,7 +2012,8 @@ function viewLog(){
     const canRevert=v&&S.status[v.id]===h.to&&h.from!==h.to&&i===S.history.findIndex(x=>x.id===h.id);
     return `<tr><td>${esc(h.ts)}</td><td>${what}</td><td>${h.from?esc(h.from)+" → ":""}<b>${esc(h.to)}</b>${h.date?` <span class="why">(${fmtDate(h.date)})</span>`:""}</td><td>${esc(h.by)}</td><td>${canRevert?`<button class="btn sm" data-revert="${i}">Revert</button>`:""}</td></tr>`}).join("")}</tbody></table></div>`:`<div class="empty">No changes yet.</div>`;
   const ur=unreadReplies();
-  const nav=`<div class="settings-nav">${[["sent","Emails sent ("+S.sent.length+")"],["replies","Replies received"],["history","Change history"]].map(([k,l])=>`<button class="chip ${S.logTab===k?"on":""}" data-ltab="${k}">${l}${k==="replies"&&ur?` <span class="badge">${ur}</span>`:""}</button>`).join("")}</div>`;
+  if(S.logTab==="history"&&!can("history")) S.logTab="sent";
+  const nav=`<div class="settings-nav">${[["sent","Emails sent ("+S.sent.length+")"],["replies","Replies received"]].concat(can("history")?[["history","Change history"]]:[]).map(([k,l])=>`<button class="chip ${S.logTab===k?"on":""}" data-ltab="${k}">${l}${k==="replies"&&ur?` <span class="badge">${ur}</span>`:""}</button>`).join("")}</div>`;
   const replies=S.replies.length?`<div class="list">${S.replies.map(r=>`<div class="row" style="cursor:pointer" data-ropen="${r.rid}"><div><div class="nm">${r.read?"":`<span class="dot" style="background:var(--accent);margin-right:6px" title="Unread"></span>`}${r.read?esc(r.fromName):"<b>"+esc(r.fromName)+"</b>"} <span class="why" style="font-weight:400">· ${esc(r.entity)} · ${esc(r.month)}</span></div>
      <div class="meta" style="margin-top:4px;color:var(--ink)">${esc(r.text.length>140?r.text.slice(0,140)+"…":r.text)}</div></div><div class="why">${esc(r.ts)}</div></div>`).join("")}</div>`
     :`<div class="empty">No replies yet. Replies to alerts sent from ${esc(D.sender.email)} will appear here.</div>`;
@@ -1356,6 +2027,20 @@ function remCell(v){
   const nx=sc.find(x=>["due","scheduled"].includes(stepState(v,x)));
   const custom=!!S.rem.inv[v.id];
   return `<span>${sent} of ${sc.length} sent</span>${custom?` <span class="flag">Custom</span>`:""}${nx?`<div class="why">Next: ${esc(stepLabel(nx.st))}${nx.date?" · "+fmtDate(nx.date):""}${stepState(v,nx)==="due"?" · <span class='due'>due</span>":""}</div>`:""}${can("reminders")?`<div><a class="lnk" data-remedit="inv|${esc(v.id)}">Change</a> · <a class="lnk" data-remdetail="${esc(v.id)}">Details</a></div>`:`<div><a class="lnk" data-remdetail="${esc(v.id)}">Details</a></div>`}`;
+}
+function remInfo(eid){
+  const e=E[eid], nx=nextOpen(eid), set=entRemSet(eid).set;
+  const row=(st,on,note)=>`<tr><td><b>${esc(stepLabel(st))}</b><div class="why">${note}</div></td><td>${on}</td><td>${nx&&!st.renewal?(stepDate(nx,st)?fmtDate(stepDate(nx,st)):"after the invoice is raised"):"—"}</td></tr>`;
+  const steps=S.steps.filter(x=>x.id!=="R1");
+  modal(`<h3>Reminders — what each one does</h3><p class="why">${esc(e.name)}${nx?` · dates shown for the next open invoice, ${monthYear(nx)}`:""}</p>
+   <div class="tbl-wrap"><table><thead><tr><th>Email</th><th>For this client</th><th>Next date</th></tr></thead><tbody>
+   ${row(stepById("R1"),"Always","The main alert to the Account Manager (CC Supporting person). Status becomes Alert Sent.")}
+   ${row(FIXED_STEPS.C25,"Always","Asks the Account Manager and Supporting person to Confirm or Hold before finance raises the invoice. Finance is not copied.")}
+   ${steps.filter(x=>x.kind==="pre").map(st=>row(st,set[st.id]!==undefined?"On":"Off","Extra reminder before the invoice date.")).join("")}
+   ${steps.filter(x=>x.kind==="post").map(st=>row(st,set[st.id]!==undefined?"On":"Off","Overdue reminder — counted from the payment due date (30 days after raising).")).join("")}
+   <tr><td><b>${esc(FIXED_STEPS.RN90.label)}</b><div class="why">Per contract, to the Account Manager and Supporting person — so the renewal talk starts in time.</div></td><td>Always</td><td>${(c=>c&&c.end?fmtDate(plus(c.end,-90)):"no contract end on record")(contractsOf(eid).slice(-1)[0])}</td></tr>
+   </tbody></table></div><p class="why">Emails only go out when the Email system and this client’s alerts are switched on. Send time for this client: ${esc(sendTimeOf(e))} IST.</p>
+   <div class="foot"><button class="btn primary" data-close>OK</button></div>`);
 }
 function remDetail(id){
   const v=INV[id], sc=schedule(v);
@@ -1444,6 +2129,9 @@ function viewReminders(){
      <td>${ed?`<button class="btn sm" data-remedit="ent|${e.id}">Change</button>`:""}</td></tr>`; };
   return `<p class="sub">The main alert (2 months before the invoice) is always sent. Extra reminders can be switched on for all clients, for one client, or for one invoice — the most specific setting wins. A reminder whose date has already passed when it is switched on is skipped. Before-invoice reminders stop when the invoice is marked Raised; overdue reminders stop when it is Paid / Collected, On Hold or Cancelled.</p>
    <h2>Reminder schedule</h2>
+   <div class="card" style="margin-bottom:12px"><b>Always on, to the Account Manager and Supporting person (finance not copied)</b>
+    <div class="rline wide"><span class="rlab">25 days before</span><span>${esc(FIXED_STEPS.C25.label)} — Confirm / Hold links open NEXUS; the answer is saved on the invoice, and Hold puts it On Hold. Sent ${S.sent.filter(x=>x.step==="C25").length} so far.</span></div>
+    <div class="rline wide"><span class="rlab">90 days before</span><span>${esc(FIXED_STEPS.RN90.label)} — once per contract, from the Contract Period / Renewal Date in the Order Book (or the contracts recorded on the client page). Sent ${S.sent.filter(x=>x.step==="RN90").length} so far.</span></div></div>
    <div class="tbl-wrap"><table><thead><tr><th>Reminder</th><th>Email template</th><th>Switched on for</th><th class="num">Sent</th><th></th></tr></thead><tbody>
     <tr><td colspan="5" class="why" style="background:var(--surface-2)"><b>Before the invoice</b></td></tr>${S.steps.filter(x=>x.kind==="pre").map(row).join("")}
     <tr><td colspan="5" class="why" style="background:var(--surface-2)"><b>After the payment due date (overdue — payment is due 30 days after the raised date)</b></td></tr>${S.steps.filter(x=>x.kind==="post").map(row).join("")}
@@ -1572,27 +2260,30 @@ const newSalt = () => { const a=new Uint8Array(12); (window.crypto||{}).getRando
 function viewUsers(){
   const list=Object.values(S.accounts).sort((a,b)=>(a.role==="super"?-1:b.role==="super"?1:0)||a.name.localeCompare(b.name));
   return `<p class="sub">People who can sign in to NEXUS. Only the super admin can add accounts, change roles and reset passwords.</p>
-   <div class="card" style="max-width:760px"><div class="why"><b>Super admin</b> — everything, including this page. <b>Admin</b> — manage people, reminders, templates, recipients, Order Book uploads, Gmail connection and feedback. <b>Member</b> — view everything, change invoice statuses and send due alerts.</div></div>
+   <div class="card" style="max-width:760px"><div class="why"><b>Super admin</b> — everything, including this page, the email switches, Gmail connection, change history, data checks, usage &amp; credits and API keys. <b>Admin</b> — all day-to-day work: invoices, clients, payments, Order Book, people, reminders, templates and sending alerts. Passwords are stored scrambled, so nobody (not even the super admin) can see them — use <b>Set new password</b> instead.</div></div>
    <div class="toolbar"><button class="btn primary" id="uAdd">Add user</button></div>
    <div class="tbl-wrap"><table><thead><tr><th>Name</th><th>Login (email)</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>${list.map(a=>`<tr><td><b>${esc(a.name)}</b>${a.email===S.user?" <span class='why'>(you)</span>":""}</td><td>${esc(a.email)}</td>
-     <td>${a.role==="super"?`<span class="flag">Super admin</span>`:`<select class="status" data-urole="${esc(a.email)}"><option value="admin" ${a.role==="admin"?"selected":""}>Admin</option><option value="member" ${a.role==="member"?"selected":""}>Member</option></select>`}</td>
+     <td>${a.role==="super"?`<span class="flag">Super admin</span>`:"Admin"}</td>
      <td>${a.active===false?`<span class="why">Deactivated</span>`:a.mustChange?`<span class="flag warn">Must set new password</span>`:"Active"}</td>
-     <td>${a.role==="super"?"":`<button class="btn sm" data-upw="${esc(a.email)}">Reset password</button><button class="btn sm ${a.active===false?"":"danger"}" data-uact="${esc(a.email)}">${a.active===false?"Reactivate":"Deactivate"}</button>`}</td></tr>`).join("")}</tbody></table></div>
+     <td>${a.role==="super"?"":`<button class="btn sm" data-upw="${esc(a.email)}">Set new password</button><button class="btn sm ${a.active===false?"":"danger"}" data-uact="${esc(a.email)}">${a.active===false?"Reactivate":"Deactivate"}</button>`}</td></tr>`).join("")}</tbody></table></div>
    <p class="why">${CLOUD?"Accounts are stored securely in Supabase. Share a temporary password with the person directly — NEXUS does not email it.":"Prototype: accounts are stored in this browser only. Someone you add can sign in on this computer and browser; in the deployed version accounts are shared."}</p>`;
 }
 function userForm(email){
   const a=email?S.accounts[email]:null;
-  modal(`<h3>${a?"Reset password — "+esc(a.name):"Add user"}</h3>
+  const gen=genPassword();
+  modal(`<h3>${a?"Set new password — "+esc(a.name):"Add user (Admin)"}</h3>
    ${a?"":`<label class="fld" for="uN">Name</label><input class="inp" id="uN">
    <label class="fld" for="uE">Login email</label><input class="inp" id="uE" type="email" placeholder="name@univariety.com">
-   <label class="fld" for="uR">Role</label><select class="inp" id="uR"><option value="member">Member</option><option value="admin">Admin</option></select>`}
-   <label class="fld" for="uP">Temporary password</label><input class="inp" id="uP" type="password" autocomplete="new-password">
-   <label class="fld" for="uP2">Confirm temporary password</label><input class="inp" id="uP2" type="password" autocomplete="new-password">
-   <p class="why">At least 8 characters. They must choose their own password the first time they sign in. Share the temporary password with them directly — NEXUS does not email it.</p>
+   <input type="hidden" id="uR" value="admin">`}
+   <label class="fld" for="uP">New temporary password <span class="why">(suggested — you can type your own)</span></label>
+   <div style="display:flex;gap:6px"><input class="inp" id="uP" type="text" autocomplete="off" spellcheck="false" value="${gen}" style="font-family:monospace;flex:1"><button class="btn sm" type="button" id="uCopy">Copy</button></div>
+   <input type="hidden" id="uP2">
+   <p class="why">Shown only now — copy it and share it with ${a?esc(a.name):"them"} directly (NEXUS does not email it). At least 8 characters. They must choose their own password at their next sign-in.</p>
    <div class="err" id="uErr"></div>
-   <div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="uOk">${a?"Reset password":"Add user"}</button></div>`,
-  (root,close)=>root.querySelector("#uOk").onclick=()=>{
-    const $=x=>root.querySelector(x), err=$("#uErr"), pw=$("#uP").value, pw2=$("#uP2").value;
+   <div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="uOk">${a?"Set password":"Add user"}</button></div>`,
+  (root,close)=>{ root.querySelector("#uCopy").onclick=()=>{ const i=root.querySelector("#uP"); i.select(); copyText(i); root.querySelector("#uCopy").textContent="Copied"; };
+   root.querySelector("#uOk").onclick=()=>{
+    const $=x=>root.querySelector(x), err=$("#uErr"), pw=$("#uP").value.trim(), pw2=pw;
     let n, em, role;
     if(!a){ n=$("#uN").value.trim(); em=$("#uE").value.trim().toLowerCase(); role=$("#uR").value;
       if(!n){err.textContent="Enter the name.";return;}
@@ -1602,22 +2293,97 @@ function userForm(email){
     if(pw!==pw2){err.textContent="Passwords don’t match.";return;}
     if(CLOUD){ const btn=$("#uOk"); btn.disabled=true; btn.textContent="Saving…";
       (a?CLOUD.admin("password",{email:a.email,password:pw}):CLOUD.admin("create",{email:em,name:n,role,password:pw})).then(r=>{
-        btn.disabled=false; btn.textContent=a?"Reset password":"Add user";
+        btn.disabled=false; btn.textContent=a?"Set password":"Add user";
         if(!r.ok){ err.textContent=r.error; return; }
         S.accounts=r.accounts; S.history.unshift({ts:nowStamp(),id:null,ent:"ACCT",from:"",to:a?"Password reset for "+a.email:"User added: "+em+" ("+ROLE_LABEL[role]+")",by:S.user});
-        save(); close(); success(a?"Password reset — "+a.name+" must choose a new one at next sign-in":n+" can now sign in as "+ROLE_LABEL[role].toLowerCase()); });
+        save(); close(); success(a?"New password set — "+a.name+" must choose their own at next sign-in":n+" can now sign in as admin"); });
       return; }
     const salt=newSalt();
     if(a){ Object.assign(a,{salt,hash:sha256(salt+pw),mustChange:true}); S.history.unshift({ts:nowStamp(),id:null,ent:"ACCT",from:"",to:"Password reset for "+a.email,by:S.user}); save(); close(); success("Password reset — "+a.name+" must choose a new one at next sign-in"); }
     else { S.accounts[em]={email:em,name:n,role,salt,hash:sha256(salt+pw),mustChange:true,active:true,created:S.asOf};
       S.history.unshift({ts:nowStamp(),id:null,ent:"ACCT",from:"",to:"User added: "+em+" ("+ROLE_LABEL[role]+")",by:S.user}); save(); close(); success(n+" can now sign in as "+ROLE_LABEL[role].toLowerCase()); }
-  });
+  }; });
 }
+function genPassword(){   // readable temporary password, e.g. Nexus-7kq4-Rw2m
+  const c="abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789", a=new Uint8Array(8); crypto.getRandomValues(a);
+  const x=[...a].map(b=>c[b%c.length]).join(""); return "Nexus-"+x.slice(0,4)+"-"+x.slice(4);
+}
+function viewClientAlerts(){
+  const on=D.entities.filter(e=>isCurrent(e)&&S.entOn[e.id]).length, cur=D.entities.filter(isCurrent);
+  return `<p class="sub">Alerts are sent only for clients switched on here (and only when the email system is ON). Emails are sent from ${esc(D.sender.email)}.</p>
+   <div class="toolbar"><button class="btn" id="allOn">Turn all ON</button><button class="btn" id="allOff">Turn all OFF</button><span class="why">${on} of ${cur.length} current clients on</span></div>
+   <div class="list">${cur.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(e=>`<div class="row ent"><div><a class="lnk nm" data-client="${e.id}">${esc(e.name)}</a><div class="meta"><span>AM <b>${esc(amName(e))}</b></span><span>Send time ${esc(sendTimeOf(e))}</span></div></div>
+     <label class="tgl" title="Alerts for this client"><input type="checkbox" data-tgl="${e.id}" ${S.entOn[e.id]?"checked":""} aria-label="Alerts for ${esc(e.name)}"><span></span></label></div>`).join("")}</div>`;
+}
+/* ---------- V1.7: Netlify usage & credits (estimate + the real number typed in from Netlify) ---------- */
+const USAGE_DEF = {plan:300, deploy:15, gb:20, req10k:2, checked:"2026-12-20"};   // Netlify credit-based plans, as published on netlify.com/pricing (checked 20 Dec 2026)
+const usageCfg = () => ({...USAGE_DEF, ...((S.usage&&S.usage.cfg)||{})});
+function usageFlush(){
+  if(!CLOUD||!CLOUD.usageTake||!S.user) return; const u=CLOUD.usageTake(); if(!u.req&&!u.loads) return;
+  const k=S.asOf.slice(0,7)+"|"+S.user; S.usage=S.usage||{}; const o=S.usage[k]||{req:0,bytes:0,loads:0};
+  S.usage[k]={req:o.req+u.req, bytes:o.bytes+u.bytes+u.pageBytes, loads:o.loads+u.loads, last:nowStamp()}; save();
+}
+setInterval(()=>{ try{ usageFlush(); }catch(_){} }, 120000);
+function usageMonth(m){
+  const c=usageCfg(), U=S.usage||{}; let req=0, bytes=0, loads=0; const who=[];
+  Object.entries(U).filter(([k])=>k.startsWith(m+"|")).forEach(([k,v])=>{ req+=v.req||0; bytes+=v.bytes||0; loads+=v.loads||0; who.push({user:k.split("|")[1],...v}); });
+  const deploys=+(U["deploys|"+m]||0), gb=bytes/1073741824;
+  const parts={deploys:deploys*c.deploy, bandwidth:gb*c.gb, requests:req/10000*c.req10k};
+  return {req, bytes, gb, loads, deploys, who, parts, credits:parts.deploys+parts.bandwidth+parts.requests, actual:U["actual|"+m]||null};
+}
+function viewCredits(){
+  const c=usageCfg(), m=S.asOf.slice(0,7), u=usageMonth(m), d=+S.asOf.slice(8,10), dim=new Date(+m.slice(0,4), +m.slice(5,7), 0).getDate();
+  const used=u.actual?u.actual.credits:u.credits, proj=u.actual?u.actual.credits/Math.max(1,+(u.actual.day||d))*dim:u.parts.deploys+(u.parts.bandwidth+u.parts.requests)/Math.max(1,d)*dim;
+  const pct=proj/c.plan*100, light=pct<60?["ok","Green — well within the plan"]:pct<85?["warn","Amber — keep an eye on it"]:["crit","Red — likely to run out this month"];
+  const n=x=>Math.round(x*10)/10, prev=[1,2].map(i=>{ const dt=new Date(+m.slice(0,4), +m.slice(5,7)-1-i, 1); const k=dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0"); return {k, u:usageMonth(k)}; });
+  return `<div class="card" style="max-width:860px"><div style="display:flex;align-items:center;gap:12px"><span class="light ${light[0]}" aria-hidden="true"></span><div style="flex:1"><b>${light[1]}</b><div class="why">${MONTHS[+m.slice(5,7)-1]} ${m.slice(0,4)} · plan limit ${c.plan} credits · projected month-end <b>${Math.round(proj)}</b> credits (${Math.round(pct)}%)</div></div></div>
+    <div class="tiles t3" style="margin-top:12px"><div class="tile"><div class="k">${u.actual?"Used (from Netlify)":"Used so far (estimate)"}</div><div class="v">${n(used)}</div><div class="s">${u.actual?"entered "+esc(u.actual.at)+" by "+esc(u.actual.byName||u.actual.by):"from NEXUS’s own counting"}</div></div>
+     <div class="tile"><div class="k">Projected for the month</div><div class="v">${Math.round(proj)}</div><div class="s">of ${c.plan} credits</div></div>
+     <div class="tile"><div class="k">Left this month</div><div class="v">${Math.max(0,Math.round(c.plan-used))}</div><div class="s">${dim-d} days to go</div></div></div></div>
+   <h2>How the estimate is made</h2>
+   <div class="tbl-wrap" style="max-width:860px"><table><thead><tr><th>What uses credits</th><th class="num">This month</th><th class="num">Rate</th><th class="num">Credits</th></tr></thead><tbody>
+    <tr><td>Production deploys <div class="why">Each time a new version of the site is published. Enter the number below.</div></td><td class="num">${u.deploys}</td><td class="num">${c.deploy} each</td><td class="num">${n(u.parts.deploys)}</td></tr>
+    <tr><td>Bandwidth <div class="why">Data sent through the NEXUS address (pages + data via /sb), counted by each signed-in browser.</div></td><td class="num">${(u.bytes/1048576).toFixed(1)} MB</td><td class="num">${c.gb} per GB</td><td class="num">${n(u.parts.bandwidth)}</td></tr>
+    <tr><td>Web requests <div class="why">Calls through the NEXUS address (sign-in, loading, saving, checking for changes).</div></td><td class="num">${u.req.toLocaleString("en-IN")}</td><td class="num">${c.req10k} per 10,000</td><td class="num">${n(u.parts.requests)}</td></tr>
+    <tr><td><b>Total estimate</b></td><td></td><td></td><td class="num"><b>${n(u.credits)}</b></td></tr></tbody></table></div>
+   <p class="why" style="max-width:860px">The estimate can’t see visits from people who are not signed in, browsers that are closed before they report, or anything outside NEXUS on the same Netlify team. Netlify’s own page (Netlify → your team → Usage) is the real number — type it in below and NEXUS uses it instead. Rates last checked on ${fmtDate(c.checked)}.</p>
+   ${can("credits")?`<h2>Update</h2><div class="card" style="max-width:860px"><div class="filters" style="grid-template-columns:repeat(3,1fr);background:none;border:0;padding:0">
+     <label>Deploys this month<input id="ucDep" inputmode="numeric" value="${u.deploys||""}"></label>
+     <label>Credits used — from Netlify<input id="ucAct" inputmode="decimal" value="${u.actual?u.actual.credits:""}" placeholder="e.g. 42"></label>
+     <label>Plan limit (credits / month)<input id="ucPlan" inputmode="numeric" value="${c.plan}"></label></div>
+     <div class="toolbar" style="margin-top:8px"><button class="btn primary" data-v17="ucSave">Save</button>${u.actual?`<button class="btn" data-v17="ucClear">Use the estimate again</button>`:""}</div></div>`:""}
+   <h2>Who generated the traffic (${MONTHS[+m.slice(5,7)-1]})</h2>
+   <div class="tbl-wrap" style="max-width:860px"><table><thead><tr><th>User</th><th class="num">Page loads</th><th class="num">Requests</th><th class="num">MB</th><th>Last report</th></tr></thead><tbody>${u.who.sort((a,b)=>b.req-a.req).map(w=>`<tr><td>${esc(w.user)}</td><td class="num">${w.loads||0}</td><td class="num">${(w.req||0).toLocaleString("en-IN")}</td><td class="num">${((w.bytes||0)/1048576).toFixed(1)}</td><td>${esc(w.last||"")}</td></tr>`).join("")||`<tr><td colspan="5" class="why">Nothing reported yet this month.</td></tr>`}</tbody></table></div>
+   <h2>Earlier months</h2><div class="tbl-wrap" style="max-width:860px"><table><thead><tr><th>Month</th><th class="num">Estimate</th><th class="num">From Netlify</th></tr></thead><tbody>${prev.map(x=>`<tr><td>${MONTHS[+x.k.slice(5,7)-1]} ${x.k.slice(0,4)}</td><td class="num">${n(x.u.credits)}</td><td class="num">${x.u.actual?x.u.actual.credits:"—"}</td></tr>`).join("")}</tbody></table></div>`;
+}
+/* ---------- V1.7: NEXUS API keys (read-only access for Argus and other systems) ---------- */
+let KEYS=null;   // {keys, log, error} — fetched from the server, never saved in NEXUS data
+async function loadKeys(){ if(!CLOUD||!CLOUD.admin){ KEYS={keys:[],log:[],error:"API keys work on the live NEXUS site only."}; render(); return; }
+  const r=await CLOUD.admin("keys",{}); KEYS=r.ok?{keys:r.keys,log:r.log}:{keys:[],log:[],error:r.error}; render(); }
+function viewApiKeys(){
+  if(!KEYS){ loadKeys(); return `<div class="empty">Loading API keys…</div>`; }
+  const name=id=>{ const k=KEYS.keys.find(x=>x.id===id); return k?k.name:"(unknown key)"; };
+  const base=(CLOUD&&CLOUD.functionsUrl)||"https://unkaomhnbbvfgfddyawh.supabase.co/functions/v1";
+  return `<p class="sub" style="max-width:860px">An API key lets another Univariety system (for example <b>Argus</b>) <b>read</b> NEXUS data — clients, invoices, contracts, balances and a summary. Nothing can be changed through it. The key is shown <b>once</b> when you create it; NEXUS keeps only a scrambled fingerprint, so a lost key can’t be recovered — revoke it and create a new one.</p>
+   ${KEYS.error?`<div class="card" style="border-color:var(--crit)"><b class="due">Couldn’t load keys</b><p class="why">${esc(KEYS.error)}</p></div>`:""}
+   <div class="toolbar"><input class="inp" id="akName" placeholder="Name, e.g. Argus" maxlength="60" style="max-width:280px"><button class="btn primary" data-v17="akNew">Create key</button></div>
+   <div class="tbl-wrap" style="max-width:860px"><table><thead><tr><th>Name</th><th>Key starts with</th><th>Created</th><th>Last used</th><th>Status</th><th></th></tr></thead><tbody>
+   ${KEYS.keys.map(k=>`<tr><td><b>${esc(k.name)}</b></td><td><code>${esc(k.prefix)}…</code></td><td>${fmtDT(k.created_at)}<div class="why">${esc(k.created_by||"")}</div></td><td>${k.last_used_at?fmtDT(k.last_used_at):"never"}</td><td>${k.revoked_at?`<span class="flag warn">Revoked ${fmtDT(k.revoked_at)}</span>`:`<span class="flag">Active</span>`}</td><td>${k.revoked_at?"":`<button class="btn sm danger" data-v17="akRevoke" data-id="${esc(k.id)}">Revoke</button>`}</td></tr>`).join("")||`<tr><td colspan="6" class="why">No keys yet.</td></tr>`}</tbody></table></div>
+   <h2>How another system calls NEXUS</h2>
+   <div class="card" style="max-width:860px"><code style="white-space:pre-wrap;font-size:12.5px">GET ${esc(base)}/nexus-api?resource=clients
+Header:  x-api-key: nxk_…
+
+resource = summary · clients · contracts · balances · invoices
+invoices also takes &amp;client=ASTER &amp;from=2026-11 &amp;to=2027-03</code></div>
+   <h2>Recent calls</h2><div class="tbl-wrap" style="max-width:860px"><table><thead><tr><th>When</th><th>Key</th><th>Asked for</th><th>Result</th></tr></thead><tbody>${KEYS.log.map(l=>`<tr><td>${fmtDT(l.at)}</td><td>${l.key_id?esc(name(l.key_id)):"—"}</td><td>${esc(l.resource)}</td><td>${l.ok?`✓ ${l.rows} row${l.rows===1?"":"s"}`:`<span class="due">Refused${l.note?" — "+esc(l.note):""}</span>`}</td></tr>`).join("")||`<tr><td colspan="4" class="why">No calls yet.</td></tr>`}</tbody></table></div>`;
+}
+const copyText = i => { const fb=()=>{ try{ document.execCommand("copy"); }catch(_){} }; try{ (navigator.clipboard&&navigator.clipboard.writeText(i.value)||Promise.reject()).catch(fb); }catch(_){ fb(); } };
+const fmtDT = iso => { try{ return new Date(iso).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kolkata"}); }catch(_){ return iso||""; } };
 function viewSettings(){
-  const tabs=[["account","My account"]].concat(can("users")?[["users","Users & roles"]]:[]).concat([["backup","Backup & restore"]]).concat(can("connection")?[["connection","Email connection"]]:[]).concat(can("templates")?[["templates","Email templates"]]:[]).concat(can("feedbackInbox")?[["feedback","Feedback received"]]:[]).concat([["data","Data checks"]]);
+  const tabs=[["account","My account"],["alerts","Client alerts"]].concat(can("users")?[["users","Users & roles"]]:[]).concat([["backup","Backup & restore"]]).concat(can("connection")?[["connection","Email connection"]]:[]).concat(can("templates")?[["templates","Email templates"]]:[]).concat(can("feedbackInbox")?[["feedback","Feedback received"]]:[]).concat(can("dataChecks")?[["data","Data checks"]]:[]).concat(can("credits")?[["credits","Usage & credits"]]:[]).concat(can("apikeys")?[["apikeys","API keys"]]:[]);
   if(!tabs.some(t=>t[0]===S.settingsTab)) S.settingsTab="account";
   const nav=`<div class="settings-nav">${tabs.map(([k,l])=>`<button class="chip ${S.settingsTab===k?"on":""}" data-stab="${k}">${l}${k==="feedback"&&S.feedback.filter(f=>f.state==="Open").length?` <span class="badge">${S.feedback.filter(f=>f.state==="Open").length}</span>`:""}</button>`).join("")}</div>`;
-  return nav+({account:viewAccount,users:viewUsers,backup:viewBackup,connection:viewConnection,templates:viewTemplates,feedback:viewFeedbackInbox,data:viewData}[S.settingsTab])();
+  return nav+({account:viewAccount,alerts:viewClientAlerts,users:viewUsers,backup:viewBackup,connection:viewConnection,templates:viewTemplates,feedback:viewFeedbackInbox,data:viewData,credits:viewCredits,apikeys:viewApiKeys}[S.settingsTab])();
 }
 function viewConnectionCloud(){
   const i=S.conn.info;
@@ -1853,6 +2619,7 @@ function openFeedback(){
 function render(){
   if(!S.user) return;
   const due=dueItems().length;
+  document.getElementById("pillMaster").classList.toggle("hidden",!can("system"));
   document.getElementById("pillMaster").innerHTML=`<span class="dot" style="background:${S.master?"var(--good)":"var(--ink-3)"}"></span>Email <b>${S.master?"ON":"OFF"}</b>${effTest()?" · test":" · <b class='due'>LIVE</b>"}${connected()?" · Gmail":""}`;
   document.getElementById("pillUser").innerHTML=`Hii, <b>${esc(me().name)}</b><span class="em"> · ${esc(S.user)}</span>`;
   document.querySelectorAll("#tabs button[data-tab]").forEach(b=>{b.classList.toggle("on",b.dataset.tab===S.tab&&!S.clientId);
@@ -1862,7 +2629,7 @@ function render(){
     if(b.dataset.tab==="settings"){const f=S.feedback.filter(x=>x.state==="Open").length; nb.innerHTML=f&&can("feedbackInbox")?`<span class="badge" title="Open feedback">${f}</span>`:"";}});
   if(me().mustChange){ S.tab="settings"; S.settingsTab="account"; S.clientId=null; }
   document.body.classList.toggle("locked", !!me().mustChange);
-  const views={overview:viewOverview,alerts:()=>pageHead("All Invoices")+viewAlerts(),clients:()=>pageHead("Clients")+viewClients(),people:()=>pageHead("People")+viewPeople(),reminders:()=>pageHead("Reminders")+viewReminders(),log:()=>pageHead("Email Log")+viewLog(),upload:viewUpload,settings:()=>pageHead("Settings")+viewSettings()};
+  const views={overview:viewOverview,alerts:()=>pageHead("All Invoices")+viewAlerts(),clients:()=>pageHead("Clients")+viewClients(),people:()=>pageHead("People")+viewPeople(),reminders:()=>pageHead("Reminders")+viewReminders(),log:()=>pageHead("Email Log")+viewLog(),upload:viewUpload,balances:viewBalances,settings:()=>pageHead("Settings")+viewSettings()};
   const main=document.getElementById("main");
   const ae=document.activeElement, fid=ae&&ae.id, caret=ae&&ae.selectionStart;
   main.innerHTML=me().mustChange?pageHead("Set your password")+viewAccount():S.clientId?viewClient(S.clientId):views[S.tab]();
@@ -1870,7 +2637,7 @@ function render(){
 }
 const main=document.getElementById("main");
 main.addEventListener("click",e=>{
-  const t=e.target.closest("[data-remedit],[data-remdetail],[data-stepall],[data-stepdel],[data-remf],#stepAdd,[data-pclients],[data-pmove],[data-pedit],[data-poff],[data-pon],[data-acrm],#acAdd,#pAdd,#uAdd,[data-upw],[data-uact],[data-bucket],[data-period],#fBucketClear,[data-ovtab],[data-overdue],[data-rtab],#upApply,#upCancel,[data-radd],[data-rrm],[data-rreset],[data-ltab],[data-rrec],[data-ropen],[data-gotoreplies],[data-prev],[data-client],[data-cfilter],[data-goto],[data-revert],[data-stab],[data-tpl-edit],[data-tpl-dup],[data-tpl-default],[data-tpl-del],[data-fb-state],#sendAll,#allOn,#allOff,#backBtn,#fReset,#tplNew,#resetAll,#chkReplies,#cClear,[data-stab-go],#bkExport,#cCheck");
+  const t=e.target.closest("[data-remedit],[data-remdetail],[data-stepall],[data-stepdel],[data-remf],#stepAdd,[data-pclients],[data-pmove],[data-pedit],[data-poff],[data-pon],[data-acrm],#acAdd,#pAdd,#uAdd,[data-upw],[data-uact],[data-bucket],[data-period],#fBucketClear,[data-ovtab],[data-overdue],[data-rtab],#upApply,#upCancel,[data-radd],[data-rrm],[data-rreset],[data-ltab],[data-rrec],[data-ropen],[data-gotoreplies],[data-prev],[data-client],[data-gotoinv],#balXls,[data-cfilter],[data-goto],[data-revert],[data-stab],[data-tpl-edit],[data-tpl-dup],[data-tpl-default],[data-tpl-del],[data-fb-state],#sendAll,#allOn,#allOff,#backBtn,#fReset,#tplNew,#resetAll,#chkReplies,#cClear,[data-stab-go],#bkExport,#cCheck");
   if(!t) return;
   const ds=t.dataset;
   if(ds.remedit){const [sc,id]=ds.remedit.split("|"); editRemSet(sc,id);}
@@ -1910,8 +2677,10 @@ main.addEventListener("click",e=>{
   else if(ds.rrec) recordReply(ds.rrec);
   else if(ds.ropen) openReply(ds.ropen);
   else if(ds.gotoreplies){S.tab="log";S.logTab="replies";S.clientId=null;render();}
-  else if(ds.prev){ const [iid,sid]=ds.prev.split("|"); previewInvoice(INV[iid], sid?stepById(sid):null); }
-  else if(ds.client){e.preventDefault();S.clientId=ds.client;render();window.scrollTo(0,0);}
+  else if(ds.prev){ const [iid,sid]=ds.prev.split("|"); previewInvoice(INV[iid]||renewalItems().find(x=>x.id===iid), sid?stepById(sid):null); }
+  else if(ds.client){e.preventDefault();S.clientId=ds.client;S.cyear=null;S.ctab="inv";render();window.scrollTo(0,0);}
+  else if(ds.gotoinv){ goToInvoice(ds.gotoinv); }
+  else if(t.id==="balXls"){ balancesXls(); }
   else if(ds.cfilter){S.cfilter=ds.cfilter;render();}
   else if(ds.goto){S.tab=ds.goto;S.clientId=null;render();}
   else if(ds.revert){const h=S.history[+ds.revert];applyStatus(h.id,h.from,null,S.user+" (revert)");success("Status reverted to "+h.from);}
@@ -1926,8 +2695,8 @@ main.addEventListener("click",e=>{
   else if(t.id==="bkExport") exportBackup();
   else if(t.id==="cClear") confirmBox("Disconnect Gmail?","Sending will go back to simulated until you connect again.","Disconnect",()=>{S.conn={url:"",secret:"",info:null};save();success("Gmail disconnected");});
   else if(ds.stabGo){S.tab="settings";S.settingsTab=ds.stabGo;render();}
-  else if(t.id==="allOn") confirmBox("Turn alerts ON for all clients?",`All ${D.entities.length} billing clients will be switched on.`,"Turn all ON",()=>{D.entities.forEach(x=>S.entOn[x.id]=true);S.history.unshift({ts:nowStamp(),id:null,ent:"ALL",from:"",to:"All clients alerts ON",by:S.user});save();success("Alerts switched ON for all clients");});
-  else if(t.id==="allOff") confirmBox("Turn alerts OFF for all clients?",`All ${D.entities.length} billing clients will be switched off.`,"Turn all OFF",()=>{D.entities.forEach(x=>S.entOn[x.id]=false);S.history.unshift({ts:nowStamp(),id:null,ent:"ALL",from:"",to:"All clients alerts OFF",by:S.user});save();success("Alerts switched OFF for all clients");});
+  else if(t.id==="allOn") confirmBox("Turn alerts ON for all clients?",`All ${D.entities.filter(isCurrent).length} current clients will be switched on.`,"Turn all ON",()=>{D.entities.filter(isCurrent).forEach(x=>S.entOn[x.id]=true);S.history.unshift({ts:nowStamp(),id:null,ent:"ALL",from:"",to:"All clients alerts ON",by:S.user});save();success("Alerts switched ON for all clients");});
+  else if(t.id==="allOff") confirmBox("Turn alerts OFF for all clients?",`All ${D.entities.filter(isCurrent).length} current clients will be switched off.`,"Turn all OFF",()=>{D.entities.filter(isCurrent).forEach(x=>S.entOn[x.id]=false);S.history.unshift({ts:nowStamp(),id:null,ent:"ALL",from:"",to:"All clients alerts OFF",by:S.user});save();success("Alerts switched OFF for all clients");});
   else if(t.id==="backBtn"){S.clientId=null;render();}
   else if(t.id==="fReset"){S.f={...BLANK_F};render();}
   else if(t.id==="tplNew") editTemplate(null,null);
@@ -1958,7 +2727,7 @@ main.addEventListener("change",e=>{
   else if(t.id==="entTpl"){if(t.value)S.entTpl[t.dataset.ent]=t.value;else delete S.entTpl[t.dataset.ent];save();render();success("Email template updated for "+E[t.dataset.ent].name);}
   else if(t.dataset.f){S.f[t.dataset.f]=t.value; if(t.dataset.f==="upcoming"&&t.value)S.f.overdue=""; if(t.dataset.f==="overdue"&&t.value)S.f.upcoming=""; render();}
 });
-main.addEventListener("input",e=>{ const id=e.target.id; if(id==="fq"){S.f.q=e.target.value;render();} if(id==="cq"){S.cq=e.target.value;render();} if(id==="pq"){S.pq=e.target.value;render();} if(id==="rq"){S.rq=e.target.value;render();} });
+main.addEventListener("input",e=>{ const id=e.target.id; if(id==="bkq"){S.bkq=e.target.value;render(); const el=document.getElementById("bkq"); if(el){el.focus(); el.setSelectionRange(el.value.length,el.value.length);} return;} if(id==="bq"){S.bq=e.target.value;render(); const el=document.getElementById("bq"); if(el){el.focus(); el.setSelectionRange(el.value.length,el.value.length);} return;} if(id==="fq"){S.f.q=e.target.value;render();} if(id==="cq"){S.cq=e.target.value;render();} if(id==="pq"){S.pq=e.target.value;render();} if(id==="rq"){S.rq=e.target.value;render();} });
 main.addEventListener("submit",e=>{
   if(e.target.id==="connForm"){e.preventDefault();testConnection();return;}
   if(e.target.id!=="pwForm") return; e.preventDefault();
@@ -1974,6 +2743,60 @@ main.addEventListener("submit",e=>{
       save(); render(); success("You have successfully changed your password"); }); return; }
   a.hash=sha256(a.salt+n1); a.mustChange=false; S.history.unshift({ts:nowStamp(),id:null,ent:"ACCT",from:"",to:"Password changed for "+a.email,by:S.user});
   save(); render(); success("You have successfully changed your password");
+});
+if(window.__NX_TEST__) window.__NX_TEST__.api={finAlloc, parseWorkbook, finClient, parseContract, normType, contractsOf, invKind, dueItems, renewalItems, buildEmail, blockReason, stepById, get S(){return S;}, get D(){return D;}, get E(){return E;}, get INV(){return INV;}};
+document.getElementById("main").addEventListener("click",e=>{ const g=e.target.closest("[data-cfmonth]"); if(g){ S.cfMonth=+g.dataset.cfmonth; render(); } });
+document.getElementById("main").addEventListener("click",e=>{   // V1.7 buttons
+  const t=e.target.closest("[data-v17]"); if(!t) return; const a=t.dataset.v17, id=t.dataset.id;
+  if(a==="ctab"){ S.ctab=id; render(); }
+  else if(a==="addInv"&&can("invoices")) invDialog(id,null);
+  else if(a==="editInv"&&can("invoices")) invDialog(null,id);
+  else if(a==="delInv"&&can("invoices")) delInvDialog(id);
+  else if(a==="restoreInv") restoreInv(id);
+  else if(a==="addClient"&&can("invoices")) clientDialog(null);
+  else if(a==="editClient"&&can("invoices")) clientDialog(id);
+  else if(a==="cyear"){ S.cyear=+id; render(); }
+  else if(a==="cfAll"){ S.cfAll=!S.cfAll; render(); }
+  else if(a==="bkAll"){ S.bkAll=!S.bkAll; render(); }
+  else if(a==="confAsk") confDialog(id);
+  else if(a==="remInfo") remInfo(id);
+  else if(a==="fToggle"){ S.fOpen=S.fOpen===false; render(); }
+  else if(a==="fullXls") fullReportXls();
+  else if(a==="akNew"&&can("apikeys")){ const nm=document.getElementById("akName").value.trim(); if(!nm){ document.getElementById("akName").focus(); return; }
+    t.disabled=true; CLOUD.admin("key-create",{name:nm}).then(r=>{ if(!r.ok){ KEYS={...KEYS,error:r.error}; render(); return; } KEYS={keys:r.keys,log:r.log}; S.history.unshift({ts:nowStamp(),id:null,ent:"ALL",from:"",to:"API key created: "+nm,by:S.user}); save(); render();
+      modal(`<h3>Copy this key now</h3><p>This is the only time it is shown. Give it to the team that runs <b>${esc(nm)}</b> through a safe channel (not email or chat).</p><input class="inp" id="akVal" readonly value="${esc(r.key)}" style="font-family:monospace"><div class="foot"><button class="btn" id="akCopy">Copy</button><button class="btn primary" data-close>I’ve saved it</button></div>`,
+        root=>{ root.querySelector("#akCopy").onclick=()=>{ const i=root.querySelector("#akVal"); i.select(); copyText(i); root.querySelector("#akCopy").textContent="Copied"; }; }); }); }
+  else if(a==="akRevoke"&&can("apikeys")){ const k=KEYS.keys.find(x=>x.id===id); confirmBox("Revoke “"+(k?k.name:"key")+"”?","Any system using this key stops getting data immediately. This can’t be undone — create a new key if needed.","Revoke",()=>CLOUD.admin("key-revoke",{id}).then(r=>{ if(r.ok){ KEYS={keys:r.keys,log:r.log}; S.history.unshift({ts:nowStamp(),id:null,ent:"ALL",from:"",to:"API key revoked: "+(k?k.name:id),by:S.user}); save(); } else KEYS={...KEYS,error:r.error}; render(); })); }
+  else if(a==="ucSave"&&can("credits")){ const m=S.asOf.slice(0,7), g=x=>document.getElementById(x).value.trim(), dep=g("ucDep"), act=g("ucAct"), plan=g("ucPlan");
+    if((dep&&!/^\d+$/.test(dep))||(act&&!/^\d+(\.\d+)?$/.test(act))||!/^\d+$/.test(plan)){ modal(`<h3>Check the numbers</h3><p>Use plain numbers (no commas).</p><div class="foot"><button class="btn primary" data-close>OK</button></div>`); return; }
+    S.usage=S.usage||{}; S.usage["deploys|"+m]=+dep||0; if(act) S.usage["actual|"+m]={credits:+act, day:+S.asOf.slice(8,10), at:nowStamp(), by:S.user, byName:me()?me().name:S.user};
+    S.usage.cfg={...((S.usage&&S.usage.cfg)||{}), plan:+plan}; S.history.unshift({ts:nowStamp(),id:null,ent:"ALL",from:"",to:"Usage & credits updated"+(act?" (Netlify: "+act+" credits)":""),by:S.user}); save(); render(); success("Saved"); }
+  else if(a==="ucClear"&&can("credits")){ delete S.usage["actual|"+S.asOf.slice(0,7)]; save(); render(); }
+  else if(a==="confClear"&&can("invoices")){ confirmBox("Clear this answer?","The confirm/hold answer is removed (the history keeps it). The status is not changed.","Clear",()=>{ delete S.conf[id]; S.history.unshift({ts:nowStamp(),id,from:"",to:"Confirm/hold answer cleared",by:S.user}); save(); render(); }); }
+  else if(a==="enableBk"&&can("invoices")) enableBackend(id);
+  else if(a==="finCsv") finUnknownCsv();
+  else if(a==="addContract"&&can("invoices")){ const [eid,t]=id.split("|"); contractDialog(eid,t); }
+  else if(a==="delContract"&&can("invoices")){ const [eid,i]=id.split("|"); const list=contractsOf(eid).map(c=>({type:c.type,start:c.start,end:c.end,src:c.src,raw:c.raw})); const gone=list.splice(+i,1)[0];
+    confirmBox("Remove this contract?",`${gone.type} ${fmtDate(gone.start)} → ${gone.end?fmtDate(gone.end):"open"} will be removed from ${E[eid].name}.`,"Remove",()=>{ S.contract[eid]={...(S.contract[eid]||{}), list}; S.history.unshift({ts:nowStamp(),id:null,ent:eid,from:"",to:"Contract removed: "+gone.type+" "+fmtDate(gone.start),by:S.user}); save(); render(); }); }
+  else if(a==="toggleLost"&&can("invoices")){ const on=!contractLost(id); S.contract=S.contract||{}; S.contract[id]={...(S.contract[id]||{}), lost:on}; if(on) S.entOn[id]=false;
+    S.history.unshift({ts:nowStamp(),id:null,ent:id,from:"",to:on?"Client marked lost (alerts off; future invoices projected)":"Client no longer marked lost",by:S.user}); save(); render(); success(on?E[id].name+" marked lost — alerts switched off":"Undone"); }
+  else if(a==="unbranch"){ S.branch=S.branch||{}; delete S.branch[id]; save(); render(); success("Moved back to its invoice name"); }
+});
+document.getElementById("main").addEventListener("change",e=>{
+  const t=e.target;
+  if(t.id==="remMode"&&can("reminders")){ const id=t.dataset.ent;
+    if(t.value==="custom"){ const el=document.createElement("a"); el.dataset.remedit="ent|"+id; el.className="hidden"; document.body.appendChild(el); el.click(); el.remove(); render(); return; }
+    if(S.rem.ent[id]){ delete S.rem.ent[id]; S.history.unshift({ts:nowStamp(),id:null,ent:id,from:"Custom reminders",to:"Default reminders",by:S.user}); save(); } render(); return; }
+  if(t.id==="sendTime"&&can("invoices")){ const id=t.dataset.ent, from=sendTimeOf(E[id]); S.sendTime=S.sendTime||{}; if(t.value==="09:30") delete S.sendTime[id]; else S.sendTime[id]=t.value;
+    S.history.unshift({ts:nowStamp(),id:null,ent:id,from,to:"Send time "+t.value+" IST",by:S.user}); save(); render(); success("Alerts for "+E[id].name+" will go at "+t.value+" IST"); }
+  else if(t.dataset.hist&&can("invoices")){ histStatus(t.dataset.hist,t.value); }
+  else if(t.id==="v17setup"&&t.files[0]){ const f=t.files[0]; t.value=""; f.text().then(x=>{ let d; try{ d=JSON.parse(x); }catch(_){ d=null; } const err=migrate17(d); if(err){ const el=document.getElementById("v17err"); if(el) el.textContent=" "+err; return; } render(); success("V1.7 setup loaded"); }); }
+  else if(t.id==="finCsvIn"&&t.files[0]){ finUnknownUpload(t.files[0]); t.value=""; }
+  else if(t.id==="bam"){ S.bam=t.value; render(); } else if(t.id==="bage"){ S.bage=t.value; render(); }
+  else if(t.dataset.ctype&&can("invoices")){ const [eid,i]=t.dataset.ctype.split("|"); const list=contractsOf(eid).map(c=>({type:c.type,start:c.start,end:c.end,src:c.src,raw:c.raw})); const from=list[+i].type; list[+i].type=t.value;
+    S.contract=S.contract||{}; S.contract[eid]={...(S.contract[eid]||{}), list}; S.history.unshift({ts:nowStamp(),id:null,ent:eid,from,to:"Contract type → "+t.value,by:S.user}); save(); render(); success("Contract type changed to "+t.value); }
+  else if(t.dataset.branchmove){ let b=t.value; if(!b) return; if(b==="__new"){ b=(prompt("Branch name")||"").replace(/\s+/g," ").trim(); if(!b){ render(); return; } }
+    S.branch=S.branch||{}; S.branch[t.dataset.branchmove]=b; save(); render(); success("Moved to branch “"+b+"”"); }
 });
 document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(b){S.tab=b.dataset.tab;S.clientId=null;document.body.classList.remove("nav-open");render();window.scrollTo(0,0);}});
 document.getElementById("hamb").onclick=()=>{ if(window.matchMedia("(max-width:700px)").matches) document.body.classList.toggle("nav-open"); else document.body.classList.toggle("nav-collapsed"); };
@@ -1992,9 +2815,9 @@ if(!CLOUD) document.getElementById("loginForm").addEventListener("submit",e=>{
 });
 document.getElementById("logout").onclick=()=>{ if(CLOUD){ CLOUD.signOut(); return; } S.user=null;S.clientId=null;document.getElementById("app").classList.add("hidden");document.getElementById("login").classList.remove("hidden");document.getElementById("popRoot").innerHTML="";};
 if(CLOUD){
-  document.querySelector("footer.foot").textContent="NEXUS · Client Success Operations, Univariety · V1.6";
+  document.querySelector("footer.foot").textContent="NEXUS · Client Success Operations, Univariety · V1.7";
   CLOUD.onRemote=(o,keys)=>{   // someone else changed something: take their version of those parts
-    const dataChanged=keys.some(k=>k==="data"||k==="removedInv");
+    const dataChanged=keys.some(k=>["data","removedInv","inv","client"].includes(k));
     if(dataChanged) loadDataFrom(o);                       // new Order Book first, so statuses line up with it
     const m=mergeState(freshState(), o);
     if(dataChanged) keys.push("status","entOn","dates");
@@ -2003,7 +2826,27 @@ if(CLOUD){
   };
   S.user=CLOUD.user.email;
   document.getElementById("login").classList.add("hidden"); document.getElementById("app").classList.remove("hidden");
-  render(); refreshMode().then(()=>render());
+  if(!S.mig17 && window.__NX_TEST__ && window.__NX_TEST__.setup && me() && me().role==="super") migrate17(window.__NX_TEST__.setup);   // test harness only
+  render(); refreshMode().then(()=>render()); handleConfirmLink();
+}
+/* V1.7 one-time setup: the super admin loads NEXUS_v17_setup.json once (client data is never kept in this code / GitHub) */
+function migrate17(d){
+  if(!d||d.kind!=="NEXUS_v17_setup") return "This isn’t the NEXUS V1.7 setup file.";
+  const ts=nowStamp(), log=t=>S.history.unshift({ts,id:null,ent:"ALL",from:"",to:t,by:"NEXUS (V1.7 setup)"});
+  (d.people||[]).forEach(p=>{ if(!S.team[p.key]){ S.team[p.key]={name:p.name, role:p.role||"Success Team", email:p.email, active:true, added:S.asOf}; log("Added "+p.name+" <"+p.email+"> to People"); } });
+  S.client=S.client||{};
+  (d.clients||[]).forEach(c=>{ if(E[c.id]||S.client[c.id]) return;
+    S.client[c.id]={id:c.id, name:c.name, members:[c.name], kind:"single", note:null, am:c.am, sb:c.sb, group:null, product:null, src_rows:[], pending:null, manual:true, current:true, created:ts};
+    S.entOn[c.id]=true; const nm={...baseNameMap()}; (c.obNames||[]).forEach(n=>nm[normName(n)]=c.id); S.nameMap=nm; log("Client added: "+c.name+" (AM "+c.am+", supporting "+c.sb+")"); });
+  refreshData();
+  const fm={...(d.finNames||{})}; (d.prefixRules||[]).forEach(([pre,id])=>fm["prefix:"+finNorm(pre)]=id); Object.entries(d.finExtra||{}).forEach(([n,id])=>fm[finNorm(n)]=id);
+  S.finMap={...fm, ...(S.finMap||{})};   // your later edits win
+  Object.entries(d.lostBranches||{}).forEach(([id,names])=>{ if(E[id]) S.client[id]={...(S.client[id]||{}), lostBranches:names}; });
+  log("V1.7 setup loaded: "+Object.keys(fm).length+" finance names"); S.mig17=true; save(true); return null;
+}
+function setupBanner(){
+  if(S.mig17||!me()||me().role!=="super") return "";
+  return `<div class="card" style="border-color:var(--brand,#1e6fd9);margin-bottom:12px"><b>One step left: load the V1.7 setup file</b><p class="why" style="margin:4px 0 8px">Choose <b>NEXUS_v17_setup.json</b> (sent to you separately — it is not in GitHub). It adds Sanjana, Ryan Group and Jaipuriar School, the finance name list and the Puri lost branch. Do this once, before uploading the Order Book.</p><label class="btn primary" for="v17setup" style="cursor:pointer">Choose setup file…</label><input type="file" id="v17setup" accept=".json" class="hidden"><span class="err" id="v17err"></span></div>`;
 }
 window.__hyg={get S(){return S},get REMOVED(){return REMOVED},get INV(){return INV},get orphanIds(){return orphanIds},connected,effTest,D,isDue,dueItems,schedule,stepState,bucket,dueDateOf,isOverdueInv,raisedInfo,amKey,sbKey,recipients,periodRange,blockReason,nextOpen,nextAlert,buildEmail,filteredInvoices,sha256,setAsOf:d=>{S.asOf=d;render();}};
 }

@@ -10,10 +10,10 @@
   const PAGE = 1000;
 
   // ---------- how dashboard data is stored: one row per item ----------
-  const MAPS = ["status", "dates", "entOn", "recip", "entTpl", "team", "assign", "stepTpl"];
+  const MAPS = ["status", "dates", "entOn", "recip", "entTpl", "team", "assign", "stepTpl", "sendTime", "inv", "pay", "conf", "client", "backend", "contract", "finMap", "branch", "usage"];
   const LISTS = ["sent", "history", "replies", "feedback"];
   const SCALARS = ["master", "testMode", "templates", "defaultTpl", "lastBackup", "changesSinceBackup", "data", "removedInv",
-    "nameMap", "dataMeta", "lastImport", "alwaysCc", "steps", "mig16"];
+    "nameMap", "dataMeta", "lastImport", "alwaysCc", "steps", "mig16", "invNoImport", "mig17", "fin", "finUnknown"];
   const MEMBER_PREFIX = ["status/", "dates/", "sent/", "history/", "replies/", "feedback/", "entOn/"];
   const MEMBER_KEYS = ["master", "testMode", "changesSinceBackup", "lastBackup"];
   // same rule as public.nexus_can_write() in the database
@@ -83,7 +83,22 @@
     document.addEventListener("DOMContentLoaded", () => card(`<div class="brand">NEXUS</div><p class="err" style="margin-top:12px">Setup not finished: open <b>config.js</b> in the GitHub repository and paste the Supabase Project URL and anon/publishable key.</p>`));
     return;
   }
-  const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true } });
+  // Forwarding address: on the live website every call goes to <this site>/sb/…, and Netlify passes it on to Supabase.
+  // Networks that block supabase.co only ever see the NEXUS website.
+  const ref = (String(CFG.supabaseUrl).match(/^https:\/\/([a-z0-9]+)\.supabase\.co/) || [])[1] || "nexus";
+  const forward = CFG.useForwarding !== false && location.protocol === "https:" && !/^(localhost|127\.)/.test(location.hostname);
+  const apiUrl = forward ? location.origin + "/sb" : CFG.supabaseUrl;
+  // same saved-login slot as before, so nobody is signed out by the switch
+  const RECOVERY = /type=recovery/.test(location.hash || "");
+  const EXPIRED = /error_code=otp_expired|error=access_denied/.test(location.hash || "");   // V1.7: arrived from a "reset your password" email (read before Supabase consumes the link)
+  // V1.7 usage estimate: count the calls (and bytes) that go through the Netlify forwarding address, for Settings → Usage & credits
+  const use = { req: 0, bytes: 0, loads: 1, pageBytes: (document.documentElement.outerHTML || "").length };
+  const countingFetch = async (...a) => {
+    const r = await fetch(...a);
+    if (forward) { use.req++; const n = +r.headers.get("content-length"); if (n) use.bytes += n; else r.clone().arrayBuffer().then(b => { use.bytes += b.byteLength; }).catch(() => { }); }
+    return r;
+  };
+  const sb = window.supabase.createClient(apiUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "sb-" + ref + "-auth-token" }, global: { fetch: countingFetch } });
 
   // ---------- state shared with the dashboard ----------
   let me = null, role = null, cache = new Map(), synced = new Map(), lastSeen = null;
@@ -116,7 +131,9 @@
     if (!S) return;
     const now = toRows(S), ups = [];
     for (const [p, v] of now) { const j = JSON.stringify(v); if (synced.get(p) !== j && canWrite(p, role)) ups.push([p, v, j]); }
-    for (const [p, j] of synced) if (!now.has(p) && j !== "null" && p !== "base" && canWrite(p, role)) ups.push([p, null, "null"]);
+    // only clear rows the dashboard owns — server rows (autorun/, pwreset/, apikey/ …) are never touched from the browser
+    const owned = p => { const k = topKey(p); return k === "rem" || MAPS.includes(k) || LISTS.includes(k) || SCALARS.includes(p); };
+    for (const [p, j] of synced) if (!now.has(p) && j !== "null" && p !== "base" && owned(p) && canWrite(p, role)) ups.push([p, null, "null"]);
     if (!ups.length) { if (!failing) pill("ok", "Saved"); applyPending(); return; }
     inflight = (async () => {
       try {
@@ -213,6 +230,8 @@
         },
         async signOut() { try { await flush(); } catch (_) { } clearInterval(pollTimer); await sb.auth.signOut(); location.reload(); },
         onRemote: null,
+        forwarding: forward,
+        usageTake() { const o = { ...use }; use.req = 0; use.bytes = 0; use.loads = 0; use.pageBytes = 0; return o; },
       };
       const f = $("loginForm"); if (f && f.dataset.saved) { f.innerHTML = f.dataset.saved; delete f.dataset.saved; }
       hideProto();
@@ -246,6 +265,17 @@
     };
   }
 
+  // a clear reason for every sign-in failure
+  function signInMessage(error) {
+    const m = String((error && error.message) || error || ""), code = String((error && (error.code || error.status)) || "");
+    if (/banned/i.test(m) || code === "user_banned") return "This account has been deactivated. Ask the super admin to reactivate it.";
+    if (/invalid login credentials|invalid_credentials/i.test(m + " " + code)) return "Incorrect login ID or password. Use “Forgot password?” if you don’t remember it.";
+    if (/email not confirmed/i.test(m)) return "This account isn’t activated yet. Ask the super admin.";
+    if (/rate limit|too many|429/i.test(m + " " + code)) return "Too many attempts. Please wait a minute and try again.";
+    if (/fetch|network|load failed|timeout|quic|ERR_/i.test(m) || error instanceof TypeError || code === "0") return "Can’t reach the NEXUS server. Check your internet connection and try again.";
+    return "Sign-in failed: " + m;
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     hideProto();
     const form = $("loginForm");
@@ -259,12 +289,54 @@
       const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
       const { error } = await sb.auth.signInWithPassword({ email: id, password: pw });
       btn.disabled = false;
-      if (error) { err.textContent = /banned/i.test(error.message) ? "This account has been deactivated. Ask the super admin to reactivate it." : "Incorrect login ID or password."; return; }
+      if (error) { err.textContent = signInMessage(error); return; }
       $("lpw").value = "";
       boot();
     });
+    // V1.7: "Forgot password?" — asks the server to email a one-time reset link
+    document.addEventListener("click", async e => {
+      if (e.target.closest("#forgotLink")) {
+        e.preventDefault(); const typed = ($("lid") && $("lid").value.trim()) || "";
+        card(`<div class="brand">Reset your password</div>
+          <p class="why" style="margin-top:8px">Enter your NEXUS login. We’ll email you a link to choose a new password.</p>
+          <label class="fld" for="fpEmail">Login ID</label><input class="inp" id="fpEmail" type="email" placeholder="name@univariety.com" value="${esc(typed)}">
+          <div class="err" id="fpErr" role="alert"></div>
+          <button class="btn primary" type="button" id="fpSend" style="width:100%;margin-top:4px">Email me a reset link</button>
+          <button class="btn" type="button" id="fpBack" style="width:100%;margin-top:8px">Back to sign in</button>`);
+        return;
+      }
+      if (e.target.closest("#fpBack")) { restoreLogin(); return; }
+      if (e.target.closest("#fpSend")) {
+        const em = $("fpEmail").value.trim().toLowerCase(), err = $("fpErr"), b = $("fpSend");
+        if (!/^[^\s@]+@univariety\.com$/.test(em)) { err.textContent = "Enter your @univariety.com email address."; return; }
+        b.disabled = true; b.textContent = "Sending…";
+        const r = await invoke("nexus-admin", { action: "forgot", email: em });
+        if (!r.ok) { err.textContent = r.error; b.disabled = false; b.textContent = "Email me a reset link"; return; }
+        card(`<div class="brand">Check your email</div><p style="margin-top:10px">${esc(r.message)}</p><button class="btn primary" type="button" id="fpBack" style="width:100%">Back to sign in</button>`);
+      }
+    });
+    if (EXPIRED) { history.replaceState(null, "", location.pathname); restoreLogin("This reset link has expired or was already used. Use “Forgot password?” to get a new one."); return; }
+    if (RECOVERY) { history.replaceState(null, "", location.pathname); sb.auth.getSession().then(({ data }) => data.session ? newPasswordCard() : restoreLogin("This reset link has expired or was already used. Use “Forgot password?” to get a new one.")); return; }
     sb.auth.getSession().then(({ data }) => { if (data.session) boot(); });
   });
+  function newPasswordCard() {
+    card(`<div class="brand">Choose a new password</div>
+      <p class="why" style="margin-top:8px">At least 10 characters. You’ll be signed in straight after.</p>
+      <label class="fld" for="np1">New password</label><input class="inp" id="np1" type="password" autocomplete="new-password">
+      <label class="fld" for="np2">Type it again</label><input class="inp" id="np2" type="password" autocomplete="new-password">
+      <div class="err" id="npErr" role="alert"></div>
+      <button class="btn primary" type="button" id="npOk" style="width:100%;margin-top:4px">Save password</button>`);
+    $("npOk").onclick = async () => {
+      const a = $("np1").value, b = $("np2").value, err = $("npErr");
+      if (a.length < 10) { err.textContent = "Use at least 10 characters."; return; }
+      if (a !== b) { err.textContent = "The two passwords don’t match."; return; }
+      $("npOk").disabled = true;
+      const { error } = await sb.auth.updateUser({ password: a });
+      if (error) { err.textContent = "Couldn’t save: " + error.message; $("npOk").disabled = false; return; }
+      await sb.rpc("nexus_clear_must_change");
+      boot();
+    };
+  }
   // exposed for tests only
   window.__nexusCloudTest = { toRows, fromRows, tagList, canWrite };
 })();

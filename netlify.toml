@@ -3,6 +3,14 @@
   publish = "site"
   command = ""
 
+# Forwarding address: the browser talks only to this website; Netlify passes /sb/… on to the NEXUS Supabase project.
+# This keeps NEXUS working on networks that block supabase.co.
+[[redirects]]
+  from = "/sb/*"
+  to = "https://unkaomhnbbvfgfddyawh.supabase.co/:splat"
+  status = 200
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

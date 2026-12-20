@@ -20,6 +20,9 @@ NEXUS sends advance invoice alerts and reminders to Account Managers, tracks inv
 | `supabase/schema.sql` | Database tables and access rules. Run once in the SQL Editor |
 | `supabase/functions/nexus-mail/index.ts` | Email server function |
 | `supabase/functions/nexus-admin/index.ts` | User-management server function |
+| `supabase/functions/nexus-daily/index.ts` | Automatic 09:30 IST sender (generated from the dashboard's own code) |
+| `supabase/schedule_daily.sql` | Sets up the 09:30 IST schedule. Run once |
+| `supabase/test_daily.sql` | Dry run: shows what 09:30 would send, without sending |
 | `netlify.toml` | Netlify settings and security headers |
 
 **What is never in this repository:** client or invoice data, passwords, the Apps Script secret, the service-role key. The starting data file `NEXUS_base_data.json` is loaded once from inside NEXUS and then lives only in Supabase.
@@ -114,6 +117,37 @@ Supabase calls these Edge Functions. For each of the two functions:
 - [ ] Delete `NEXUS_base_data.json` from Downloads or Desktop and keep one copy somewhere safe. It contains commercial data.
 
 ---
+
+# Automatic sending at 09:30 IST (added 30 Nov 2026)
+
+**What it does.** Every day at 09:30 IST, NEXUS sends the alerts and reminders **whose date is that day**. This is exactly what you'd see in **Due now** and send with the Send button: same rules, same recipients, same email text.
+- **Older items waiting in Due now** (for example the Nov '26 backlog) are **never** sent automatically. Send them by hand when you decide.
+- **It respects everything the Send button respects:** the Email system switch, each client's alert switch, recipients, and the TEST/LIVE mode in the Apps Script.
+- **Re-opened alerts are skipped.** If a main alert was already sent once and later re-opened, it is left for you to decide.
+- **On days when something was due,** you get a summary email: sent, skipped (with the reason) and failed. One line is also added to Change history.
+
+**Setup (about 15 minutes, once):**
+1. **Deploy the function.** Go to **Edge Functions → Deploy a new function → Via Editor**. Name it **`nexus-daily`**. Paste the whole of `supabase/functions/nexus-daily/index.ts` and click **Deploy**.
+2. **Turn off "Verify JWT"** for `nexus-daily`: **Edge Functions → nexus-daily → Details**, set **Enforce JWT verification** to OFF, then **Save**.
+   - This is needed because the schedule has no user login. The function is protected by its own secret instead.
+3. **Create the schedule.** Go to **SQL Editor → New query**, paste the whole of `supabase/schedule_daily.sql` and click **Run**.
+   - The results show one job (`nexus-daily-0930-ist`, schedule `0 4 * * *`, active `true`) and a long code. **Copy that code.**
+4. **Add the secret.** Go to **Edge Functions → Secrets → Add secret**. Name: **`NEXUS_CRON_SECRET`**. Value: the code from step 3. Click **Save**.
+5. **Test without sending anything.** In **SQL Editor**, run part A of `supabase/test_daily.sql`. Wait 10 seconds, then run part B.
+   - `status_code` should be **200**.
+   - `wouldSend` lists what 09:30 would send today. `skipped` lists what it would skip, and why.
+   - To preview another day, change the body to `{"dryRun":true,"date":"2026-12-01"}`.
+6. **Before the first real run, decide the mode.**
+   - In **TEST** mode, every email goes only to the test address.
+   - In **LIVE** mode, emails go to the real Account Managers.
+   - Nothing is sent while **Email system** is OFF in NEXUS.
+
+**Checking and stopping:**
+- **Past runs:** run part C of `test_daily.sql`, or look in **Edge Functions → nexus-daily → Logs**.
+- **Pause for a day:** turn the **Email system** switch OFF in NEXUS.
+- **Stop completely:** run part D of `test_daily.sql`. To restart, run `schedule_daily.sql` again.
+
+**When the dashboard's alert rules change in future,** `nexus-daily` is rebuilt from the new dashboard code and pasted again (Step 1 above), so the two always match.
 
 # Day-to-day
 
