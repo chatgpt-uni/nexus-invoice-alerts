@@ -4,7 +4,7 @@
 // Older items waiting in "Due now" (backlog) are never sent automatically.
 // Respects: Email system switch, each client's alert switch, recipients, test/live mode in the Apps Script.
 // Required secrets: NEXUS_SCRIPT_URL, NEXUS_SCRIPT_SECRET, NEXUS_CRON_SECRET.   Verify JWT: OFF (protected by NEXUS_CRON_SECRET).
-// GENERATED from the NEXUS dashboard code (2026-12-20). Do not edit by hand: rebuild with build_daily.py.
+// GENERATED from the NEXUS dashboard code (2026-12-21). Do not edit by hand: rebuild with build_daily.py.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 // ---------- the dashboard's own logic (copied unchanged from index.html) ----------
@@ -191,14 +191,14 @@ function freshState(){return{
   templates:[DEFAULT_TEMPLATE, REMINDER_TEMPLATE, OVERDUE_TEMPLATE], defaultTpl:"std", entTpl:{},
   team:JSON.parse(JSON.stringify(Object.fromEntries(Object.entries(D.team).map(([k,p])=>[k,{...p,active:true}])))), assign:{}, alwaysCc:[],
   steps:JSON.parse(JSON.stringify(DEFAULT_STEPS)), stepTpl:{}, rem:{all:{}, ent:{}, inv:{}}, period:"fy", remFilter:"all", mig16:true,
-  sendTime:{}, usage:{}, inv:{}, client:{}, pay:{}, conf:{}, backend:{}, contract:{}, ctab:"inv",
+  sendTime:{}, usage:{}, inv:{}, client:{}, pay:{}, conf:{}, backend:{}, ignored:{}, contract:{}, ctab:"inv",
   f:{...BLANK_F}, cq:"", cfilter:"all", pq:""
 };}
 const BLANK_F = {q:"",status:"open",upcoming:"",from:"",to:"",overdue:"",am:"",sb:"",amt:"",bucket:"",period:"",kind:"",pay:"",mfrom:"",mto:""};
 let S;
 let storageOK=false;
 const SCHEMA=1;
-const KEEP=["master","testMode","entOn","status","dates","history","sent","feedback","recip","replies","conn","templates","defaultTpl","entTpl","lastBackup","changesSinceBackup","data","removedInv","nameMap","dataMeta","lastImport","team","assign","alwaysCc","steps","stepTpl","rem","mig16","sendTime","usage","inv","client","pay","conf","backend","contract","mig17","finMap","fin","finUnknown","branch"];
+const KEEP=["master","testMode","entOn","status","dates","history","sent","feedback","recip","replies","conn","templates","defaultTpl","entTpl","lastBackup","changesSinceBackup","data","removedInv","nameMap","dataMeta","lastImport","team","assign","alwaysCc","steps","stepTpl","rem","mig16","sendTime","usage","inv","client","pay","conf","backend","ignored","contract","mig17","finMap","fin","finUnknown","branch"];
 function mergeState(base, o, {keepAccounts=true}={}){
   const n={...base};
   KEEP.forEach(k=>{ if(o[k]===undefined) return;
@@ -488,10 +488,10 @@ async function api(action, payload){
   try{ return JSON.parse(txt); }
   catch(e){ return {ok:false, error:"The email service didn’t return a valid answer (HTTP "+res.status+"). Usually the deployment’s access isn’t set to “Anyone”, or the URL isn’t the one ending in /exec."}; }
 }
-function fixedRecipients(e){   // V1.7: confirm & renewal alerts go To the Account Manager and Supporting person, no CC (finance is not copied)
-  const ps=[person(amKey(e)), person(sbKey(e))].filter(p=>p&&p.email&&p.active!==false), seen=new Set(), to=[];
-  ps.forEach(p=>{ const k=p.email.toLowerCase(); if(!seen.has(k)){ seen.add(k); to.push({name:p.name,email:p.email}); } });
-  return {to, cc:[], missing: !person(amKey(e)) ? "No Account Manager assigned" : null};
+function fixedRecipients(e){   // Confirm & renewal emails: everyone on the client's alert list (To + CC), all in To, no CC — except "always CC" people (finance)
+  const r=recipients(e), fin=new Set((S.alwaysCc||[]).map(person).filter(Boolean).map(p=>p.email.toLowerCase())), seen=new Set(), to=[];
+  r.to.concat(r.cc).forEach((p,i)=>{ const k=p.email.toLowerCase(); if(i>=r.to.length && fin.has(k)) return; if(!seen.has(k)){ seen.add(k); to.push({name:p.name,email:p.email}); } });
+  return {to, cc:[], missing: to.length?null:"No one in the client’s alert recipients"};
 }
 function buildEmail(v, tpl, st){
   const e = E[v.entity], r = st&&st.fixed&&st.tpl ? fixedRecipients(e) : recipients(e), t = tpl || tplForStep(v, st), tm = effTest();
@@ -757,7 +757,7 @@ return { get S(){return S}, get E(){return E}, get INV(){return INV}, D, dueItem
 
 // ---------- how NEXUS data is stored (copied unchanged from cloud.js) ----------
   // ---------- how dashboard data is stored: one row per item ----------
-  const MAPS = ["status", "dates", "entOn", "recip", "entTpl", "team", "assign", "stepTpl", "sendTime", "inv", "pay", "conf", "client", "backend", "contract", "finMap", "branch", "usage"];
+  const MAPS = ["status", "dates", "entOn", "recip", "entTpl", "team", "assign", "stepTpl", "sendTime", "inv", "pay", "conf", "client", "backend", "contract", "finMap", "branch", "usage", "ignored"];
   const LISTS = ["sent", "history", "replies", "feedback"];
   const SCALARS = ["master", "testMode", "templates", "defaultTpl", "lastBackup", "changesSinceBackup", "data", "removedInv",
     "nameMap", "dataMeta", "lastImport", "alwaysCc", "steps", "mig16", "invNoImport", "mig17", "fin", "finUnknown"];

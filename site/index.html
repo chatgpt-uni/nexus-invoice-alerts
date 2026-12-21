@@ -267,6 +267,8 @@ footer.foot{max-width:1180px;margin:24px auto 0;font-size:12px;color:var(--ink-3
 .fgroup{margin:0 0 14px}.fgh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:6px 0}
 @media(max-width:760px){.crow{grid-template-columns:1fr 1fr}.ystrip{grid-template-columns:1fr 1fr}}
 .finl{font-size:13px;padding:6px 10px;border-radius:8px;background:#f5f7fa}.finl.paid{background:#e8f5e9;color:#1b5e20}.finl.part{background:#fff8e1}.finl.none{background:#fdecea}
+.acard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff}.acard .ah{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.acard .ah .why{flex:1}
+.agrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px;font-size:13px}.agrid .k{font-size:11.5px;color:var(--muted,#667);margin-bottom:2px}@media(max-width:900px){.agrid{grid-template-columns:1fr 1fr}}
 .blist{display:flex;flex-direction:column;gap:8px}.brow{background:var(--surface,#fff);border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.05)}.brow summary{display:grid;grid-template-columns:1fr auto 160px;gap:14px;align-items:center;padding:12px 16px;cursor:pointer;list-style:none}.brow summary::-webkit-details-marker{display:none}.brow .bn small{display:block;color:#6b7280;font-size:12px}.brow .bv{text-align:right;font-size:17px;font-weight:700}.brow .bv.due{color:#b71c1c}.brow[open]{padding-bottom:8px}.brow .tbl-wrap,.brow .toolbar{margin:0 16px}
 .age{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px}.light{width:18px;height:18px;border-radius:50%;flex:none}.light.ok{background:#2e7d32}.light.warn{background:#f0a400}.light.crit{background:#d42941}
 .conf{margin:8px 0;padding:7px 10px;border-radius:8px;font-size:12.5px;background:#f5f7fb}.conf.confirm{background:#e8f5e9;color:#1b5e20}.conf.hold{background:#fff3e0;color:#8a4b00}.conf.ask{background:#eef4ff}.seg label{display:block;margin:6px 0}
@@ -514,14 +516,14 @@ function freshState(){return{
   templates:[DEFAULT_TEMPLATE, REMINDER_TEMPLATE, OVERDUE_TEMPLATE], defaultTpl:"std", entTpl:{},
   team:JSON.parse(JSON.stringify(Object.fromEntries(Object.entries(D.team).map(([k,p])=>[k,{...p,active:true}])))), assign:{}, alwaysCc:[],
   steps:JSON.parse(JSON.stringify(DEFAULT_STEPS)), stepTpl:{}, rem:{all:{}, ent:{}, inv:{}}, period:"fy", remFilter:"all", mig16:true,
-  sendTime:{}, usage:{}, inv:{}, client:{}, pay:{}, conf:{}, backend:{}, contract:{}, ctab:"inv",
+  sendTime:{}, usage:{}, inv:{}, client:{}, pay:{}, conf:{}, backend:{}, ignored:{}, contract:{}, ctab:"inv",
   f:{...BLANK_F}, cq:"", cfilter:"all", pq:""
 };}
 const BLANK_F = {q:"",status:"open",upcoming:"",from:"",to:"",overdue:"",am:"",sb:"",amt:"",bucket:"",period:"",kind:"",pay:"",mfrom:"",mto:""};
 let S;
 let storageOK=false;
 const SCHEMA=1;
-const KEEP=["master","testMode","entOn","status","dates","history","sent","feedback","recip","replies","conn","templates","defaultTpl","entTpl","lastBackup","changesSinceBackup","data","removedInv","nameMap","dataMeta","lastImport","team","assign","alwaysCc","steps","stepTpl","rem","mig16","sendTime","usage","inv","client","pay","conf","backend","contract","mig17","finMap","fin","finUnknown","branch"];
+const KEEP=["master","testMode","entOn","status","dates","history","sent","feedback","recip","replies","conn","templates","defaultTpl","entTpl","lastBackup","changesSinceBackup","data","removedInv","nameMap","dataMeta","lastImport","team","assign","alwaysCc","steps","stepTpl","rem","mig16","sendTime","usage","inv","client","pay","conf","backend","ignored","contract","mig17","finMap","fin","finUnknown","branch"];
 function mergeState(base, o, {keepAccounts=true}={}){
   const n={...base};
   KEEP.forEach(k=>{ if(o[k]===undefined) return;
@@ -811,10 +813,10 @@ async function api(action, payload){
   try{ return JSON.parse(txt); }
   catch(e){ return {ok:false, error:"The email service didn’t return a valid answer (HTTP "+res.status+"). Usually the deployment’s access isn’t set to “Anyone”, or the URL isn’t the one ending in /exec."}; }
 }
-function fixedRecipients(e){   // V1.7: confirm & renewal alerts go To the Account Manager and Supporting person, no CC (finance is not copied)
-  const ps=[person(amKey(e)), person(sbKey(e))].filter(p=>p&&p.email&&p.active!==false), seen=new Set(), to=[];
-  ps.forEach(p=>{ const k=p.email.toLowerCase(); if(!seen.has(k)){ seen.add(k); to.push({name:p.name,email:p.email}); } });
-  return {to, cc:[], missing: !person(amKey(e)) ? "No Account Manager assigned" : null};
+function fixedRecipients(e){   // Confirm & renewal emails: everyone on the client's alert list (To + CC), all in To, no CC — except "always CC" people (finance)
+  const r=recipients(e), fin=new Set((S.alwaysCc||[]).map(person).filter(Boolean).map(p=>p.email.toLowerCase())), seen=new Set(), to=[];
+  r.to.concat(r.cc).forEach((p,i)=>{ const k=p.email.toLowerCase(); if(i>=r.to.length && fin.has(k)) return; if(!seen.has(k)){ seen.add(k); to.push({name:p.name,email:p.email}); } });
+  return {to, cc:[], missing: to.length?null:"No one in the client’s alert recipients"};
 }
 function buildEmail(v, tpl, st){
   const e = E[v.entity], r = st&&st.fixed&&st.tpl ? fixedRecipients(e) : recipients(e), t = tpl || tplForStep(v, st), tm = effTest();
@@ -1295,9 +1297,9 @@ function parseFinance(wb){   // finance's "Payments Data" (+ "Invoice Data" for 
   const cD=col(/^date$/i), cNo=col(/^id$|invoice\s*no/i), cN=col(/customer/i), cI=col(/item\s*name/i), cT=col(/item\s*total/i), cB=col(/^balance$/i);
   const months=h.map((x,i)=>({i,mo:monthOf(x)})).filter(x=>x.mo&&x.i>cB).sort((a,b)=>a.i-b.i);
   for(let k=1;k<months.length;k++){ const p=months[k-1], c=months[k]; if(c.i!==p.i+1) continue; const exp=p.mo.m===12?{y:p.mo.y+1,m:1}:{y:p.mo.y,m:p.mo.m+1}; if(c.mo.y!==exp.y||c.mo.m!==exp.m) c.mo=exp; }
-  const desc={}; const isn=wb.SheetNames.find(n=>/invoice\s*data/i.test(n));
+  const desc={}, fullDesc={}; const isn=wb.SheetNames.find(n=>/invoice\s*data/i.test(n));
   if(isn){ const a2=XLSX.utils.sheet_to_json(wb.Sheets[isn],{header:1,raw:true,defval:null,blankrows:false}); let r2=a2.findIndex(r=>(r||[]).some(x=>/^id$/i.test(String(x||"").trim())));
-    if(r2>=0){ const hh=a2[r2].map(x=>String(x||"")), ci=hh.findIndex(x=>/^id$/i.test(x.trim())), cdx=hh.findIndex(x=>/description/i.test(x)); a2.slice(r2+1).forEach(r=>{ if(r&&r[ci]&&cdx>=0&&r[cdx]) desc[String(r[ci]).trim()]=String(r[cdx]).trim().slice(0,120); }); } }
+    if(r2>=0){ const hh=a2[r2].map(x=>String(x||"")), ci=hh.findIndex(x=>/^id$/i.test(x.trim())), cdx=hh.findIndex(x=>/description/i.test(x)); a2.slice(r2+1).forEach(r=>{ if(r&&r[ci]&&cdx>=0&&r[cdx]) fullDesc[String(r[ci]).trim()]=String(r[cdx]).trim(); desc[String(r[ci]).trim()]=String(r[cdx]).trim().slice(0,120); }); } }
   const iso=d=>d instanceof Date&&!isNaN(d)?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`:null;
   const lines=[], seen=new Set(), unknown={};
   aoa.slice(hr+1).forEach(r=>{ if(!r||!r[cNo]) return; const date=iso(r[cD]); if(!date) return;
@@ -1308,7 +1310,8 @@ function parseFinance(wb){   // finance's "Payments Data" (+ "Invoice Data" for 
     if(cl==="__ignore") return;
     if(!cl){ if(date>="2026-01-01"||Math.abs(bal)>=1){ const u=unknown[finNorm(name)]=unknown[finNorm(name)]||{name,count:0,amount:0,balance:0,last:""}; u.count++; u.amount+=amt; u.balance+=bal; if(date>u.last) u.last=date; } return; }
     if(date<"2025-04-01"&&Math.abs(bal)<1) return;   // old and settled: not needed
-    lines.push({no, date, name, client:cl, item:String(r[cI]||"").trim(), desc:desc[no]||"", amount:amt, balance:bal, pays});
+    const ref=amt<0?((fullDesc[no]||"").match(/[A-Z]{3,5}-\d\d-\d{4,6}/g)||[]).find(x=>x!==no)||null:null;   // the invoice a credit note cancels, as finance wrote it
+    lines.push({no, date, name, client:cl, item:String(r[cI]||"").trim(), desc:desc[no]||"", ref, amount:amt, balance:bal, pays});
   });
   return {sheet:sn, lines, unknown:Object.values(unknown).filter(u=>Math.abs(u.balance)>=1||u.amount)};
 }
@@ -1407,6 +1410,10 @@ function applyUpload(){
   R.removed.filter(v=>!hasActivity(v.id)).forEach(v=>{ delete S.status[v.id]; });
   S.nameMap={...baseNameMap(), ...UP.choices};
   if(P.finance&&P.finance.lines){ S.fin={file:P.fileName, at:stamp, by:S.user, lines:P.finance.lines}; S.finUnknown=P.finance.unknown; ALLOC_CACHE=null; S.finAuto=finAutoStatus(stamp); }
+  // V1.7: names marked "Ignore — not a current client" keep their Order Book rows here, so they can be recovered later
+  S.ignored=S.ignored||{}; { const nmap={...baseNameMap(), ...UP.choices}; P.rows.forEach(r=>{ if(nmap[r.norm]!=="__ignore"||!r.cells.length) return;
+    const g=S.ignored[r.norm]&&S.ignored[r.norm].at===stamp?S.ignored[r.norm]:{name:r.name, rows:[], cells:[], at:stamp, by:S.user};
+    g.rows.push(r.rowNum); g.cells.push(...r.cells.map(c=>({y:c.y,m:c.m,amount:c.amount}))); S.ignored[r.norm]=g; }); }
   S.backend={}; (R.unmapped||[]).forEach(u=>{ S.backend[u.norm]={name:u.name, rows:u.rows, cells:u.cells.map(c=>({y:c.y,m:c.m,amount:c.amount})), at:stamp}; });
   S.data={invoices:BASE_INV, entities:BASE_ENT}; S.removedInv=REMOVED;
   S.dataMeta={file:P.fileName, at:stamp, by:S.user, invoices:R.inv.length, total:R.total};
@@ -1660,8 +1667,8 @@ function finLine(v){   // what finance's Payments Data says about this Order Boo
   return passed?`<div class="finl none">Not received yet · <b>${inr(r.left)}</b> · <span class="cst renewaldue">Carried forward</span> <span class="why">(finance)</span></div>`:"";
 }
 function finAutoStatus(stamp){   // after a finance upload: Order Book invoices fully received become Paid / Collected (your own Cancelled / On Hold are never changed)
-  let n=0; D.invoices.forEach(v=>{ if(!v.tracked) return; const r=finInv(v); if(!r||r.state!=="paid") return;
-    const st=S.status[v.id]; if(!["Upcoming","Alert Sent","Invoice Raised"].includes(st)) return;
+  let n=0; D.invoices.forEach(v=>{ const r=finInv(v); if(!r||r.state!=="paid") return;
+    const st=S.status[v.id]||"Historical"; if(!["Upcoming","Alert Sent","Invoice Raised","Historical"].includes(st)) return;   // V1.7.2: past (Historical) invoices too
     const pm=r.paidMonth||ymOfDate(S.asOf); let d=`${Math.floor(pm/100)}-${String(pm%100).padStart(2,"0")}-01`; const rd=S.dates[v.id]&&S.dates[v.id].raised; if(rd&&rd>d) d=rd; if(d>S.asOf) d=S.asOf;
     S.status[v.id]="Paid / Collected"; S.dates[v.id]={...(S.dates[v.id]||{}), paid:d, paidMonthOnly:true}; n++;
     S.history.unshift({ts:stamp,id:v.id,from:st,to:"Paid / Collected",date:d,by:"NEXUS (finance upload)"}); });
@@ -1675,11 +1682,58 @@ function goToInvoice(id){   // open the client page on that invoice's year and h
 /* ---------- V1.7 Balances & monthly collections ---------- */
 const ageDays = d => Math.max(0, Math.round((new Date(S.asOf)-new Date(d))/864e5));
 const ageBand = n => n<=30?"0–30":n<=60?"31–60":n<=90?"61–90":"90+";
+/* V1.7.2: finance's credit notes name the invoice they cancel in their description ("Credit Note raised against Invoice No : SINV-26-00171").
+   Each original + its credit notes = ONE adjusted item; Unpaid = invoices with a balance that no credit note touches. */
+const INV_NO_RE = /[A-Z]{3,5}-\d\d-\d{4,6}/g;
+function finPairs(ls){
+  const byNo={}; ls.forEach(l=>(byNo[l.no]=byNo[l.no]||[]).push(l));
+  const groups={}, loose=[];
+  ls.filter(l=>l.amount<0).forEach(c=>{ const ref=c.ref||((c.desc||"").match(INV_NO_RE)||[]).find(x=>x!==c.no);
+    if(ref){ const g=groups[ref]=groups[ref]||{ref, orig:(byNo[ref]||[]).filter(o=>o.amount>0), cns:[]}; g.cns.push(c); } else loose.push(c); });
+  Object.values(groups).forEach(g=>{ const r2=x=>Math.round(x*100)/100;
+    g.raised=r2(g.orig.reduce((a,o)=>a+o.amount,0)); g.credited=r2(g.cns.reduce((a,c)=>a+c.amount,0)); g.net=r2(g.raised+g.credited);
+    g.recv=r2(g.orig.concat(g.cns).reduce((a,l)=>a+paidOf(l),0)); g.open=r2(g.orig.concat(g.cns).reduce((a,l)=>a+l.balance,0));
+    g.date=(g.cns.map(c=>c.date).sort().pop())||""; });
+  loose.forEach(c=>{ const cand=[...new Set(ls.filter(o=>o.amount>0&&o.name===c.name&&Math.abs(o.amount+c.amount)<1&&o.date<=c.date&&!groups[o.no]).map(o=>o.no))]; c._maybe=cand.length===1?cand[0]:null; });
+  const touched=new Set(Object.keys(groups)), cnNos=new Set(Object.values(groups).flatMap(g=>g.cns.map(c=>c.no)).concat(loose.map(c=>c.no)));
+  const unpaid=ls.filter(l=>l.balance>=1&&l.amount>0&&!touched.has(l.no)).sort((a,b)=>a.date.localeCompare(b.date));
+  const credit=ls.filter(l=>l.balance<=-1&&l.amount>0&&!touched.has(l.no)&&!cnNos.has(l.no));   // money received beyond an invoice (advance / excess)
+  return {groups:Object.values(groups).sort((a,b)=>b.date.localeCompare(a.date)), loose:loose.sort((a,b)=>b.date.localeCompare(a.date)), unpaid, credit};
+}
 function balanceRows(){
   const by={}; ((S.fin&&S.fin.lines)||[]).forEach(l=>{ (by[l.client]=by[l.client]||[]).push(l); });
   return Object.entries(by).filter(([eid])=>E[eid]).map(([eid,ls])=>{ const net=Math.round(ls.reduce((a,l)=>a+l.balance,0)*100)/100;
-    const pend=ls.filter(l=>l.balance>=1).sort((a,b)=>a.date.localeCompare(b.date)); const oldest=pend[0]?ageDays(pend[0].date):0;
-    return {eid, e:E[eid], net, pend, adj:ls.filter(l=>l.balance<=-1), oldest}; }).filter(r=>Math.abs(r.net)>=1||r.pend.length);
+    const P=finPairs(ls), pend=P.unpaid, oldest=pend[0]?ageDays(pend[0].date):0;
+    const adjOpen=P.groups.some(g=>g.orig.concat(g.cns).some(l=>Math.abs(l.balance)>=1))||P.loose.some(c=>Math.abs(c.balance)>=1)||P.credit.length;
+    return {eid, e:E[eid], net, pend, P, adj:ls.filter(l=>l.balance<=-1), nAdj:P.groups.length+P.loose.length+P.credit.length, oldest, show:Math.abs(net)>=1||pend.length>0||adjOpen}; }).filter(r=>r.show);
+}
+function adjCard(g){
+  const st=Math.abs(g.open)>=1?`<span class="age a61">${inr(g.open)} still open</span>`:Math.abs(g.net)<1?`<span class="age a0">Fully cancelled</span>`:`<span class="age a030">Reduced to ${inr(g.net)}</span>`;
+  const o=g.orig[0];
+  return `<div class="acard"><div class="ah"><b>${esc(g.ref)}</b><span class="why">${o?esc(o.name):""}</span>${st}</div>
+   <div class="agrid"><div><div class="k">Raised</div>${g.orig.length?g.orig.map(x=>`<div><b>${esc(x.no)}</b> · ${fmtDate(x.date)} · ${inr(x.amount)}</div>`).join(""):`<div class="why">${esc(g.ref)} isn’t in the finance data NEXUS keeps (older and fully settled)</div>`}</div>
+    <div><div class="k">Adjusted / cancelled by</div>${g.cns.map(c=>`<div><b>${esc(c.no)}</b> · ${fmtDate(c.date)} · ${inr(c.amount)}</div>`).join("")}</div>
+    <div><div class="k">Net after adjustment</div><div>${inr(g.net)}</div></div><div><div class="k">Received</div><div>${g.recv?inr(g.recv):"—"}</div></div></div>
+   ${o&&o.desc?`<div class="why" style="margin-top:6px">${esc(o.desc.slice(0,160))}</div>`:""}
+   ${g.orig.concat(g.cns).some(l=>Math.abs(l.balance)>=1)&&Math.abs(g.open)<1?`<div class="why" style="margin-top:4px">Both lines still carry balances in finance’s sheet (${g.orig.concat(g.cns).filter(l=>Math.abs(l.balance)>=1).map(l=>esc(l.no)+" "+inr(l.balance)).join(", ")}); they cancel out.</div>`:""}</div>`;
+}
+function looseCard(c){
+  return `<div class="acard"><div class="ah"><b>${esc(c.no)}</b><span class="why">${esc(c.name)}</span><span class="age ${Math.abs(c.balance)>=1?"a61":"a0"}">${Math.abs(c.balance)>=1?inr(c.balance)+" open":"settled"}</span></div>
+   <div class="agrid"><div><div class="k">Adjustment</div><div>${fmtDate(c.date)} · ${inr(c.amount)}</div></div>
+    <div><div class="k">Against invoice</div><div>${c._maybe?`<b>${esc(c._maybe)}</b> <span class="flag warn">possible match</span><div class="why">Same school and amount; finance’s description doesn’t name it</div>`:`<span class="why">Not named in finance’s description</span>`}</div></div></div>
+   ${c.desc?`<div class="why" style="margin-top:6px">${esc(c.desc.slice(0,160))}</div>`:""}</div>`;
+}
+function creditCard(l){
+  return `<div class="acard"><div class="ah"><b>${esc(l.no)}</b><span class="why">${esc(l.name)}</span><span class="age a030">credit ${inr(-l.balance)}</span></div>
+   <div class="agrid"><div><div class="k">Raised</div><div>${fmtDate(l.date)} · ${inr(l.amount)}</div></div><div><div class="k">Received</div><div>${inr(paidOf(l))}</div></div><div><div class="k">Received beyond the invoice</div><div>${inr(-l.balance)}</div></div></div></div>`;
+}
+function balDetail(r){
+  const P=r.P, nAdj=r.nAdj, tab=(S.btab&&S.btab[r.eid])||(r.pend.length?"unpaid":"adj");
+  const tabs=`<div class="ytabs" role="tablist" style="margin-top:4px"><button class="${tab==="unpaid"?"on":""}" data-v17="btab" data-id="${r.eid}|unpaid">Unpaid (${r.pend.length})</button><button class="${tab==="adj"?"on":""}" data-v17="btab" data-id="${r.eid}|adj">Adjusted (${nAdj})</button></div>`;
+  const body=tab==="unpaid"
+   ? (r.pend.length?`<div class="tbl-wrap"><table><thead><tr><th>Invoice no.</th><th>Invoice name</th><th>Raised</th><th class="num">Amount</th><th class="num">Received</th><th class="num">Balance</th><th>Pending</th></tr></thead><tbody>${r.pend.map(l=>`<tr><td><b>${esc(l.no)}</b></td><td>${esc(l.name)}${branchOf(l)?`<div class="why">Branch: ${esc(branchOf(l))}</div>`:""}</td><td>${fmtDate(l.date)}</td><td class="num">${inr(l.amount)}</td><td class="num">${paidOf(l)?inr(paidOf(l)):"—"}</td><td class="num due">${inr(l.balance)}</td><td>${ageDays(l.date)} days</td></tr>`).join("")}</tbody></table></div>`:`<p class="why">No unpaid invoices — everything open is in Adjusted.</p>`)
+   : (nAdj?P.groups.map(adjCard).join("")+P.loose.map(looseCard).join("")+P.credit.map(creditCard).join(""):`<p class="why">No adjustments.</p>`);
+  return tabs+`<div style="margin-top:10px">${body}</div>`;
 }
 function viewBalances(){
   if(!S.fin) return pageHead("Balances")+`<div class="empty">Balances appear after finance’s workbook (with its Payments Data sheet) is uploaded in <b>Order Book &amp; Clients</b>.</div>`;
@@ -1692,22 +1746,24 @@ function viewBalances(){
   const ams=[...new Set(all.map(r=>amName(r.e)))].sort();
   const pill=n=>`<span class="age ${({"0–30":"a030","31–60":"a31","61–90":"a61","90+":"a90"})[ageBand(n)]}">${ageBand(n)} days</span>`;
   return pageHead("Balances",`<button class="btn" id="balXls">Download Excel</button>`)+`
-   <p class="sub">What clients still owe, from finance’s Payments Data (${esc(S.fin.file)}, uploaded ${esc(S.fin.at)}). A blank balance means the invoice is cleared; negative lines are adjustments that offset older dues.</p>
+   <p class="sub">What clients still owe, from finance’s Payments Data (${esc(S.fin.file)}, uploaded ${esc(S.fin.at)}). Open a client for two tabs: <b>Unpaid</b> — invoices raised and never adjusted — and <b>Adjusted</b> — each invoice with its credit note(s) as one card.</p>
    <div class="tiles t3"><div class="tile"><div class="k">Total outstanding</div><div class="v">${inr(tot)}</div><div class="s">${plural(all.filter(r=>r.net>=1).length,"client")}</div></div>
     <div class="tile"><div class="k">Pending over 60 days</div><div class="v">${inr(over60)}</div><div class="s">${plural(all.filter(r=>r.net>=1&&r.oldest>60).length,"client")}</div></div>
-    <div class="tile"><div class="k">Invoices with a balance</div><div class="v">${all.reduce((a,r)=>a+r.pend.length,0)}</div><div class="s">across all years</div></div></div>
+    <div class="tile"><div class="k">Unpaid invoices</div><div class="v">${all.reduce((a,r)=>a+r.pend.length,0)}</div><div class="s">${all.reduce((a,r)=>a+r.nAdj,0)} adjusted items shown separately</div></div></div>
    <div class="toolbar"><input class="inp" id="bq" placeholder="Search client, invoice name or number" value="${esc(S.bq||"")}" style="flex:1;max-width:360px">
     <select class="status" id="bam"><option value="">All Account Managers</option>${ams.map(a=>`<option ${S.bam===a?"selected":""}>${esc(a)}</option>`).join("")}</select>
     <select class="status" id="bage"><option value="">Any age</option>${["0–30","31–60","61–90","90+"].map(a=>`<option ${S.bage===a?"selected":""} value="${a}">${a} days</option>`).join("")}</select></div>
-   <div class="blist">${rows.length?rows.map(r=>`<details class="brow"><summary><span class="bn"><b>${esc(r.e.name)}</b><small>AM ${esc(amName(r.e))} · ${plural(r.pend.length,"pending invoice")}${r.adj.length?" · "+plural(r.adj.length,"adjustment"):""}</small></span>
-       ${r.net>=1?pill(r.oldest):`<span class="age a0">settled</span>`}<span class="bv ${r.net>=1?"due":""}">${inr(r.net)}</span></summary>
-      <div class="tbl-wrap"><table><thead><tr><th>Invoice no.</th><th>Invoice name</th><th>Date</th><th class="num">Amount</th><th class="num">Received</th><th class="num">Balance</th><th>Pending</th></tr></thead><tbody>
-       ${r.pend.concat(r.adj).map(l=>`<tr><td><b>${esc(l.no)}</b></td><td>${esc(l.name)}${branchOf(l)?`<div class="why">Branch: ${esc(branchOf(l))}</div>`:""}</td><td>${fmtDate(l.date)}</td><td class="num">${inr(l.amount)}</td><td class="num">${paidOf(l)?inr(paidOf(l)):"—"}</td><td class="num ${l.balance>=1?"due":""}">${inr(l.balance)}</td><td>${l.balance>=1?plural(ageDays(l.date),"day"):"adjustment"}</td></tr>`).join("")}
-      </tbody></table></div><div class="toolbar"><button class="btn sm" data-client="${r.eid}">Open client</button></div></details>`).join(""):`<div class="empty">No balances match.</div>`}</div>`;
+   <div class="blist">${rows.length?rows.map(r=>`<details class="brow" data-beid="${r.eid}" ${S.bopen&&S.bopen[r.eid]?"open":""}><summary><span class="bn"><b>${esc(r.e.name)}</b><small>AM ${esc(amName(r.e))} · ${plural(r.pend.length,"unpaid invoice")}${r.nAdj?" · "+r.nAdj+" adjusted":""}</small></span>
+       ${r.net>=1&&r.pend.length?pill(r.oldest):r.net>=1?`<span class="age a61">open</span>`:`<span class="age a0">settled</span>`}<span class="bv ${r.net>=1?"due":""}">${inr(r.net)}</span></summary>
+      <div style="padding:0 14px 12px">${S.bopen&&S.bopen[r.eid]?balDetail(r):""}<div class="toolbar"><button class="btn sm" data-client="${r.eid}">Open client</button></div></div></details>`).join(""):`<div class="empty">No balances match.</div>`}</div>`;
 }
 function balancesXls(){
-  const rows=[]; balanceRows().forEach(r=>r.pend.concat(r.adj).forEach(l=>rows.push({"Client":r.e.name,"Account Manager":amName(r.e),"Invoice no.":l.no,"Invoice name":l.name,"Branch":branchOf(l)||"","Invoice date":l.date,"Amount":l.amount,"Received":paidOf(l),"Balance":l.balance,"Days pending":l.balance>=1?ageDays(l.date):""})));
-  const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),"Balances"); XLSX.writeFile(wb,`NEXUS_Balances_${S.asOf}.xlsx`);
+  const un=[], ad=[];
+  balanceRows().forEach(r=>{ r.pend.forEach(l=>un.push({"Client":r.e.name,"Account Manager":amName(r.e),"Invoice no.":l.no,"Invoice name":l.name,"Branch":branchOf(l)||"","Raised":l.date,"Amount":l.amount,"Received":paidOf(l),"Balance":l.balance,"Days pending":ageDays(l.date)}));
+    r.P.groups.forEach(g=>ad.push({"Client":r.e.name,"Account Manager":amName(r.e),"Type":"Invoice + credit note","Invoice no.":g.ref,"Invoice name":g.orig[0]?g.orig[0].name:"","Raised on":g.orig.map(o=>o.date).join(", "),"Raised amount":g.raised,"Credit note no.":g.cns.map(c=>c.no).join(", "),"Credit note date":g.cns.map(c=>c.date).join(", "),"Credit amount":g.credited,"Net after adjustment":g.net,"Received":g.recv,"Still open":g.open}));
+    r.P.loose.forEach(c=>ad.push({"Client":r.e.name,"Account Manager":amName(r.e),"Type":"Credit note, invoice not named"+(c._maybe?" (possible match "+c._maybe+")":""),"Invoice no.":"","Invoice name":c.name,"Raised on":"","Raised amount":"","Credit note no.":c.no,"Credit note date":c.date,"Credit amount":c.amount,"Net after adjustment":"","Received":paidOf(c),"Still open":c.balance}));
+    r.P.credit.forEach(l=>ad.push({"Client":r.e.name,"Account Manager":amName(r.e),"Type":"Received beyond invoice","Invoice no.":l.no,"Invoice name":l.name,"Raised on":l.date,"Raised amount":l.amount,"Credit note no.":"","Credit note date":"","Credit amount":"","Net after adjustment":l.amount,"Received":paidOf(l),"Still open":l.balance})); });
+  const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(un.length?un:[{"":"No unpaid invoices"}]),"Unpaid"); XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(ad.length?ad:[{"":"No adjustments"}]),"Adjusted"); XLSX.writeFile(wb,`NEXUS_Balances_${S.asOf}.xlsx`);
 }
 function fullReportXls(){   // V1.7: one workbook with everything NEXUS knows (no passwords, keys or contact details beyond team emails)
   const ym=k=>k?MONTHS[(k%100)-1].slice(0,3)+" "+Math.floor(k/100):"";
@@ -1774,7 +1830,23 @@ function clientsSection(){
    <div class="toolbar"><input class="inp" id="bkq" placeholder="Search names" value="${esc(S.bkq||"")}" style="max-width:320px"></div>
    <div class="tbl-wrap" style="max-width:820px"><table><thead><tr><th>Order Book name</th><th class="num">Invoices</th><th>Next invoice</th><th></th></tr></thead><tbody>${backF.slice(0,S.bkAll?999:25).map(([n,b])=>{ const nx=b.cells.filter(c=>isTracked(c.y,c.m)).sort((a,c)=>a.y-c.y||a.m-c.m)[0];
       return `<tr><td>${esc(b.name)}<div class="why">Row ${b.rows.join(", ")}</div></td><td class="num">${b.cells.length}</td><td>${nx?MONTHS[nx.m-1].slice(0,3)+" "+nx.y+" · "+inr(nx.amount):"—"}</td><td>${can("invoices")?`<button class="btn sm" data-v17="enableBk" data-id="${esc(n)}">Enable as client</button>`:""}</td></tr>`; }).join("")||`<tr><td colspan="4" class="why">Nothing here.</td></tr>`}</tbody></table></div>
-   ${backF.length>25?`<div class="toolbar"><button class="btn sm" data-v17="bkAll">${S.bkAll?"Show first 25":"Show all "+backF.length}</button></div>`:""}`;
+   ${backF.length>25?`<div class="toolbar"><button class="btn sm" data-v17="bkAll">${S.bkAll?"Show first 25":"Show all "+backF.length}</button></div>`:""}
+   ${ignoredSection()}`;
+}
+function ignoredSection(){
+  const nm=baseNameMap(), ig=S.ignored||{};
+  const list=Object.keys(nm).filter(k=>nm[k]==="__ignore").map(k=>({norm:k, name:ig[k]?ig[k].name:k, g:ig[k]||null})).sort((a,b)=>a.name.localeCompare(b.name));
+  return `<h2>Ignored names (${list.length})</h2>
+   <p class="sub">Order Book names you marked “Ignore — not a current client”. Their rows are skipped in every upload. <b>Recover</b> moves a name back to <i>Backend only</i>, where you can enable it as a client.</p>
+   <div class="tbl-wrap" style="max-width:820px"><table><thead><tr><th>Order Book name</th><th class="num">Invoices kept</th><th>Ignored</th><th></th></tr></thead><tbody>${list.map(x=>`<tr><td>${esc(x.name)}${x.g?`<div class="why">Row ${x.g.rows.join(", ")}</div>`:""}</td><td class="num">${x.g?x.g.cells.length:"—"}</td><td>${x.g?esc(x.g.at)+"<div class='why'>"+esc(x.g.by||"")+"</div>":"<span class='why'>before rows were kept</span>"}</td><td>${can("upload")?`<button class="btn sm" data-v17="unignore" data-id="${esc(x.norm)}">Recover</button>`:""}</td></tr>`).join("")||`<tr><td colspan="4" class="why">No ignored names.</td></tr>`}</tbody></table></div>`;
+}
+function unignore(norm){
+  const g=(S.ignored||{})[norm], label=g?g.name:norm;
+  confirmBox("Recover “"+label+"”?", g?`It moves to Backend only with its ${plural(g.cells.length,"Order Book invoice")} — no alerts until you enable it as a client.`:"Its rows weren’t kept, so it will come back for a decision in the next Order Book upload (choose “Leave unmatched” or match it to a client then).","Recover",()=>{
+    const nm={...baseNameMap()}; delete nm[norm]; S.nameMap=nm;
+    if(g){ S.backend=S.backend||{}; S.backend[norm]={name:g.name, rows:g.rows, cells:g.cells, at:nowStamp()}; delete S.ignored[norm]; }
+    S.history.unshift({ts:nowStamp(),id:null,ent:"ALL",from:"Ignored",to:"Recovered Order Book name: "+label+(g?" (moved to Backend only)":" (decide at next upload)"),by:S.user});
+    save(); render(); success(g?label+" moved to Backend only":label+" will be asked about at the next upload"); });
 }
 function enableBackend(norm){
   const b=S.backend[norm], ams=teamList(); if(!b) return;
@@ -1918,6 +1990,7 @@ function recipientsCard(e){
    <div class="rline"><span class="rlab">From</span><span>${esc(D.sender.name)} <span class="why">&lt;${esc(D.sender.email)}&gt;</span></span></div>
    <div class="rline"><span class="rlab">To</span><span>${r.to.length?r.to.map(p=>chip(p,"to")).join(""):`<span class="due">No one — alerts can’t be sent</span>`}</span></div>
    <div class="rline"><span class="rlab">CC</span><span>${r.cc.length?r.cc.map(p=>chip(p,"cc")).join(""):`<span class="why">No one</span>`}</span></div>
+   <p class="why" style="margin:6px 0 0">Confirm invoice (25 days before) and Renewal due (90 days before) emails go <b>To</b> ${esc(nameList(fixedRecipients(e).to)||"no one")}, no CC${(S.alwaysCc||[]).length?" (finance’s always-CC people are left out)":""}.</p>
    ${r.custom?`<p class="why" style="margin:6px 0 0">Custom list. Changing the Account Manager or Supporting person above swaps them in this list and keeps your other edits.</p>`:""}
    ${S.testMode?`<p class="why" style="margin:6px 0 0">Test mode is ON — these are the intended recipients; test emails still go only to ${esc(D.test_recipient)}.</p>`:""}
   </div>`;
@@ -2727,6 +2800,7 @@ main.addEventListener("change",e=>{
   else if(t.id==="entTpl"){if(t.value)S.entTpl[t.dataset.ent]=t.value;else delete S.entTpl[t.dataset.ent];save();render();success("Email template updated for "+E[t.dataset.ent].name);}
   else if(t.dataset.f){S.f[t.dataset.f]=t.value; if(t.dataset.f==="upcoming"&&t.value)S.f.overdue=""; if(t.dataset.f==="overdue"&&t.value)S.f.upcoming=""; render();}
 });
+main.addEventListener("toggle",e=>{ const d=e.target; if(!d.dataset||!d.dataset.beid) return; S.bopen=S.bopen||{}; const was=!!S.bopen[d.dataset.beid]; S.bopen[d.dataset.beid]=d.open; if(d.open&&!was) render(); },true);
 main.addEventListener("input",e=>{ const id=e.target.id; if(id==="bkq"){S.bkq=e.target.value;render(); const el=document.getElementById("bkq"); if(el){el.focus(); el.setSelectionRange(el.value.length,el.value.length);} return;} if(id==="bq"){S.bq=e.target.value;render(); const el=document.getElementById("bq"); if(el){el.focus(); el.setSelectionRange(el.value.length,el.value.length);} return;} if(id==="fq"){S.f.q=e.target.value;render();} if(id==="cq"){S.cq=e.target.value;render();} if(id==="pq"){S.pq=e.target.value;render();} if(id==="rq"){S.rq=e.target.value;render();} });
 main.addEventListener("submit",e=>{
   if(e.target.id==="connForm"){e.preventDefault();testConnection();return;}
@@ -2744,7 +2818,7 @@ main.addEventListener("submit",e=>{
   a.hash=sha256(a.salt+n1); a.mustChange=false; S.history.unshift({ts:nowStamp(),id:null,ent:"ACCT",from:"",to:"Password changed for "+a.email,by:S.user});
   save(); render(); success("You have successfully changed your password");
 });
-if(window.__NX_TEST__) window.__NX_TEST__.api={finAlloc, parseWorkbook, finClient, parseContract, normType, contractsOf, invKind, dueItems, renewalItems, buildEmail, blockReason, stepById, get S(){return S;}, get D(){return D;}, get E(){return E;}, get INV(){return INV;}};
+if(window.__NX_TEST__) window.__NX_TEST__.api={finAlloc, parseWorkbook, finClient, parseContract, normType, contractsOf, invKind, finInv, balanceRows, dueItems, renewalItems, buildEmail, blockReason, stepById, get S(){return S;}, get D(){return D;}, get E(){return E;}, get INV(){return INV;}};
 document.getElementById("main").addEventListener("click",e=>{ const g=e.target.closest("[data-cfmonth]"); if(g){ S.cfMonth=+g.dataset.cfmonth; render(); } });
 document.getElementById("main").addEventListener("click",e=>{   // V1.7 buttons
   const t=e.target.closest("[data-v17]"); if(!t) return; const a=t.dataset.v17, id=t.dataset.id;
@@ -2760,6 +2834,7 @@ document.getElementById("main").addEventListener("click",e=>{   // V1.7 buttons
   else if(a==="bkAll"){ S.bkAll=!S.bkAll; render(); }
   else if(a==="confAsk") confDialog(id);
   else if(a==="remInfo") remInfo(id);
+  else if(a==="btab"){ const [eid,tb]=id.split("|"); S.btab=S.btab||{}; S.btab[eid]=tb; render(); }
   else if(a==="fToggle"){ S.fOpen=S.fOpen===false; render(); }
   else if(a==="fullXls") fullReportXls();
   else if(a==="akNew"&&can("apikeys")){ const nm=document.getElementById("akName").value.trim(); if(!nm){ document.getElementById("akName").focus(); return; }
@@ -2774,6 +2849,7 @@ document.getElementById("main").addEventListener("click",e=>{   // V1.7 buttons
   else if(a==="ucClear"&&can("credits")){ delete S.usage["actual|"+S.asOf.slice(0,7)]; save(); render(); }
   else if(a==="confClear"&&can("invoices")){ confirmBox("Clear this answer?","The confirm/hold answer is removed (the history keeps it). The status is not changed.","Clear",()=>{ delete S.conf[id]; S.history.unshift({ts:nowStamp(),id,from:"",to:"Confirm/hold answer cleared",by:S.user}); save(); render(); }); }
   else if(a==="enableBk"&&can("invoices")) enableBackend(id);
+  else if(a==="unignore"&&can("upload")) unignore(id);
   else if(a==="finCsv") finUnknownCsv();
   else if(a==="addContract"&&can("invoices")){ const [eid,t]=id.split("|"); contractDialog(eid,t); }
   else if(a==="delContract"&&can("invoices")){ const [eid,i]=id.split("|"); const list=contractsOf(eid).map(c=>({type:c.type,start:c.start,end:c.end,src:c.src,raw:c.raw})); const gone=list.splice(+i,1)[0];
@@ -2815,7 +2891,7 @@ if(!CLOUD) document.getElementById("loginForm").addEventListener("submit",e=>{
 });
 document.getElementById("logout").onclick=()=>{ if(CLOUD){ CLOUD.signOut(); return; } S.user=null;S.clientId=null;document.getElementById("app").classList.add("hidden");document.getElementById("login").classList.remove("hidden");document.getElementById("popRoot").innerHTML="";};
 if(CLOUD){
-  document.querySelector("footer.foot").textContent="NEXUS · Client Success Operations, Univariety · V1.7";
+  document.querySelector("footer.foot").textContent="NEXUS · Client Success Operations, Univariety · V1.7.2";
   CLOUD.onRemote=(o,keys)=>{   // someone else changed something: take their version of those parts
     const dataChanged=keys.some(k=>["data","removedInv","inv","client"].includes(k));
     if(dataChanged) loadDataFrom(o);                       // new Order Book first, so statuses line up with it
@@ -2826,6 +2902,7 @@ if(CLOUD){
   };
   S.user=CLOUD.user.email;
   document.getElementById("login").classList.add("hidden"); document.getElementById("app").classList.remove("hidden");
+  if(S.mig17 && !S.mig172 && S.fin && me() && can("upload")){ const n=finAutoStatus(nowStamp()); S.mig172=true; save(); if(n) setTimeout(()=>success(plural(n,"invoice")+" marked Paid / Collected from finance’s data"),400); }   // V1.7.2 one-time pass
   if(!S.mig17 && window.__NX_TEST__ && window.__NX_TEST__.setup && me() && me().role==="super") migrate17(window.__NX_TEST__.setup);   // test harness only
   render(); refreshMode().then(()=>render()); handleConfirmLink();
 }

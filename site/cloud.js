@@ -10,7 +10,7 @@
   const PAGE = 1000;
 
   // ---------- how dashboard data is stored: one row per item ----------
-  const MAPS = ["status", "dates", "entOn", "recip", "entTpl", "team", "assign", "stepTpl", "sendTime", "inv", "pay", "conf", "client", "backend", "contract", "finMap", "branch", "usage"];
+  const MAPS = ["status", "dates", "entOn", "recip", "entTpl", "team", "assign", "stepTpl", "sendTime", "inv", "pay", "conf", "client", "backend", "contract", "finMap", "branch", "usage", "ignored"];
   const LISTS = ["sent", "history", "replies", "feedback"];
   const SCALARS = ["master", "testMode", "templates", "defaultTpl", "lastBackup", "changesSinceBackup", "data", "removedInv",
     "nameMap", "dataMeta", "lastImport", "alwaysCc", "steps", "mig16", "invNoImport", "mig17", "fin", "finUnknown"];
